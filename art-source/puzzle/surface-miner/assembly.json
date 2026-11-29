@@ -1,0 +1,82 @@
+{
+  "name": "履带式露天采矿机",
+  "intro": "surfaceMineIntro",
+  "parts": [
+    {
+      "id": "surfaceMineTracks",
+      "name": "履带底盘",
+      "cell": [
+        5,
+        130,
+        787,
+        472
+      ],
+      "position": [
+        570,
+        419
+      ],
+      "scale": 1.26974
+    },
+    {
+      "id": "surfaceMineBody",
+      "name": "驾驶室和车身",
+      "cell": [
+        790,
+        12,
+        1524,
+        500
+      ],
+      "position": [
+        611,
+        -42
+      ],
+      "scale": 1.24547
+    },
+    {
+      "id": "surfaceMineYoke",
+      "name": "升降臂",
+      "cell": [
+        12,
+        510,
+        755,
+        987
+      ],
+      "position": [
+        0,
+        250
+      ],
+      "scale": 1.0
+    },
+    {
+      "id": "surfaceMineDrum",
+      "name": "采矿滚筒",
+      "cell": [
+        823,
+        532,
+        1470,
+        995
+      ],
+      "position": [
+        32,
+        333
+      ],
+      "scale": 1.17932
+    }
+  ],
+  "layers": [
+    "surfaceMineTracks",
+    "surfaceMineBody",
+    "surfaceMineYoke",
+    "surfaceMineDrum"
+  ],
+  "foreground": {
+    "part": "surfaceMineYoke",
+    "withPart": "surfaceMineDrum",
+    "insetPercent": [
+      0,
+      0,
+      0,
+      39
+    ]
+  }
+}

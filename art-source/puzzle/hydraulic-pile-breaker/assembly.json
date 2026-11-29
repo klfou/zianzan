@@ -1,0 +1,90 @@
+{
+  "name": "履带式液压破桩机",
+  "intro": "pileBreakIntro",
+  "parts": [
+    {
+      "id": "pileBreakTracks",
+      "name": "履带底盘",
+      "cell": [
+        0,
+        1000,
+        821,
+        1274
+      ],
+      "position": [
+        541,
+        840
+      ],
+      "scale": 1.28
+    },
+    {
+      "id": "pileBreakBody",
+      "name": "驾驶室和车身",
+      "cell": [
+        610,
+        500,
+        1274,
+        876
+      ],
+      "position": [
+        770,
+        400
+      ],
+      "scale": 1.3
+    },
+    {
+      "id": "pileBreakBoom",
+      "name": "大臂",
+      "cell": [
+        0,
+        0,
+        741,
+        467
+      ],
+      "position": [
+        237,
+        202
+      ],
+      "scale": 1.12
+    },
+    {
+      "id": "pileBreakStick",
+      "name": "小臂",
+      "cell": [
+        780,
+        0,
+        1114,
+        352
+      ],
+      "position": [
+        147,
+        202
+      ],
+      "scale": 1,
+      "angle": 22
+    },
+    {
+      "id": "pileBreakRing",
+      "name": "破桩环和吊链",
+      "cell": [
+        0,
+        0,
+        500,
+        531
+      ],
+      "position": [
+        -48,
+        480
+      ],
+      "scale": 1,
+      "sheet": "ring-and-lines.png"
+    }
+  ],
+  "layers": [
+    "pileBreakTracks",
+    "pileBreakBody",
+    "pileBreakRing",
+    "pileBreakBoom",
+    "pileBreakStick"
+  ]
+}

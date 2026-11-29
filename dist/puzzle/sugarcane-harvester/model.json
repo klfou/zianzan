@@ -1,0 +1,61 @@
+{
+  "id": "sugarcane-harvester",
+  "name": "甘蔗收割机",
+  "width": 1663,
+  "height": 735,
+  "parts": [
+    {
+      "id": "caneHeader",
+      "name": "收割头",
+      "file": "puzzle/sugarcane-harvester/caneHeader.webp",
+      "x": 60,
+      "y": 369,
+      "w": 609,
+      "h": 363
+    },
+    {
+      "id": "caneTopper",
+      "name": "切梢臂",
+      "file": "puzzle/sugarcane-harvester/caneTopper.webp",
+      "x": 0,
+      "y": 201,
+      "w": 413,
+      "h": 216
+    },
+    {
+      "id": "caneCab",
+      "name": "驾驶室",
+      "file": "puzzle/sugarcane-harvester/caneCab.webp",
+      "x": 421,
+      "y": 105,
+      "w": 411,
+      "h": 501
+    },
+    {
+      "id": "caneChassis",
+      "name": "履带车身",
+      "file": "puzzle/sugarcane-harvester/caneChassis.webp",
+      "x": 375,
+      "y": 186,
+      "w": 899,
+      "h": 549
+    },
+    {
+      "id": "caneElevator",
+      "name": "卸料输送带",
+      "file": "puzzle/sugarcane-harvester/caneElevator.webp",
+      "x": 1078,
+      "y": 0,
+      "w": 585,
+      "h": 553
+    }
+  ],
+  "layers": [
+    "caneElevator",
+    "caneChassis",
+    "caneCab",
+    "caneHeader",
+    "caneTopper"
+  ],
+  "intro": "caneIntro"
+}

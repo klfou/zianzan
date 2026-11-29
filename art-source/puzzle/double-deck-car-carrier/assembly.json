@@ -1,0 +1,89 @@
+{
+  "name": "双层汽车运输车",
+  "intro": "carrierIntro",
+  "layers": [
+    "carrierCab",
+    "carrierLower",
+    "carrierUpper",
+    "carrierRed",
+    "carrierBlue"
+  ],
+  "parts": [
+    {
+      "id": "carrierCab",
+      "name": "车头",
+      "cell": [
+        0,
+        0,
+        620,
+        510
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "id": "carrierLower",
+      "name": "车尾和下层平台",
+      "cell": [
+        620,
+        0,
+        1536,
+        510
+      ],
+      "position": [
+        403,
+        16
+      ],
+      "scale": 1
+    },
+    {
+      "id": "carrierUpper",
+      "name": "上层平台",
+      "cell": [
+        0,
+        0,
+        1536,
+        444
+      ],
+      "position": [
+        429,
+        56
+      ],
+      "scale": 0.66,
+      "sheet": "upper-platform.webp"
+    },
+    {
+      "id": "carrierRed",
+      "name": "红色小汽车",
+      "cell": [
+        0,
+        738,
+        728,
+        1024
+      ],
+      "position": [
+        536,
+        -158
+      ],
+      "scale": 0.87
+    },
+    {
+      "id": "carrierBlue",
+      "name": "蓝色小汽车",
+      "cell": [
+        728,
+        738,
+        1536,
+        1024
+      ],
+      "position": [
+        513,
+        118
+      ],
+      "scale": 0.78
+    }
+  ]
+}

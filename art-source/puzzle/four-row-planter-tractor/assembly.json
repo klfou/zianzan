@@ -1,0 +1,59 @@
+{
+  "name": "四行播种拖拉机",
+  "intro": "fourSeedIntro",
+  "layers": [
+    "fourSeedCab",
+    "fourSeedBase",
+    "fourSeedTool"
+  ],
+  "parts": [
+    {
+      "id": "fourSeedBase",
+      "name": "拖拉机底盘",
+      "sheet": "base.png",
+      "cell": [
+        0,
+        0,
+        859,
+        452
+      ],
+      "position": [
+        0,
+        311
+      ],
+      "scale": 1
+    },
+    {
+      "id": "fourSeedCab",
+      "name": "驾驶舱",
+      "sheet": "cab.png",
+      "cell": [
+        0,
+        0,
+        551,
+        483
+      ],
+      "position": [
+        200,
+        4
+      ],
+      "scale": 0.91
+    },
+    {
+      "id": "fourSeedTool",
+      "name": "四行播种机",
+      "sheet": "tool.png",
+      "cell": [
+        0,
+        0,
+        978,
+        485
+      ],
+      "position": [
+        411,
+        497
+      ],
+      "scale": 0.78
+    }
+  ]
+}

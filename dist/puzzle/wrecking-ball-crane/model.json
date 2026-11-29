@@ -1,0 +1,61 @@
+{
+  "id": "wrecking-ball-crane",
+  "name": "履带式破拆球吊车",
+  "width": 1509,
+  "height": 1046,
+  "parts": [
+    {
+      "id": "wreckCraneTracks",
+      "name": "履带底盘",
+      "file": "puzzle/wrecking-ball-crane/wreckCraneTracks.webp",
+      "x": 706,
+      "y": 789,
+      "w": 803,
+      "h": 257
+    },
+    {
+      "id": "wreckCraneBody",
+      "name": "机身和转台",
+      "file": "puzzle/wrecking-ball-crane/wreckCraneBody.webp",
+      "x": 757,
+      "y": 384,
+      "w": 687,
+      "h": 448
+    },
+    {
+      "id": "wreckCraneCab",
+      "name": "驾驶室",
+      "file": "puzzle/wrecking-ball-crane/wreckCraneCab.webp",
+      "x": 823,
+      "y": 396,
+      "w": 318,
+      "h": 321
+    },
+    {
+      "id": "wreckCraneBoom",
+      "name": "吊臂",
+      "file": "puzzle/wrecking-ball-crane/wreckCraneBoom.webp",
+      "x": 130,
+      "y": 0,
+      "w": 1139,
+      "h": 770
+    },
+    {
+      "id": "wreckCraneBall",
+      "name": "破拆球",
+      "file": "puzzle/wrecking-ball-crane/wreckCraneBall.webp",
+      "x": 0,
+      "y": 63,
+      "w": 296,
+      "h": 813
+    }
+  ],
+  "layers": [
+    "wreckCraneTracks",
+    "wreckCraneBody",
+    "wreckCraneBall",
+    "wreckCraneBoom",
+    "wreckCraneCab"
+  ],
+  "intro": "wreckCraneIntro"
+}

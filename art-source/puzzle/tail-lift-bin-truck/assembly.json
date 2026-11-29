@@ -1,0 +1,73 @@
+{
+  "name": "尾板运桶车",
+  "intro": "tailgateBinIntro",
+  "layers": [
+    "tailgateBinRear",
+    "tailgateBinCab",
+    "tailgateBinLift",
+    "tailgateBinBin"
+  ],
+  "parts": [
+    {
+      "id": "tailgateBinCab",
+      "name": "车头",
+      "cell": [
+        0,
+        0,
+        850,
+        515
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "id": "tailgateBinRear",
+      "name": "运桶车厢",
+      "cell": [
+        850,
+        0,
+        1774,
+        515
+      ],
+      "position": [
+        410,
+        25
+      ],
+      "scale": 1
+    },
+    {
+      "id": "tailgateBinLift",
+      "name": "升降尾板",
+      "cell": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "position": [
+        979,
+        312
+      ],
+      "scale": 0.235,
+      "sheet": "lift.png"
+    },
+    {
+      "id": "tailgateBinBin",
+      "name": "带轮垃圾桶",
+      "cell": [
+        1000,
+        515,
+        1774,
+        887
+      ],
+      "position": [
+        1134,
+        191
+      ],
+      "scale": 0.69
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "front-broom-maintenance-truck",
+  "name": "前滚刷养护车",
+  "width": 1307,
+  "height": 655,
+  "parts": [
+    {
+      "id": "roadBroomCab",
+      "name": "车头",
+      "file": "puzzle/front-broom-maintenance-truck/roadBroomCab.webp",
+      "x": 186,
+      "y": 0,
+      "w": 607,
+      "h": 609
+    },
+    {
+      "id": "roadBroomRear",
+      "name": "后车斗",
+      "file": "puzzle/front-broom-maintenance-truck/roadBroomRear.webp",
+      "x": 716,
+      "y": 165,
+      "w": 591,
+      "h": 426
+    },
+    {
+      "id": "roadBroomBrush",
+      "name": "前滚刷",
+      "file": "puzzle/front-broom-maintenance-truck/roadBroomBrush.webp",
+      "x": 0,
+      "y": 422,
+      "w": 374,
+      "h": 233
+    }
+  ],
+  "layers": [
+    "roadBroomRear",
+    "roadBroomCab",
+    "roadBroomBrush"
+  ],
+  "intro": "roadBroomIntro"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "orchard-sprayer-tractor",
+  "name": "果园喷雾拖拉机",
+  "width": 1499,
+  "height": 497,
+  "parts": [
+    {
+      "id": "orchMistBase",
+      "name": "拖拉机底盘",
+      "file": "puzzle/orchard-sprayer-tractor/orchMistBase.webp",
+      "x": 0,
+      "y": 91,
+      "w": 780,
+      "h": 382
+    },
+    {
+      "id": "orchMistDeck",
+      "name": "露天驾驶台",
+      "file": "puzzle/orchard-sprayer-tractor/orchMistDeck.webp",
+      "x": 240,
+      "y": 0,
+      "w": 366,
+      "h": 247
+    },
+    {
+      "id": "orchMistTool",
+      "name": "风送喷雾机",
+      "file": "puzzle/orchard-sprayer-tractor/orchMistTool.webp",
+      "x": 702,
+      "y": 33,
+      "w": 797,
+      "h": 464
+    }
+  ],
+  "layers": [
+    "orchMistTool",
+    "orchMistDeck",
+    "orchMistBase"
+  ],
+  "intro": "orchMistIntro"
+}

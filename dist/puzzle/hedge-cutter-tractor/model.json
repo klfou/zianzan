@@ -1,0 +1,51 @@
+{
+  "id": "hedge-cutter-tractor",
+  "name": "长臂修篱拖拉机",
+  "width": 1363,
+  "height": 683,
+  "parts": [
+    {
+      "id": "hedgeTrimBase",
+      "name": "拖拉机底盘",
+      "file": "puzzle/hedge-cutter-tractor/hedgeTrimBase.webp",
+      "x": 0,
+      "y": 300,
+      "w": 761,
+      "h": 383
+    },
+    {
+      "id": "hedgeTrimCab",
+      "name": "驾驶舱",
+      "file": "puzzle/hedge-cutter-tractor/hedgeTrimCab.webp",
+      "x": 140,
+      "y": 0,
+      "w": 454,
+      "h": 394
+    },
+    {
+      "id": "hedgeTrimArm",
+      "name": "折叠长臂",
+      "file": "puzzle/hedge-cutter-tractor/hedgeTrimArm.webp",
+      "x": 555,
+      "y": 62,
+      "w": 700,
+      "h": 532
+    },
+    {
+      "id": "hedgeTrimHead",
+      "name": "修剪头",
+      "file": "puzzle/hedge-cutter-tractor/hedgeTrimHead.webp",
+      "x": 1217,
+      "y": 158,
+      "w": 146,
+      "h": 371
+    }
+  ],
+  "layers": [
+    "hedgeTrimCab",
+    "hedgeTrimBase",
+    "hedgeTrimHead",
+    "hedgeTrimArm"
+  ],
+  "intro": "hedgeTrimIntro"
+}

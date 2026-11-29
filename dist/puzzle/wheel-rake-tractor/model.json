@@ -1,0 +1,41 @@
+{
+  "id": "wheel-rake-tractor",
+  "name": "指轮搂草拖拉机",
+  "width": 1889,
+  "height": 570,
+  "parts": [
+    {
+      "id": "hayRakeBase",
+      "name": "拖拉机底盘",
+      "file": "puzzle/wheel-rake-tractor/hayRakeBase.webp",
+      "x": 0,
+      "y": 0,
+      "w": 926,
+      "h": 570
+    },
+    {
+      "id": "hayRakeDeck",
+      "name": "露天驾驶台",
+      "file": "puzzle/wheel-rake-tractor/hayRakeDeck.webp",
+      "x": 401,
+      "y": 24,
+      "w": 337,
+      "h": 296
+    },
+    {
+      "id": "hayRakeTool",
+      "name": "指轮搂草机",
+      "file": "puzzle/wheel-rake-tractor/hayRakeTool.webp",
+      "x": 826,
+      "y": 70,
+      "w": 1063,
+      "h": 384
+    }
+  ],
+  "layers": [
+    "hayRakeTool",
+    "hayRakeDeck",
+    "hayRakeBase"
+  ],
+  "intro": "hayRakeIntro"
+}

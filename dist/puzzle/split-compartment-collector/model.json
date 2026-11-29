@@ -1,0 +1,31 @@
+{
+  "id": "split-compartment-collector",
+  "name": "双仓分类回收车",
+  "width": 1132,
+  "height": 711,
+  "parts": [
+    {
+      "id": "splitSortCab",
+      "name": "车头",
+      "file": "puzzle/split-compartment-collector/splitSortCab.webp",
+      "x": 0,
+      "y": 0,
+      "w": 495,
+      "h": 530
+    },
+    {
+      "id": "splitSortRear",
+      "name": "双仓车厢",
+      "file": "puzzle/split-compartment-collector/splitSortRear.webp",
+      "x": 220,
+      "y": 91,
+      "w": 912,
+      "h": 620
+    }
+  ],
+  "layers": [
+    "splitSortCab",
+    "splitSortRear"
+  ],
+  "intro": "splitSortIntro"
+}

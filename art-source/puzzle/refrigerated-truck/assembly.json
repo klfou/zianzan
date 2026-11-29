@@ -1,0 +1,73 @@
+{
+  "name": "冷藏运输车",
+  "intro": "coldTruckIntro",
+  "sheet": "spaced-atlas.webp",
+  "layers": [
+    "coldTruckRear",
+    "coldTruckCargo",
+    "coldTruckCab",
+    "coldTruckDoor"
+  ],
+  "parts": [
+    {
+      "id": "coldTruckCab",
+      "name": "车头",
+      "cell": [
+        0,
+        0,
+        580,
+        540
+      ],
+      "position": [
+        0,
+        150
+      ],
+      "scale": 1
+    },
+    {
+      "id": "coldTruckRear",
+      "name": "车尾",
+      "cell": [
+        0,
+        540,
+        1350,
+        887
+      ],
+      "position": [
+        380,
+        372
+      ],
+      "scale": 0.845
+    },
+    {
+      "id": "coldTruckCargo",
+      "name": "车厢",
+      "cell": [
+        580,
+        0,
+        1774,
+        450
+      ],
+      "position": [
+        326,
+        7
+      ],
+      "scale": 1
+    },
+    {
+      "id": "coldTruckDoor",
+      "name": "门",
+      "cell": [
+        1350,
+        450,
+        1774,
+        887
+      ],
+      "position": [
+        1102,
+        60
+      ],
+      "scale": 1
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "tractor-drawn-scraper",
+  "name": "牵引式铲运机",
+  "width": 1870,
+  "height": 650,
+  "parts": [
+    {
+      "id": "earthScoopBase",
+      "name": "拖拉机底盘",
+      "file": "puzzle/tractor-drawn-scraper/earthScoopBase.webp",
+      "x": 0,
+      "y": 99,
+      "w": 858,
+      "h": 551
+    },
+    {
+      "id": "earthScoopCab",
+      "name": "驾驶舱",
+      "file": "puzzle/tractor-drawn-scraper/earthScoopCab.webp",
+      "x": 342,
+      "y": 0,
+      "w": 390,
+      "h": 379
+    },
+    {
+      "id": "earthScoopTool",
+      "name": "铲运斗",
+      "file": "puzzle/tractor-drawn-scraper/earthScoopTool.webp",
+      "x": 811,
+      "y": 170,
+      "w": 1059,
+      "h": 390
+    }
+  ],
+  "layers": [
+    "earthScoopTool",
+    "earthScoopBase",
+    "earthScoopCab"
+  ],
+  "intro": "earthScoopIntro"
+}

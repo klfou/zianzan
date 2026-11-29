@@ -1,0 +1,131 @@
+{
+  "id": "ring-roller-tractor",
+  "name": "环形镇压拖拉机",
+  "width": 1490,
+  "height": 826,
+  "parts": [
+    {
+      "id": "ringRollBase",
+      "name": "拖拉机底盘",
+      "file": "puzzle/ring-roller-tractor/ringRollBase.webp",
+      "x": 0,
+      "y": 90,
+      "w": 861,
+      "h": 566
+    },
+    {
+      "id": "ringRollDeck",
+      "name": "露天驾驶台",
+      "file": "puzzle/ring-roller-tractor/ringRollDeck.webp",
+      "x": 362,
+      "y": 0,
+      "w": 369,
+      "h": 403
+    },
+    {
+      "id": "ringRollTool",
+      "name": "环形镇压器",
+      "file": "puzzle/ring-roller-tractor/ringRollTool.webp",
+      "x": 690,
+      "y": 480,
+      "w": 800,
+      "h": 346
+    }
+  ],
+  "layers": [
+    "ringRollBase",
+    "ringRollDeck",
+    "ringRollTool"
+  ],
+  "intro": "ringRollIntro",
+  "foreground": {
+    "part": "ringRollBase",
+    "withPart": "ringRollDeck",
+    "outline": [
+      [
+        285,
+        294
+      ],
+      [
+        304,
+        248
+      ],
+      [
+        326,
+        210
+      ],
+      [
+        351,
+        184
+      ],
+      [
+        372,
+        174
+      ],
+      [
+        401,
+        164
+      ],
+      [
+        428,
+        160
+      ],
+      [
+        456,
+        161
+      ],
+      [
+        480,
+        167
+      ],
+      [
+        507,
+        178
+      ],
+      [
+        527,
+        190
+      ],
+      [
+        546,
+        202
+      ],
+      [
+        555,
+        221
+      ],
+      [
+        572,
+        242
+      ],
+      [
+        585,
+        265
+      ],
+      [
+        578,
+        313
+      ],
+      [
+        565,
+        342
+      ],
+      [
+        560,
+        446
+      ],
+      [
+        516,
+        545
+      ],
+      [
+        310,
+        546
+      ],
+      [
+        281,
+        440
+      ]
+    ]
+  }
+}

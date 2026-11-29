@@ -1,0 +1,51 @@
+{
+  "id": "refrigerated-truck",
+  "name": "冷藏运输车",
+  "width": 1418,
+  "height": 597,
+  "parts": [
+    {
+      "id": "coldTruckCab",
+      "name": "车头",
+      "file": "puzzle/refrigerated-truck/coldTruckCab.webp",
+      "x": 0,
+      "y": 143,
+      "w": 450,
+      "h": 454
+    },
+    {
+      "id": "coldTruckRear",
+      "name": "车尾",
+      "file": "puzzle/refrigerated-truck/coldTruckRear.webp",
+      "x": 380,
+      "y": 365,
+      "w": 1038,
+      "h": 232
+    },
+    {
+      "id": "coldTruckCargo",
+      "name": "车厢",
+      "file": "puzzle/refrigerated-truck/coldTruckCargo.webp",
+      "x": 326,
+      "y": 0,
+      "w": 1088,
+      "h": 399
+    },
+    {
+      "id": "coldTruckDoor",
+      "name": "门",
+      "file": "puzzle/refrigerated-truck/coldTruckDoor.webp",
+      "x": 1102,
+      "y": 53,
+      "w": 240,
+      "h": 318
+    }
+  ],
+  "layers": [
+    "coldTruckRear",
+    "coldTruckCargo",
+    "coldTruckCab",
+    "coldTruckDoor"
+  ],
+  "intro": "coldTruckIntro"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "手扶拖拉机",
+  "intro": "walkTracIntro",
+  "layers": [
+    "walkTracTrailer",
+    "walkTracBase",
+    "walkTracBars"
+  ],
+  "parts": [
+    {
+      "id": "walkTracBase",
+      "name": "动力底盘",
+      "sheet": "base.png",
+      "cell": [
+        0,
+        0,
+        736,
+        510
+      ],
+      "position": [
+        0,
+        145
+      ],
+      "scale": 1
+    },
+    {
+      "id": "walkTracBars",
+      "name": "操纵扶手",
+      "sheet": "cab.png",
+      "cell": [
+        0,
+        0,
+        653,
+        340
+      ],
+      "position": [
+        446,
+        17
+      ],
+      "scale": 0.9
+    },
+    {
+      "id": "walkTracTrailer",
+      "name": "运砖拖车",
+      "sheet": "tool.png",
+      "cell": [
+        0,
+        0,
+        1173,
+        515
+      ],
+      "position": [
+        692,
+        152
+      ],
+      "scale": 0.83
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "pneumatic-waste-collector",
+  "name": "气力垃圾收集车",
+  "width": 1493,
+  "height": 544,
+  "parts": [
+    {
+      "id": "pneuWasteCab",
+      "name": "车头",
+      "file": "puzzle/pneumatic-waste-collector/pneuWasteCab.webp",
+      "x": 995,
+      "y": 0,
+      "w": 498,
+      "h": 544
+    },
+    {
+      "id": "pneuWasteRear",
+      "name": "集装车厢",
+      "file": "puzzle/pneumatic-waste-collector/pneuWasteRear.webp",
+      "x": 474,
+      "y": 0,
+      "w": 656,
+      "h": 544
+    },
+    {
+      "id": "pneuWasteHose",
+      "name": "吸送软管",
+      "file": "puzzle/pneumatic-waste-collector/pneuWasteHose.webp",
+      "x": 198,
+      "y": 225,
+      "w": 457,
+      "h": 263
+    },
+    {
+      "id": "pneuWasteInlet",
+      "name": "路边收集口",
+      "file": "puzzle/pneumatic-waste-collector/pneuWasteInlet.webp",
+      "x": 0,
+      "y": 91,
+      "w": 248,
+      "h": 441
+    }
+  ],
+  "layers": [
+    "pneuWasteCab",
+    "pneuWasteRear",
+    "pneuWasteInlet",
+    "pneuWasteHose"
+  ],
+  "intro": "pneuWasteIntro"
+}

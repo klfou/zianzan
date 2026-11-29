@@ -1,0 +1,31 @@
+{
+  "id": "articulated-4wd-tractor",
+  "name": "铰接式四驱拖拉机",
+  "width": 1256,
+  "height": 825,
+  "parts": [
+    {
+      "id": "jointTracBase",
+      "name": "拖拉机底盘",
+      "file": "puzzle/articulated-4wd-tractor/jointTracBase.webp",
+      "x": 0,
+      "y": 52,
+      "w": 1256,
+      "h": 773
+    },
+    {
+      "id": "jointTracCab",
+      "name": "驾驶舱",
+      "file": "puzzle/articulated-4wd-tractor/jointTracCab.webp",
+      "x": 481,
+      "y": 0,
+      "w": 358,
+      "h": 423
+    }
+  ],
+  "layers": [
+    "jointTracBase",
+    "jointTracCab"
+  ],
+  "intro": "jointTracIntro"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "牵引式铲运机",
+  "intro": "earthScoopIntro",
+  "layers": [
+    "earthScoopTool",
+    "earthScoopBase",
+    "earthScoopCab"
+  ],
+  "parts": [
+    {
+      "id": "earthScoopBase",
+      "name": "拖拉机底盘",
+      "sheet": "base.png",
+      "cell": [
+        0,
+        0,
+        858,
+        551
+      ],
+      "position": [
+        0,
+        122
+      ],
+      "scale": 1
+    },
+    {
+      "id": "earthScoopCab",
+      "name": "驾驶舱",
+      "sheet": "cab.png",
+      "cell": [
+        0,
+        0,
+        453,
+        441
+      ],
+      "position": [
+        342,
+        23
+      ],
+      "scale": 0.86
+    },
+    {
+      "id": "earthScoopTool",
+      "name": "铲运斗",
+      "sheet": "tool.png",
+      "cell": [
+        0,
+        0,
+        1261,
+        464
+      ],
+      "position": [
+        811,
+        193
+      ],
+      "scale": 0.84
+    }
+  ]
+}

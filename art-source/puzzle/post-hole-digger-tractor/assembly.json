@@ -1,0 +1,59 @@
+{
+  "name": "螺旋挖坑拖拉机",
+  "intro": "holeTracIntro",
+  "layers": [
+    "holeTracCab",
+    "holeTracBase",
+    "holeTracTool"
+  ],
+  "parts": [
+    {
+      "id": "holeTracBase",
+      "name": "拖拉机底盘",
+      "sheet": "base.png",
+      "cell": [
+        0,
+        0,
+        835,
+        548
+      ],
+      "position": [
+        0,
+        145
+      ],
+      "scale": 1
+    },
+    {
+      "id": "holeTracCab",
+      "name": "驾驶舱",
+      "sheet": "cab.png",
+      "cell": [
+        0,
+        0,
+        539,
+        421
+      ],
+      "position": [
+        216,
+        9
+      ],
+      "scale": 0.88
+    },
+    {
+      "id": "holeTracTool",
+      "name": "螺旋地钻",
+      "sheet": "tool.png",
+      "cell": [
+        0,
+        0,
+        592,
+        517
+      ],
+      "position": [
+        687,
+        162
+      ],
+      "scale": 1
+    }
+  ]
+}

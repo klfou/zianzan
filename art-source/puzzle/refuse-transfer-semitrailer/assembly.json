@@ -1,0 +1,60 @@
+{
+  "name": "半挂垃圾转运车",
+  "intro": "refuseSemiIntro",
+  "parts": [
+    {
+      "id": "refuseSemiTractor",
+      "name": "牵引车头",
+      "sheet": "refuseSemiTractor.png",
+      "cell": [
+        0,
+        0,
+        539,
+        308
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "id": "refuseSemiTrailer",
+      "name": "转运挂车",
+      "sheet": "refuseSemiTrailer.png",
+      "cell": [
+        0,
+        0,
+        1278,
+        393
+      ],
+      "position": [
+        312,
+        -75
+      ],
+      "scale": 1
+    },
+    {
+      "id": "refuseSemiDoor",
+      "name": "上掀尾门",
+      "sheet": "refuseSemiDoor.png",
+      "cell": [
+        0,
+        0,
+        542,
+        180
+      ],
+      "position": [
+        1305,
+        -124
+      ],
+      "scale": 0.74,
+      "angle": 4
+    }
+  ],
+  "layers": [
+    "refuseSemiTractor",
+    "refuseSemiTrailer",
+    "refuseSemiDoor"
+  ]
+}

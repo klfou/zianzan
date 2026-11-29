@@ -1,0 +1,61 @@
+{
+  "id": "surface-miner",
+  "name": "履带式露天采矿机",
+  "width": 1535,
+  "height": 884,
+  "parts": [
+    {
+      "id": "surfaceMineTracks",
+      "name": "履带底盘",
+      "file": "puzzle/surface-miner/surfaceMineTracks.webp",
+      "x": 570,
+      "y": 461,
+      "w": 965,
+      "h": 395
+    },
+    {
+      "id": "surfaceMineBody",
+      "name": "驾驶室和车身",
+      "file": "puzzle/surface-miner/surfaceMineBody.webp",
+      "x": 611,
+      "y": 0,
+      "w": 893,
+      "h": 570
+    },
+    {
+      "id": "surfaceMineYoke",
+      "name": "升降臂",
+      "file": "puzzle/surface-miner/surfaceMineYoke.webp",
+      "x": 0,
+      "y": 292,
+      "w": 719,
+      "h": 442
+    },
+    {
+      "id": "surfaceMineDrum",
+      "name": "采矿滚筒",
+      "file": "puzzle/surface-miner/surfaceMineDrum.webp",
+      "x": 32,
+      "y": 375,
+      "w": 730,
+      "h": 509
+    }
+  ],
+  "layers": [
+    "surfaceMineTracks",
+    "surfaceMineBody",
+    "surfaceMineYoke",
+    "surfaceMineDrum"
+  ],
+  "intro": "surfaceMineIntro",
+  "foreground": {
+    "part": "surfaceMineYoke",
+    "withPart": "surfaceMineDrum",
+    "insetPercent": [
+      0,
+      0,
+      0,
+      39
+    ]
+  }
+}

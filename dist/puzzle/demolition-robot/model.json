@@ -1,0 +1,61 @@
+{
+  "id": "demolition-robot",
+  "name": "履带式拆除机器人",
+  "width": 1365,
+  "height": 843,
+  "parts": [
+    {
+      "id": "demoBotTracks",
+      "name": "履带底盘",
+      "file": "puzzle/demolition-robot/demoBotTracks.webp",
+      "x": 506,
+      "y": 523,
+      "w": 859,
+      "h": 320
+    },
+    {
+      "id": "demoBotBody",
+      "name": "机身",
+      "file": "puzzle/demolition-robot/demoBotBody.webp",
+      "x": 569,
+      "y": 275,
+      "w": 721,
+      "h": 314
+    },
+    {
+      "id": "demoBotBoom",
+      "name": "大臂",
+      "file": "puzzle/demolition-robot/demoBotBoom.webp",
+      "x": 303,
+      "y": 0,
+      "w": 670,
+      "h": 372
+    },
+    {
+      "id": "demoBotStick",
+      "name": "小臂",
+      "file": "puzzle/demolition-robot/demoBotStick.webp",
+      "x": 48,
+      "y": 52,
+      "w": 329,
+      "h": 299
+    },
+    {
+      "id": "demoBotHammer",
+      "name": "破碎锤",
+      "file": "puzzle/demolition-robot/demoBotHammer.webp",
+      "x": 0,
+      "y": 294,
+      "w": 153,
+      "h": 479
+    }
+  ],
+  "layers": [
+    "demoBotTracks",
+    "demoBotBody",
+    "demoBotBoom",
+    "demoBotStick",
+    "demoBotHammer"
+  ],
+  "intro": "demoBotIntro"
+}

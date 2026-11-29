@@ -1,0 +1,59 @@
+{
+  "name": "碎枝拖拉机",
+  "intro": "branchChipIntro",
+  "layers": [
+    "branchChipBase",
+    "branchChipCab",
+    "branchChipTool"
+  ],
+  "parts": [
+    {
+      "id": "branchChipBase",
+      "name": "拖拉机底盘",
+      "sheet": "base.png",
+      "cell": [
+        0,
+        0,
+        829,
+        426
+      ],
+      "position": [
+        0,
+        260
+      ],
+      "scale": 1
+    },
+    {
+      "id": "branchChipCab",
+      "name": "驾驶舱",
+      "sheet": "cab.png",
+      "cell": [
+        0,
+        0,
+        517,
+        423
+      ],
+      "position": [
+        224,
+        0
+      ],
+      "scale": 0.9
+    },
+    {
+      "id": "branchChipTool",
+      "name": "碎枝机",
+      "sheet": "tool.png",
+      "cell": [
+        0,
+        0,
+        794,
+        582
+      ],
+      "position": [
+        637,
+        171
+      ],
+      "scale": 0.9
+    }
+  ]
+}

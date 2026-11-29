@@ -1,0 +1,92 @@
+{
+  "name": "模块化空间站",
+  "intro": "orbitLabIntro",
+  "parts": [
+    {
+      "id": "orbitLabCore",
+      "name": "核心舱",
+      "cell": [
+        610,
+        180,
+        920,
+        1007
+      ],
+      "position": [
+        596,
+        64
+      ],
+      "scale": 0.99638
+    },
+    {
+      "id": "orbitLabPortModule",
+      "name": "左实验舱",
+      "sheet": "wing-split.png",
+      "cell": [
+        130,
+        50,
+        675,
+        345
+      ],
+      "position": [
+        220,
+        127
+      ],
+      "scale": 0.82
+    },
+    {
+      "id": "orbitLabStarboardModule",
+      "name": "右实验舱",
+      "sheet": "wing-split.png",
+      "cell": [
+        855,
+        50,
+        1400,
+        345
+      ],
+      "position": [
+        826,
+        127
+      ],
+      "scale": 0.82
+    },
+    {
+      "id": "orbitLabLeftWing",
+      "name": "左太阳翼",
+      "sheet": "wing-split.png",
+      "cell": [
+        286,
+        405,
+        590,
+        985
+      ],
+      "position": [
+        7,
+        -13
+      ],
+      "scale": 0.92
+    },
+    {
+      "id": "orbitLabRightWing",
+      "name": "右太阳翼",
+      "sheet": "wing-split.png",
+      "cell": [
+        950,
+        405,
+        1247,
+        985
+      ],
+      "position": [
+        1221,
+        -13
+      ],
+      "scale": 0.92
+    }
+  ],
+  "layers": [
+    "orbitLabLeftWing",
+    "orbitLabRightWing",
+    "orbitLabCore",
+    "orbitLabPortModule",
+    "orbitLabStarboardModule"
+  ]
+}

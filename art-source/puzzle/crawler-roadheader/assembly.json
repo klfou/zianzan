@@ -1,0 +1,99 @@
+{
+  "name": "履带式隧道掘进机",
+  "intro": "roadheadIntro",
+  "parts": [
+    {
+      "id": "roadheadCutter",
+      "name": "截割头",
+      "cell": [
+        0,
+        0,
+        585,
+        405
+      ],
+      "position": [
+        310,
+        -43
+      ],
+      "scale": 0.89,
+      "angle": -12
+    },
+    {
+      "id": "roadheadBoom",
+      "name": "截割臂",
+      "cell": [
+        585,
+        0,
+        1450,
+        420
+      ],
+      "position": [
+        619,
+        11
+      ],
+      "scale": 1
+    },
+    {
+      "id": "roadheadApron",
+      "name": "集料铲板",
+      "cell": [
+        0,
+        425,
+        748,
+        750
+      ],
+      "position": [
+        520,
+        355
+      ],
+      "scale": 1.12
+    },
+    {
+      "id": "roadheadBody",
+      "name": "机身和操作台",
+      "cell": [
+        748,
+        420,
+        1536,
+        774
+      ],
+      "position": [
+        1256,
+        109
+      ],
+      "scale": 1
+    },
+    {
+      "id": "roadheadTracks",
+      "name": "履带底盘",
+      "cell": [
+        270,
+        774,
+        1250,
+        1024
+      ],
+      "position": [
+        1242,
+        428
+      ],
+      "scale": 1
+    }
+  ],
+  "layers": [
+    "roadheadTracks",
+    "roadheadBody",
+    "roadheadCutter",
+    "roadheadBoom",
+    "roadheadApron"
+  ],
+  "foreground": {
+    "part": "roadheadCutter",
+    "withPart": "roadheadBoom",
+    "insetPercent": [
+      0,
+      17,
+      0,
+      0
+    ]
+  }
+}

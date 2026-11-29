@@ -1,0 +1,56 @@
+{
+  "name": "扫雷工程车",
+  "intro": "clearanceIntro",
+  "parts": [
+    {
+      "id": "clearanceChassis",
+      "name": "车轮底盘",
+      "cell": [
+        8,
+        160,
+        771,
+        495
+      ],
+      "position": [
+        195,
+        300
+      ],
+      "scale": 1.33869
+    },
+    {
+      "id": "clearanceBody",
+      "name": "防护车身",
+      "cell": [
+        772,
+        120,
+        1535,
+        451
+      ],
+      "position": [
+        324,
+        36
+      ],
+      "scale": 1.17135
+    },
+    {
+      "id": "clearanceRoller",
+      "name": "前置滚轮",
+      "cell": [
+        421,
+        566,
+        1062,
+        953
+      ],
+      "position": [
+        14,
+        413
+      ],
+      "scale": 0.86808
+    }
+  ],
+  "layers": [
+    "clearanceChassis",
+    "clearanceBody",
+    "clearanceRoller"
+  ]
+}

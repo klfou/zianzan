@@ -1,0 +1,61 @@
+{
+  "id": "double-deck-car-carrier",
+  "name": "双层汽车运输车",
+  "width": 1255,
+  "height": 640,
+  "parts": [
+    {
+      "id": "carrierCab",
+      "name": "车头",
+      "file": "puzzle/double-deck-car-carrier/carrierCab.webp",
+      "x": 0,
+      "y": 158,
+      "w": 550,
+      "h": 482
+    },
+    {
+      "id": "carrierLower",
+      "name": "车尾和下层平台",
+      "file": "puzzle/double-deck-car-carrier/carrierLower.webp",
+      "x": 403,
+      "y": 174,
+      "w": 852,
+      "h": 466
+    },
+    {
+      "id": "carrierUpper",
+      "name": "上层平台",
+      "file": "puzzle/double-deck-car-carrier/carrierUpper.webp",
+      "x": 429,
+      "y": 214,
+      "w": 728,
+      "h": 275
+    },
+    {
+      "id": "carrierRed",
+      "name": "红色小汽车",
+      "file": "puzzle/double-deck-car-carrier/carrierRed.webp",
+      "x": 536,
+      "y": 0,
+      "w": 539,
+      "h": 226
+    },
+    {
+      "id": "carrierBlue",
+      "name": "蓝色小汽车",
+      "file": "puzzle/double-deck-car-carrier/carrierBlue.webp",
+      "x": 513,
+      "y": 276,
+      "w": 565,
+      "h": 203
+    }
+  ],
+  "layers": [
+    "carrierCab",
+    "carrierLower",
+    "carrierUpper",
+    "carrierRed",
+    "carrierBlue"
+  ],
+  "intro": "carrierIntro"
+}

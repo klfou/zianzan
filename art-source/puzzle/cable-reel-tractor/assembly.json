@@ -1,0 +1,59 @@
+{
+  "name": "电缆放线拖拉机",
+  "intro": "cableReelIntro",
+  "layers": [
+    "cableReelTool",
+    "cableReelBase",
+    "cableReelCab"
+  ],
+  "parts": [
+    {
+      "id": "cableReelBase",
+      "name": "拖拉机底盘",
+      "sheet": "base.png",
+      "cell": [
+        0,
+        0,
+        810,
+        506
+      ],
+      "position": [
+        0,
+        128
+      ],
+      "scale": 1
+    },
+    {
+      "id": "cableReelCab",
+      "name": "驾驶舱",
+      "sheet": "cab.png",
+      "cell": [
+        0,
+        0,
+        466,
+        420
+      ],
+      "position": [
+        285,
+        34
+      ],
+      "scale": 0.9
+    },
+    {
+      "id": "cableReelTool",
+      "name": "放线拖车",
+      "sheet": "tool.png",
+      "cell": [
+        0,
+        0,
+        837,
+        550
+      ],
+      "position": [
+        773,
+        6
+      ],
+      "scale": 1.1
+    }
+  ]
+}

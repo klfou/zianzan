@@ -1,0 +1,59 @@
+{
+  "name": "移树拖拉机",
+  "intro": "treeSpadeIntro",
+  "layers": [
+    "treeSpadeCab",
+    "treeSpadeBase",
+    "treeSpadeTool"
+  ],
+  "parts": [
+    {
+      "id": "treeSpadeBase",
+      "name": "拖拉机底盘",
+      "sheet": "base.png",
+      "cell": [
+        0,
+        0,
+        734,
+        407
+      ],
+      "position": [
+        0,
+        278
+      ],
+      "scale": 1
+    },
+    {
+      "id": "treeSpadeCab",
+      "name": "驾驶舱",
+      "sheet": "cab.png",
+      "cell": [
+        0,
+        0,
+        459,
+        401
+      ],
+      "position": [
+        215,
+        21
+      ],
+      "scale": 0.92
+    },
+    {
+      "id": "treeSpadeTool",
+      "name": "移树铲",
+      "sheet": "tool.png",
+      "cell": [
+        0,
+        0,
+        535,
+        612
+      ],
+      "position": [
+        590,
+        39
+      ],
+      "scale": 1.04
+    }
+  ]
+}

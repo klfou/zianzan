@@ -1,0 +1,41 @@
+{
+  "id": "rock-picker-tractor",
+  "name": "捡石拖拉机",
+  "width": 1658,
+  "height": 582,
+  "parts": [
+    {
+      "id": "stonePickBase",
+      "name": "拖拉机底盘",
+      "file": "puzzle/rock-picker-tractor/stonePickBase.webp",
+      "x": 0,
+      "y": 112,
+      "w": 780,
+      "h": 470
+    },
+    {
+      "id": "stonePickCab",
+      "name": "驾驶舱",
+      "file": "puzzle/rock-picker-tractor/stonePickCab.webp",
+      "x": 289,
+      "y": 0,
+      "w": 417,
+      "h": 381
+    },
+    {
+      "id": "stonePickTool",
+      "name": "捡石机",
+      "file": "puzzle/rock-picker-tractor/stonePickTool.webp",
+      "x": 738,
+      "y": 161,
+      "w": 920,
+      "h": 406
+    }
+  ],
+  "layers": [
+    "stonePickTool",
+    "stonePickBase",
+    "stonePickCab"
+  ],
+  "intro": "stonePickIntro"
+}

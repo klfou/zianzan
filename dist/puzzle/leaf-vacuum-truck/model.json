@@ -1,0 +1,41 @@
+{
+  "id": "leaf-vacuum-truck",
+  "name": "吸叶车",
+  "width": 1779,
+  "height": 569,
+  "parts": [
+    {
+      "id": "leafVacCab",
+      "name": "车头",
+      "file": "puzzle/leaf-vacuum-truck/leafVacCab.webp",
+      "x": 0,
+      "y": 58,
+      "w": 525,
+      "h": 510
+    },
+    {
+      "id": "leafVacRear",
+      "name": "集叶车厢",
+      "file": "puzzle/leaf-vacuum-truck/leafVacRear.webp",
+      "x": 332,
+      "y": 0,
+      "w": 762,
+      "h": 569
+    },
+    {
+      "id": "leafVacHose",
+      "name": "吸叶管",
+      "file": "puzzle/leaf-vacuum-truck/leafVacHose.webp",
+      "x": 972,
+      "y": 94,
+      "w": 807,
+      "h": 411
+    }
+  ],
+  "layers": [
+    "leafVacCab",
+    "leafVacRear",
+    "leafVacHose"
+  ],
+  "intro": "leafVacIntro"
+}

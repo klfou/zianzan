@@ -1,0 +1,56 @@
+{
+  "name": "磁力清扫车",
+  "intro": "magRoadIntro",
+  "layers": [
+    "magRoadRear",
+    "magRoadCab",
+    "magRoadDrum"
+  ],
+  "parts": [
+    {
+      "id": "magRoadCab",
+      "name": "车头",
+      "cell": [
+        0,
+        0,
+        775,
+        622
+      ],
+      "position": [
+        99,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "id": "magRoadRear",
+      "name": "后收集斗",
+      "cell": [
+        775,
+        0,
+        1536,
+        622
+      ],
+      "position": [
+        456,
+        175
+      ],
+      "scale": 1
+    },
+    {
+      "id": "magRoadDrum",
+      "name": "磁力滚筒",
+      "cell": [
+        0,
+        622,
+        1536,
+        1024
+      ],
+      "position": [
+        55,
+        414
+      ],
+      "scale": 0.37
+    }
+  ]
+}

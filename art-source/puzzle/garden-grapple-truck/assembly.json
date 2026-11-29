@@ -1,0 +1,72 @@
+{
+  "name": "抓斗式园林垃圾车",
+  "intro": "yardGrabIntro",
+  "layers": [
+    "yardGrabArm",
+    "yardGrabClaw",
+    "yardGrabRear",
+    "yardGrabCab"
+  ],
+  "parts": [
+    {
+      "id": "yardGrabCab",
+      "name": "车头",
+      "cell": [
+        0,
+        0,
+        750,
+        510
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "id": "yardGrabRear",
+      "name": "敞口车厢",
+      "cell": [
+        751,
+        0,
+        1536,
+        500
+      ],
+      "position": [
+        590,
+        61
+      ],
+      "scale": 1.05
+    },
+    {
+      "id": "yardGrabArm",
+      "name": "吊臂",
+      "cell": [
+        0,
+        503,
+        762,
+        1024
+      ],
+      "position": [
+        452,
+        -400
+      ],
+      "scale": 1.42
+    },
+    {
+      "id": "yardGrabClaw",
+      "name": "抓斗和树枝",
+      "cell": [
+        764,
+        503,
+        1536,
+        1024
+      ],
+      "position": [
+        1137,
+        -100
+      ],
+      "scale": 0.58
+    }
+  ]
+}

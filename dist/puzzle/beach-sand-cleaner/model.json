@@ -1,0 +1,41 @@
+{
+  "id": "beach-sand-cleaner",
+  "name": "沙滩清洁车",
+  "width": 1378,
+  "height": 601,
+  "parts": [
+    {
+      "id": "beachRakeFront",
+      "name": "驾驶台和前轮",
+      "file": "puzzle/beach-sand-cleaner/beachRakeFront.webp",
+      "x": 516,
+      "y": 0,
+      "w": 653,
+      "h": 571
+    },
+    {
+      "id": "beachRakeRear",
+      "name": "后轮收集斗",
+      "file": "puzzle/beach-sand-cleaner/beachRakeRear.webp",
+      "x": 0,
+      "y": 126,
+      "w": 550,
+      "h": 445
+    },
+    {
+      "id": "beachRakeScreen",
+      "name": "筛沙器",
+      "file": "puzzle/beach-sand-cleaner/beachRakeScreen.webp",
+      "x": 859,
+      "y": 302,
+      "w": 519,
+      "h": 299
+    }
+  ],
+  "layers": [
+    "beachRakeRear",
+    "beachRakeFront",
+    "beachRakeScreen"
+  ],
+  "intro": "beachRakeIntro"
+}

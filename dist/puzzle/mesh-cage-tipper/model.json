@@ -1,0 +1,41 @@
+{
+  "id": "mesh-cage-tipper",
+  "name": "网栏自卸车",
+  "width": 1256,
+  "height": 598,
+  "parts": [
+    {
+      "id": "meshTipCab",
+      "name": "车头",
+      "file": "puzzle/mesh-cage-tipper/meshTipCab.webp",
+      "x": 0,
+      "y": 132,
+      "w": 410,
+      "h": 466
+    },
+    {
+      "id": "meshTipRear",
+      "name": "后车架",
+      "file": "puzzle/mesh-cage-tipper/meshTipRear.webp",
+      "x": 351,
+      "y": 358,
+      "w": 705,
+      "h": 239
+    },
+    {
+      "id": "meshTipBed",
+      "name": "网栏车斗",
+      "file": "puzzle/mesh-cage-tipper/meshTipBed.webp",
+      "x": 335,
+      "y": 0,
+      "w": 921,
+      "h": 425
+    }
+  ],
+  "layers": [
+    "meshTipRear",
+    "meshTipCab",
+    "meshTipBed"
+  ],
+  "intro": "meshTipIntro"
+}

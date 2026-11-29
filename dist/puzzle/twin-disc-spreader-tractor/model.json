@@ -1,0 +1,41 @@
+{
+  "id": "twin-disc-spreader-tractor",
+  "name": "双盘撒肥拖拉机",
+  "width": 1098,
+  "height": 794,
+  "parts": [
+    {
+      "id": "discFeedBase",
+      "name": "拖拉机底盘",
+      "file": "puzzle/twin-disc-spreader-tractor/discFeedBase.webp",
+      "x": 0,
+      "y": 209,
+      "w": 840,
+      "h": 585
+    },
+    {
+      "id": "discFeedCab",
+      "name": "驾驶舱",
+      "file": "puzzle/twin-disc-spreader-tractor/discFeedCab.webp",
+      "x": 260,
+      "y": 0,
+      "w": 442,
+      "h": 420
+    },
+    {
+      "id": "discFeedTool",
+      "name": "双盘撒肥机",
+      "file": "puzzle/twin-disc-spreader-tractor/discFeedTool.webp",
+      "x": 579,
+      "y": 435,
+      "w": 519,
+      "h": 314
+    }
+  ],
+  "layers": [
+    "discFeedBase",
+    "discFeedCab",
+    "discFeedTool"
+  ],
+  "intro": "discFeedIntro"
+}

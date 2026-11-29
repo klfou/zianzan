@@ -1,0 +1,41 @@
+{
+  "id": "magnetic-road-sweeper",
+  "name": "磁力清扫车",
+  "width": 963,
+  "height": 606,
+  "parts": [
+    {
+      "id": "magRoadCab",
+      "name": "车头",
+      "file": "puzzle/magnetic-road-sweeper/magRoadCab.webp",
+      "x": 44,
+      "y": 0,
+      "w": 487,
+      "h": 606
+    },
+    {
+      "id": "magRoadRear",
+      "name": "后收集斗",
+      "file": "puzzle/magnetic-road-sweeper/magRoadRear.webp",
+      "x": 401,
+      "y": 175,
+      "w": 562,
+      "h": 412
+    },
+    {
+      "id": "magRoadDrum",
+      "name": "磁力滚筒",
+      "file": "puzzle/magnetic-road-sweeper/magRoadDrum.webp",
+      "x": 0,
+      "y": 414,
+      "w": 243,
+      "h": 141
+    }
+  ],
+  "layers": [
+    "magRoadRear",
+    "magRoadCab",
+    "magRoadDrum"
+  ],
+  "intro": "magRoadIntro"
+}

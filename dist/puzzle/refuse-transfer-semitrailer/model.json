@@ -1,0 +1,41 @@
+{
+  "id": "refuse-transfer-semitrailer",
+  "name": "半挂垃圾转运车",
+  "width": 1702,
+  "height": 442,
+  "parts": [
+    {
+      "id": "refuseSemiTractor",
+      "name": "牵引车头",
+      "file": "puzzle/refuse-transfer-semitrailer/refuseSemiTractor.webp",
+      "x": 0,
+      "y": 124,
+      "w": 539,
+      "h": 308
+    },
+    {
+      "id": "refuseSemiTrailer",
+      "name": "转运挂车",
+      "file": "puzzle/refuse-transfer-semitrailer/refuseSemiTrailer.webp",
+      "x": 312,
+      "y": 49,
+      "w": 1278,
+      "h": 393
+    },
+    {
+      "id": "refuseSemiDoor",
+      "name": "上掀尾门",
+      "file": "puzzle/refuse-transfer-semitrailer/refuseSemiDoor.webp",
+      "x": 1305,
+      "y": 0,
+      "w": 397,
+      "h": 152
+    }
+  ],
+  "layers": [
+    "refuseSemiTractor",
+    "refuseSemiTrailer",
+    "refuseSemiDoor"
+  ],
+  "intro": "refuseSemiIntro"
+}

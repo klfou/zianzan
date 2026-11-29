@@ -1,0 +1,76 @@
+{
+  "name": "气力垃圾收集车",
+  "intro": "pneuWasteIntro",
+  "parts": [
+    {
+      "id": "pneuWasteCab",
+      "name": "车头",
+      "sheet": "pneuWasteCab.png",
+      "cell": [
+        0,
+        0,
+        498,
+        544
+      ],
+      "position": [
+        1047,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "id": "pneuWasteRear",
+      "name": "集装车厢",
+      "sheet": "pneuWasteRear.png",
+      "cell": [
+        0,
+        0,
+        656,
+        544
+      ],
+      "position": [
+        526,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "id": "pneuWasteHose",
+      "name": "吸送软管",
+      "sheet": "pneuWasteHose.png",
+      "cell": [
+        0,
+        0,
+        586,
+        337
+      ],
+      "position": [
+        250,
+        225
+      ],
+      "scale": 0.78
+    },
+    {
+      "id": "pneuWasteInlet",
+      "name": "路边收集口",
+      "sheet": "pneuWasteInlet.png",
+      "cell": [
+        0,
+        0,
+        295,
+        525
+      ],
+      "position": [
+        52,
+        91
+      ],
+      "scale": 0.84
+    }
+  ],
+  "layers": [
+    "pneuWasteCab",
+    "pneuWasteRear",
+    "pneuWasteInlet",
+    "pneuWasteHose"
+  ]
+}

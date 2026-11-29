@@ -1,0 +1,41 @@
+{
+  "id": "four-row-planter-tractor",
+  "name": "四行播种拖拉机",
+  "width": 1174,
+  "height": 871,
+  "parts": [
+    {
+      "id": "fourSeedBase",
+      "name": "拖拉机底盘",
+      "file": "puzzle/four-row-planter-tractor/fourSeedBase.webp",
+      "x": 0,
+      "y": 307,
+      "w": 859,
+      "h": 452
+    },
+    {
+      "id": "fourSeedCab",
+      "name": "驾驶舱",
+      "file": "puzzle/four-row-planter-tractor/fourSeedCab.webp",
+      "x": 200,
+      "y": 0,
+      "w": 501,
+      "h": 440
+    },
+    {
+      "id": "fourSeedTool",
+      "name": "四行播种机",
+      "file": "puzzle/four-row-planter-tractor/fourSeedTool.webp",
+      "x": 411,
+      "y": 493,
+      "w": 763,
+      "h": 378
+    }
+  ],
+  "layers": [
+    "fourSeedCab",
+    "fourSeedBase",
+    "fourSeedTool"
+  ],
+  "intro": "fourSeedIntro"
+}

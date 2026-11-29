@@ -1,0 +1,41 @@
+{
+  "id": "compact-twin-brush-sweeper",
+  "name": "前置双刷清扫车",
+  "width": 1097,
+  "height": 698,
+  "parts": [
+    {
+      "id": "twinBroomCab",
+      "name": "车头",
+      "file": "puzzle/compact-twin-brush-sweeper/twinBroomCab.webp",
+      "x": 404,
+      "y": 0,
+      "w": 629,
+      "h": 670
+    },
+    {
+      "id": "twinBroomRear",
+      "name": "集尘车厢",
+      "file": "puzzle/compact-twin-brush-sweeper/twinBroomRear.webp",
+      "x": 0,
+      "y": 61,
+      "w": 491,
+      "h": 604
+    },
+    {
+      "id": "twinBroomBrush",
+      "name": "双刷吸嘴",
+      "file": "puzzle/compact-twin-brush-sweeper/twinBroomBrush.webp",
+      "x": 589,
+      "y": 526,
+      "w": 508,
+      "h": 172
+    }
+  ],
+  "layers": [
+    "twinBroomRear",
+    "twinBroomCab",
+    "twinBroomBrush"
+  ],
+  "intro": "twinBroomIntro"
+}

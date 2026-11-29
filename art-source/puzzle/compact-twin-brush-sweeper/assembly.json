@@ -1,0 +1,59 @@
+{
+  "name": "前置双刷清扫车",
+  "intro": "twinBroomIntro",
+  "parts": [
+    {
+      "id": "twinBroomCab",
+      "name": "车头",
+      "sheet": "twinBroomCab.png",
+      "cell": [
+        0,
+        0,
+        629,
+        670
+      ],
+      "position": [
+        404,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "id": "twinBroomRear",
+      "name": "集尘车厢",
+      "sheet": "twinBroomRear.png",
+      "cell": [
+        0,
+        0,
+        491,
+        604
+      ],
+      "position": [
+        0,
+        61
+      ],
+      "scale": 1
+    },
+    {
+      "id": "twinBroomBrush",
+      "name": "双刷吸嘴",
+      "sheet": "twinBroomBrush.png",
+      "cell": [
+        0,
+        0,
+        1015,
+        344
+      ],
+      "position": [
+        589,
+        526
+      ],
+      "scale": 0.5
+    }
+  ],
+  "layers": [
+    "twinBroomRear",
+    "twinBroomCab",
+    "twinBroomBrush"
+  ]
+}

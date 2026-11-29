@@ -1,0 +1,61 @@
+{
+  "id": "wind-turbine",
+  "name": "风力发电机",
+  "width": 877,
+  "height": 1440,
+  "parts": [
+    {
+      "id": "windGenBase",
+      "name": "底座",
+      "file": "puzzle/wind-turbine/windGenBase.webp",
+      "x": 328,
+      "y": 1290,
+      "w": 410,
+      "h": 150
+    },
+    {
+      "id": "windGenSupport",
+      "name": "撑杆",
+      "file": "puzzle/wind-turbine/windGenSupport.webp",
+      "x": 347,
+      "y": 454,
+      "w": 488,
+      "h": 878
+    },
+    {
+      "id": "windGenTopBlade",
+      "name": "上叶片",
+      "file": "puzzle/wind-turbine/windGenTopBlade.webp",
+      "x": 385,
+      "y": 0,
+      "w": 97,
+      "h": 522
+    },
+    {
+      "id": "windGenLeftBlade",
+      "name": "左下叶片",
+      "file": "puzzle/wind-turbine/windGenLeftBlade.webp",
+      "x": 0,
+      "y": 596,
+      "w": 402,
+      "h": 243
+    },
+    {
+      "id": "windGenRightBlade",
+      "name": "右下叶片",
+      "file": "puzzle/wind-turbine/windGenRightBlade.webp",
+      "x": 474,
+      "y": 599,
+      "w": 403,
+      "h": 244
+    }
+  ],
+  "layers": [
+    "windGenBase",
+    "windGenSupport",
+    "windGenTopBlade",
+    "windGenLeftBlade",
+    "windGenRightBlade"
+  ],
+  "intro": "windGenIntro"
+}

@@ -1,0 +1,59 @@
+{
+  "name": "旋耕拖拉机",
+  "intro": "rotTillIntro",
+  "layers": [
+    "rotTillTool",
+    "rotTillBase",
+    "rotTillCab"
+  ],
+  "parts": [
+    {
+      "id": "rotTillBase",
+      "name": "拖拉机底盘",
+      "sheet": "base.png",
+      "cell": [
+        0,
+        0,
+        877,
+        600
+      ],
+      "position": [
+        0,
+        77
+      ],
+      "scale": 1
+    },
+    {
+      "id": "rotTillCab",
+      "name": "驾驶舱",
+      "sheet": "cab.png",
+      "cell": [
+        0,
+        0,
+        502,
+        456
+      ],
+      "position": [
+        372,
+        26
+      ],
+      "scale": 0.87
+    },
+    {
+      "id": "rotTillTool",
+      "name": "旋耕机",
+      "sheet": "tool.png",
+      "cell": [
+        0,
+        0,
+        638,
+        409
+      ],
+      "position": [
+        724,
+        310
+      ],
+      "scale": 0.74
+    }
+  ]
+}

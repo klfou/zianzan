@@ -1,0 +1,58 @@
+{
+  "name": "高喷消防车",
+  "intro": "waterTowerIntro",
+  "layers": [
+    "waterTowerRear",
+    "waterTowerCab",
+    "waterTowerBoom"
+  ],
+  "parts": [
+    {
+      "id": "waterTowerCab",
+      "name": "车头",
+      "cell": [
+        0,
+        0,
+        912,
+        724
+      ],
+      "position": [
+        0,
+        352
+      ],
+      "scale": 0.8,
+      "sheet": "revised.png"
+    },
+    {
+      "id": "waterTowerRear",
+      "name": "车尾",
+      "cell": [
+        912,
+        0,
+        2172,
+        724
+      ],
+      "position": [
+        535,
+        433
+      ],
+      "scale": 0.8,
+      "sheet": "revised.png"
+    },
+    {
+      "id": "waterTowerBoom",
+      "name": "举高喷水臂",
+      "cell": [
+        0,
+        0,
+        1536,
+        535
+      ],
+      "position": [
+        180,
+        0
+      ],
+      "scale": 0.9
+    }
+  ]
+}

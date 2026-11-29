@@ -1,0 +1,41 @@
+{
+  "id": "forestry-mulcher-tractor",
+  "name": "林地粉碎拖拉机",
+  "width": 1225,
+  "height": 767,
+  "parts": [
+    {
+      "id": "woodMulchBase",
+      "name": "拖拉机底盘",
+      "file": "puzzle/forestry-mulcher-tractor/woodMulchBase.webp",
+      "x": 0,
+      "y": 307,
+      "w": 832,
+      "h": 427
+    },
+    {
+      "id": "woodMulchCab",
+      "name": "驾驶舱",
+      "file": "puzzle/forestry-mulcher-tractor/woodMulchCab.webp",
+      "x": 232,
+      "y": 0,
+      "w": 473,
+      "h": 417
+    },
+    {
+      "id": "woodMulchTool",
+      "name": "粉碎机",
+      "file": "puzzle/forestry-mulcher-tractor/woodMulchTool.webp",
+      "x": 551,
+      "y": 389,
+      "w": 674,
+      "h": 378
+    }
+  ],
+  "layers": [
+    "woodMulchCab",
+    "woodMulchBase",
+    "woodMulchTool"
+  ],
+  "intro": "woodMulchIntro"
+}

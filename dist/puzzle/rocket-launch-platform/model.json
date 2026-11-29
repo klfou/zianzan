@@ -1,0 +1,61 @@
+{
+  "id": "rocket-launch-platform",
+  "name": "运载火箭发射台",
+  "width": 1134,
+  "height": 1237,
+  "parts": [
+    {
+      "id": "launchPadBase",
+      "name": "发射平台",
+      "file": "puzzle/rocket-launch-platform/launchPadBase.webp",
+      "x": 0,
+      "y": 899,
+      "w": 716,
+      "h": 338
+    },
+    {
+      "id": "launchPadTower",
+      "name": "勤务塔",
+      "file": "puzzle/rocket-launch-platform/launchPadTower.webp",
+      "x": 399,
+      "y": 27,
+      "w": 735,
+      "h": 1181
+    },
+    {
+      "id": "launchPadCore",
+      "name": "火箭主体",
+      "file": "puzzle/rocket-launch-platform/launchPadCore.webp",
+      "x": 270,
+      "y": 0,
+      "w": 171,
+      "h": 940
+    },
+    {
+      "id": "launchPadLeftBooster",
+      "name": "左助推器",
+      "file": "puzzle/rocket-launch-platform/launchPadLeftBooster.webp",
+      "x": 211,
+      "y": 495,
+      "w": 89,
+      "h": 437
+    },
+    {
+      "id": "launchPadRightBooster",
+      "name": "右助推器",
+      "file": "puzzle/rocket-launch-platform/launchPadRightBooster.webp",
+      "x": 410,
+      "y": 495,
+      "w": 88,
+      "h": 437
+    }
+  ],
+  "layers": [
+    "launchPadBase",
+    "launchPadTower",
+    "launchPadCore",
+    "launchPadLeftBooster",
+    "launchPadRightBooster"
+  ],
+  "intro": "launchPadIntro"
+}

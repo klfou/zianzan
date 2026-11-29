@@ -7,7 +7,7 @@
 在项目根目录运行静态服务器。
 
 ```sh
-python -m http.server 8017 --directory dist
+python scripts/serve-puzzle.py 8017 --bind 0.0.0.0
 ```
 
 电脑浏览器打开 http://localhost:8017/ 。同一局域网内的 iPad 可在 Safari 打开电脑的局域网 IP 和端口 8017。

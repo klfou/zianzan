@@ -1,0 +1,51 @@
+{
+  "id": "comms-satellite",
+  "name": "通信卫星",
+  "width": 1677,
+  "height": 785,
+  "parts": [
+    {
+      "id": "comSatBody",
+      "name": "卫星本体",
+      "file": "puzzle/comms-satellite/comSatBody.webp",
+      "x": 567,
+      "y": 330,
+      "w": 540,
+      "h": 455
+    },
+    {
+      "id": "comSatLeft",
+      "name": "左太阳翼",
+      "file": "puzzle/comms-satellite/comSatLeft.webp",
+      "x": 0,
+      "y": 399,
+      "w": 602,
+      "h": 293
+    },
+    {
+      "id": "comSatRight",
+      "name": "右太阳翼",
+      "file": "puzzle/comms-satellite/comSatRight.webp",
+      "x": 1075,
+      "y": 399,
+      "w": 602,
+      "h": 293
+    },
+    {
+      "id": "comSatDish",
+      "name": "通信天线",
+      "file": "puzzle/comms-satellite/comSatDish.webp",
+      "x": 599,
+      "y": 0,
+      "w": 472,
+      "h": 382
+    }
+  ],
+  "layers": [
+    "comSatBody",
+    "comSatLeft",
+    "comSatRight",
+    "comSatDish"
+  ],
+  "intro": "comSatIntro"
+}

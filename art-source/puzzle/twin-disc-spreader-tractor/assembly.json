@@ -1,0 +1,59 @@
+{
+  "name": "双盘撒肥拖拉机",
+  "intro": "discFeedIntro",
+  "layers": [
+    "discFeedBase",
+    "discFeedCab",
+    "discFeedTool"
+  ],
+  "parts": [
+    {
+      "id": "discFeedBase",
+      "name": "拖拉机底盘",
+      "sheet": "base.png",
+      "cell": [
+        0,
+        0,
+        840,
+        585
+      ],
+      "position": [
+        0,
+        207
+      ],
+      "scale": 1
+    },
+    {
+      "id": "discFeedCab",
+      "name": "驾驶舱",
+      "sheet": "cab.png",
+      "cell": [
+        0,
+        0,
+        539,
+        512
+      ],
+      "position": [
+        260,
+        -2
+      ],
+      "scale": 0.82
+    },
+    {
+      "id": "discFeedTool",
+      "name": "双盘撒肥机",
+      "sheet": "tool.png",
+      "cell": [
+        0,
+        0,
+        666,
+        402
+      ],
+      "position": [
+        579,
+        433
+      ],
+      "scale": 0.78
+    }
+  ]
+}

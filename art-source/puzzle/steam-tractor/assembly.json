@@ -1,0 +1,40 @@
+{
+  "name": "蒸汽拖拉机",
+  "intro": "steamTracIntro",
+  "layers": [
+    "steamTracDeck",
+    "steamTracBase"
+  ],
+  "parts": [
+    {
+      "id": "steamTracBase",
+      "name": "动力底盘",
+      "cell": [
+        0,
+        0,
+        1360,
+        826
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "id": "steamTracDeck",
+      "name": "露天驾驶台",
+      "cell": [
+        1360,
+        0,
+        1894,
+        826
+      ],
+      "position": [
+        936,
+        211
+      ],
+      "scale": 0.82
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "snow-blower-tractor",
+  "name": "抛雪拖拉机",
+  "width": 1302,
+  "height": 693,
+  "parts": [
+    {
+      "id": "snowTracBase",
+      "name": "拖拉机底盘",
+      "file": "puzzle/snow-blower-tractor/snowTracBase.webp",
+      "x": 0,
+      "y": 188,
+      "w": 855,
+      "h": 500
+    },
+    {
+      "id": "snowTracCab",
+      "name": "驾驶舱",
+      "file": "puzzle/snow-blower-tractor/snowTracCab.webp",
+      "x": 242,
+      "y": 0,
+      "w": 453,
+      "h": 366
+    },
+    {
+      "id": "snowTracTool",
+      "name": "抛雪机",
+      "file": "puzzle/snow-blower-tractor/snowTracTool.webp",
+      "x": 650,
+      "y": 95,
+      "w": 652,
+      "h": 598
+    }
+  ],
+  "layers": [
+    "snowTracCab",
+    "snowTracBase",
+    "snowTracTool"
+  ],
+  "intro": "snowTracIntro"
+}

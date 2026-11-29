@@ -1,0 +1,59 @@
+{
+  "name": "抛雪拖拉机",
+  "intro": "snowTracIntro",
+  "layers": [
+    "snowTracCab",
+    "snowTracBase",
+    "snowTracTool"
+  ],
+  "parts": [
+    {
+      "id": "snowTracBase",
+      "name": "拖拉机底盘",
+      "sheet": "base.png",
+      "cell": [
+        0,
+        0,
+        855,
+        500
+      ],
+      "position": [
+        0,
+        188
+      ],
+      "scale": 1
+    },
+    {
+      "id": "snowTracCab",
+      "name": "驾驶舱",
+      "sheet": "cab.png",
+      "cell": [
+        0,
+        0,
+        527,
+        425
+      ],
+      "position": [
+        242,
+        0
+      ],
+      "scale": 0.86
+    },
+    {
+      "id": "snowTracTool",
+      "name": "抛雪机",
+      "sheet": "tool.png",
+      "cell": [
+        0,
+        0,
+        639,
+        586
+      ],
+      "position": [
+        650,
+        95
+      ],
+      "scale": 1.02
+    }
+  ]
+}

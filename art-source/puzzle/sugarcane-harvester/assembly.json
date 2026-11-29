@@ -1,0 +1,88 @@
+{
+  "name": "甘蔗收割机",
+  "intro": "caneIntro",
+  "layers": [
+    "caneElevator",
+    "caneChassis",
+    "caneCab",
+    "caneHeader",
+    "caneTopper"
+  ],
+  "parts": [
+    {
+      "id": "caneHeader",
+      "name": "收割头",
+      "cell": [
+        0,
+        0,
+        600,
+        350
+      ],
+      "position": [
+        15,
+        433
+      ],
+      "scale": 1.16
+    },
+    {
+      "id": "caneTopper",
+      "name": "切梢臂",
+      "cell": [
+        600,
+        0,
+        1199,
+        331
+      ],
+      "position": [
+        -45,
+        265
+      ],
+      "scale": 0.8
+    },
+    {
+      "id": "caneCab",
+      "name": "驾驶室",
+      "cell": [
+        0,
+        354,
+        500,
+        847
+      ],
+      "position": [
+        376,
+        169
+      ],
+      "scale": 1.08
+    },
+    {
+      "id": "caneChassis",
+      "name": "履带车身",
+      "cell": [
+        0,
+        853,
+        1199,
+        1352
+      ],
+      "position": [
+        330,
+        250
+      ],
+      "scale": 1.15
+    },
+    {
+      "id": "caneElevator",
+      "name": "卸料输送带",
+      "cell": [
+        592,
+        330,
+        1199,
+        818
+      ],
+      "position": [
+        1033,
+        64
+      ],
+      "scale": 1.18
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "铰接式四驱拖拉机",
+  "intro": "jointTracIntro",
+  "layers": [
+    "jointTracBase",
+    "jointTracCab"
+  ],
+  "parts": [
+    {
+      "id": "jointTracBase",
+      "name": "拖拉机底盘",
+      "cell": [
+        0,
+        0,
+        1292,
+        887
+      ],
+      "position": [
+        0,
+        56
+      ],
+      "scale": 1
+    },
+    {
+      "id": "jointTracCab",
+      "name": "驾驶舱",
+      "cell": [
+        1292,
+        0,
+        1774,
+        887
+      ],
+      "position": [
+        481,
+        4
+      ],
+      "scale": 0.79
+    }
+  ]
+}

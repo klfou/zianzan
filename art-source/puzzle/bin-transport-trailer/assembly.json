@@ -1,0 +1,10 @@
+{
+  "name": "垃圾桶运输拖车",
+  "intro": "binRigIntro",
+  "layers": ["binRigBins", "binRigPickup", "binRigTrailer"],
+  "parts": [
+    {"id": "binRigPickup", "name": "皮卡车头", "cell": [0, 0, 1536, 378], "position": [0, 0], "scale": 1},
+    {"id": "binRigTrailer", "name": "护栏拖车", "cell": [0, 378, 1536, 721], "position": [805, 122], "scale": 0.72},
+    {"id": "binRigBins", "name": "带盖垃圾桶", "cell": [0, 721, 1536, 1024], "position": [973, 48], "scale": 0.70}
+  ]
+}

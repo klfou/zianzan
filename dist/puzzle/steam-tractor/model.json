@@ -1,0 +1,31 @@
+{
+  "id": "steam-tractor",
+  "name": "蒸汽拖拉机",
+  "width": 1320,
+  "height": 804,
+  "parts": [
+    {
+      "id": "steamTracBase",
+      "name": "动力底盘",
+      "file": "puzzle/steam-tractor/steamTracBase.webp",
+      "x": 0,
+      "y": 0,
+      "w": 1273,
+      "h": 804
+    },
+    {
+      "id": "steamTracDeck",
+      "name": "露天驾驶台",
+      "file": "puzzle/steam-tractor/steamTracDeck.webp",
+      "x": 936,
+      "y": 211,
+      "w": 384,
+      "h": 279
+    }
+  ],
+  "layers": [
+    "steamTracDeck",
+    "steamTracBase"
+  ],
+  "intro": "steamTracIntro"
+}

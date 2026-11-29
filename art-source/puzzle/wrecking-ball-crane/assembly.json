@@ -1,0 +1,89 @@
+{
+  "name": "履带式破拆球吊车",
+  "intro": "wreckCraneIntro",
+  "layers": [
+    "wreckCraneTracks",
+    "wreckCraneBody",
+    "wreckCraneBall",
+    "wreckCraneBoom",
+    "wreckCraneCab"
+  ],
+  "parts": [
+    {
+      "id": "wreckCraneTracks",
+      "name": "履带底盘",
+      "cell": [
+        0,
+        990,
+        850,
+        1290
+      ],
+      "position": [
+        22,
+        925
+      ],
+      "scale": 1
+    },
+    {
+      "id": "wreckCraneBody",
+      "name": "机身和转台",
+      "cell": [
+        0,
+        513,
+        815,
+        990
+      ],
+      "position": [
+        73,
+        520
+      ],
+      "scale": 1
+    },
+    {
+      "id": "wreckCraneCab",
+      "name": "驾驶室",
+      "cell": [
+        820,
+        0,
+        1212,
+        485
+      ],
+      "position": [
+        139,
+        532
+      ],
+      "scale": 0.875
+    },
+    {
+      "id": "wreckCraneBoom",
+      "name": "吊臂",
+      "cell": [
+        0,
+        0,
+        817,
+        513
+      ],
+      "position": [
+        -554,
+        136
+      ],
+      "scale": 1.512776095603883,
+      "angle": -3.367161226662085
+    },
+    {
+      "id": "wreckCraneBall",
+      "name": "破拆球",
+      "cell": [
+        860,
+        480,
+        1200,
+        1290
+      ],
+      "position": [
+        -684,
+        199
+      ],
+      "scale": 1.09
+    }
+  ]
+}

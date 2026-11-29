@@ -1,0 +1,8 @@
+{
+  "windGenIntro": "这是风力发电机。风吹动叶片，它就能发电。",
+  "windGenBase": "这是基座。它稳稳托住高高的塔筒。",
+  "windGenSupport": "这是撑杆。它立在底座上，托住机舱和叶片。",
+  "windGenTopBlade": "这是上叶片。把叶根接到轮毂上，红色尖端朝上。",
+  "windGenLeftBlade": "这是左下叶片。它从轮毂向左下方伸出去。",
+  "windGenRightBlade": "这是右下叶片。它和另外两片叶片一起迎风转动。"
+}

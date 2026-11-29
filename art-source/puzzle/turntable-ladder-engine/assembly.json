@@ -2,43 +2,43 @@
   "name": "云梯消防车",
   "intro": "turnLadderIntro",
   "layers": [
-    "turnLadderBase",
-    "turnLadderCab",
+    "turnLadderRear",
+    "turnLadderFront",
     "turnLadderBasket",
     "turnLadderBoom"
   ],
   "parts": [
     {
-      "id": "turnLadderBase",
-      "name": "器材底盘",
+      "id": "turnLadderFront",
+      "name": "车头",
+      "sheet": "revised.png",
       "cell": [
-        12,
-        943,
-        1224,
-        1231
+        0,
+        0,
+        775,
+        724
       ],
       "position": [
-        171,
-        401
+        131,
+        182
       ],
-      "scale": 1,
-      "scaleX": 1
+      "scale": 0.78
     },
     {
-      "id": "turnLadderCab",
-      "name": "驾驶室",
+      "id": "turnLadderRear",
+      "name": "车尾",
+      "sheet": "revised.png",
       "cell": [
-        12,
-        460,
-        409,
-        917
+        775,
+        0,
+        2172,
+        724
       ],
       "position": [
-        118,
-        152
+        504,
+        398
       ],
-      "scale": 1,
-      "scaleX": 1
+      "scale": 0.78
     },
     {
       "id": "turnLadderBoom",

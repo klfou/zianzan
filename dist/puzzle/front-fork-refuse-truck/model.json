@@ -1,41 +1,61 @@
 {
-  "name": "前装叉举式垃圾车",
-  "intro": "frontForkIntro",
-  "layers": [
-    "frontForkCarrier",
-    "frontForkBox"
-  ],
   "id": "front-fork-refuse-truck",
-  "width": 1876,
-  "height": 584,
+  "name": "前装叉举式垃圾车",
+  "width": 1617,
+  "height": 505,
   "parts": [
     {
-      "id": "frontForkCarrier",
-      "name": "叉举车身",
-      "file": "puzzle/front-fork-refuse-truck/frontForkCarrier.webp",
+      "id": "frontForkRear",
+      "name": "车尾",
+      "file": "puzzle/front-fork-refuse-truck/frontForkRear.webp",
       "x": 0,
+      "y": 27,
+      "w": 837,
+      "h": 478
+    },
+    {
+      "id": "frontForkCab",
+      "name": "车头",
+      "file": "puzzle/front-fork-refuse-truck/frontForkCab.webp",
+      "x": 780,
+      "y": 80,
+      "w": 391,
+      "h": 425
+    },
+    {
+      "id": "frontForkArm",
+      "name": "车臂",
+      "file": "puzzle/front-fork-refuse-truck/frontForkArm.webp",
+      "x": 751,
       "y": 0,
-      "w": 1726,
-      "h": 563
+      "w": 709,
+      "h": 352
     },
     {
       "id": "frontForkBox",
-      "name": "前装垃圾箱",
+      "name": "垃圾箱",
       "file": "puzzle/front-fork-refuse-truck/frontForkBox.webp",
-      "x": 1470,
-      "y": 388,
-      "w": 406,
-      "h": 196
+      "x": 1245,
+      "y": 227,
+      "w": 372,
+      "h": 179
     }
   ],
+  "layers": [
+    "frontForkRear",
+    "frontForkCab",
+    "frontForkArm",
+    "frontForkBox"
+  ],
+  "intro": "frontForkIntro",
   "foreground": {
-    "part": "frontForkCarrier",
+    "part": "frontForkArm",
     "withPart": "frontForkBox",
     "insetPercent": [
-      87.56660746003553,
-      8.806488991888761,
-      6.571936056838368,
-      84.58864426419467
+      93.39,
+      16.8,
+      1.7,
+      69.5
     ]
   }
 }

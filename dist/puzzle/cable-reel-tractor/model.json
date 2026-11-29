@@ -1,0 +1,41 @@
+{
+  "id": "cable-reel-tractor",
+  "name": "电缆放线拖拉机",
+  "width": 1694,
+  "height": 628,
+  "parts": [
+    {
+      "id": "cableReelBase",
+      "name": "拖拉机底盘",
+      "file": "puzzle/cable-reel-tractor/cableReelBase.webp",
+      "x": 0,
+      "y": 122,
+      "w": 810,
+      "h": 506
+    },
+    {
+      "id": "cableReelCab",
+      "name": "驾驶舱",
+      "file": "puzzle/cable-reel-tractor/cableReelCab.webp",
+      "x": 285,
+      "y": 28,
+      "w": 419,
+      "h": 378
+    },
+    {
+      "id": "cableReelTool",
+      "name": "放线拖车",
+      "file": "puzzle/cable-reel-tractor/cableReelTool.webp",
+      "x": 773,
+      "y": 0,
+      "w": 921,
+      "h": 605
+    }
+  ],
+  "layers": [
+    "cableReelTool",
+    "cableReelBase",
+    "cableReelCab"
+  ],
+  "intro": "cableReelIntro"
+}

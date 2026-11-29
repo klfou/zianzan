@@ -1,0 +1,41 @@
+{
+  "id": "chain-trencher-tractor",
+  "name": "链式开沟拖拉机",
+  "width": 1476,
+  "height": 682,
+  "parts": [
+    {
+      "id": "ditchTracBase",
+      "name": "拖拉机底盘",
+      "file": "puzzle/chain-trencher-tractor/ditchTracBase.webp",
+      "x": 0,
+      "y": 135,
+      "w": 842,
+      "h": 547
+    },
+    {
+      "id": "ditchTracDeck",
+      "name": "带棚驾驶台",
+      "file": "puzzle/chain-trencher-tractor/ditchTracDeck.webp",
+      "x": 314,
+      "y": 0,
+      "w": 447,
+      "h": 412
+    },
+    {
+      "id": "ditchTracTool",
+      "name": "链式开沟机",
+      "file": "puzzle/chain-trencher-tractor/ditchTracTool.webp",
+      "x": 753,
+      "y": 307,
+      "w": 723,
+      "h": 335
+    }
+  ],
+  "layers": [
+    "ditchTracTool",
+    "ditchTracDeck",
+    "ditchTracBase"
+  ],
+  "intro": "ditchTracIntro"
+}

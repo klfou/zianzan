@@ -1,0 +1,61 @@
+{
+  "id": "crewed-lunar-rover",
+  "name": "载人月球车",
+  "width": 1400,
+  "height": 992,
+  "parts": [
+    {
+      "id": "moonRoverChassis",
+      "name": "行走底盘",
+      "file": "puzzle/crewed-lunar-rover/moonRoverChassis.webp",
+      "x": 0,
+      "y": 542,
+      "w": 1366,
+      "h": 450
+    },
+    {
+      "id": "moonRoverCab",
+      "name": "驾驶舱",
+      "file": "puzzle/crewed-lunar-rover/moonRoverCab.webp",
+      "x": 40,
+      "y": 198,
+      "w": 811,
+      "h": 494
+    },
+    {
+      "id": "moonRoverPod",
+      "name": "设备舱",
+      "file": "puzzle/crewed-lunar-rover/moonRoverPod.webp",
+      "x": 828,
+      "y": 388,
+      "w": 485,
+      "h": 240
+    },
+    {
+      "id": "moonRoverPanel",
+      "name": "太阳能板",
+      "file": "puzzle/crewed-lunar-rover/moonRoverPanel.webp",
+      "x": 912,
+      "y": 106,
+      "w": 488,
+      "h": 305
+    },
+    {
+      "id": "moonRoverDish",
+      "name": "通信天线",
+      "file": "puzzle/crewed-lunar-rover/moonRoverDish.webp",
+      "x": 132,
+      "y": 0,
+      "w": 269,
+      "h": 269
+    }
+  ],
+  "layers": [
+    "moonRoverChassis",
+    "moonRoverPod",
+    "moonRoverCab",
+    "moonRoverPanel",
+    "moonRoverDish"
+  ],
+  "intro": "moonRoverIntro"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "tree-spade-tractor",
+  "name": "移树拖拉机",
+  "width": 1146,
+  "height": 664,
+  "parts": [
+    {
+      "id": "treeSpadeBase",
+      "name": "拖拉机底盘",
+      "file": "puzzle/tree-spade-tractor/treeSpadeBase.webp",
+      "x": 0,
+      "y": 257,
+      "w": 734,
+      "h": 407
+    },
+    {
+      "id": "treeSpadeCab",
+      "name": "驾驶舱",
+      "file": "puzzle/tree-spade-tractor/treeSpadeCab.webp",
+      "x": 215,
+      "y": 0,
+      "w": 422,
+      "h": 369
+    },
+    {
+      "id": "treeSpadeTool",
+      "name": "移树铲",
+      "file": "puzzle/tree-spade-tractor/treeSpadeTool.webp",
+      "x": 590,
+      "y": 18,
+      "w": 556,
+      "h": 636
+    }
+  ],
+  "layers": [
+    "treeSpadeCab",
+    "treeSpadeBase",
+    "treeSpadeTool"
+  ],
+  "intro": "treeSpadeIntro"
+}

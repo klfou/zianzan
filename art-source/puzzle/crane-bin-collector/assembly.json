@@ -1,0 +1,72 @@
+{
+  "name": "吊桶收集车",
+  "intro": "hoistBinIntro",
+  "layers": [
+    "hoistBinRear",
+    "hoistBinCab",
+    "hoistBinBox",
+    "hoistBinBoom"
+  ],
+  "parts": [
+    {
+      "id": "hoistBinCab",
+      "name": "车头",
+      "cell": [
+        0,
+        0,
+        740,
+        514
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "id": "hoistBinRear",
+      "name": "后车厢",
+      "cell": [
+        740,
+        0,
+        1536,
+        514
+      ],
+      "position": [
+        412,
+        172
+      ],
+      "scale": 1
+    },
+    {
+      "id": "hoistBinBoom",
+      "name": "吊臂",
+      "cell": [
+        0,
+        514,
+        745,
+        1024
+      ],
+      "position": [
+        378,
+        -280
+      ],
+      "scale": 1.22
+    },
+    {
+      "id": "hoistBinBox",
+      "name": "收集箱",
+      "cell": [
+        745,
+        514,
+        1536,
+        1024
+      ],
+      "position": [
+        843,
+        -110
+      ],
+      "scale": 0.65
+    }
+  ]
+}

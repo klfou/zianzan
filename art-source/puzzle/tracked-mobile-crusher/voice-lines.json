@@ -1,0 +1,8 @@
+{
+  "rockCrusherIntro": "这是履带式移动碎石机。它能把大石头压碎，再把小石子送出来。",
+  "rockCrusherHopper": "这是进料斗。大石头从宽宽的斗口进去，滑向下面的碎石装置。",
+  "rockCrusherJaw": "这是碎石装置。里面的两块颚板一张一合，把大石头压成小块。",
+  "rockCrusherEngine": "这是发动机舱。里面的发动机给碎石机提供动力。",
+  "rockCrusherBelt": "这是出料输送带。黑色皮带向上转，把碎好的小石子运出去。",
+  "rockCrusherTracks": "这是履带底盘。它托住整台机器，带着碎石机在工地上移动。"
+}

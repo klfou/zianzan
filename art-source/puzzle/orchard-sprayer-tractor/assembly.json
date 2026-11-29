@@ -1,0 +1,59 @@
+{
+  "name": "果园喷雾拖拉机",
+  "intro": "orchMistIntro",
+  "layers": [
+    "orchMistTool",
+    "orchMistDeck",
+    "orchMistBase"
+  ],
+  "parts": [
+    {
+      "id": "orchMistBase",
+      "name": "拖拉机底盘",
+      "sheet": "base.png",
+      "cell": [
+        0,
+        0,
+        780,
+        382
+      ],
+      "position": [
+        0,
+        95
+      ],
+      "scale": 1
+    },
+    {
+      "id": "orchMistDeck",
+      "name": "露天驾驶台",
+      "sheet": "cab.png",
+      "cell": [
+        0,
+        0,
+        469,
+        317
+      ],
+      "position": [
+        240,
+        4
+      ],
+      "scale": 0.78
+    },
+    {
+      "id": "orchMistTool",
+      "name": "风送喷雾机",
+      "sheet": "tool.png",
+      "cell": [
+        0,
+        0,
+        906,
+        527
+      ],
+      "position": [
+        702,
+        37
+      ],
+      "scale": 0.88
+    }
+  ]
+}

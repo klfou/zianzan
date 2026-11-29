@@ -1,0 +1,71 @@
+{
+  "id": "crawler-roadheader",
+  "name": "履带式隧道掘进机",
+  "width": 1734,
+  "height": 719,
+  "parts": [
+    {
+      "id": "roadheadCutter",
+      "name": "截割头",
+      "file": "puzzle/crawler-roadheader/roadheadCutter.webp",
+      "x": 0,
+      "y": 0,
+      "w": 427,
+      "h": 251
+    },
+    {
+      "id": "roadheadBoom",
+      "name": "截割臂",
+      "file": "puzzle/crawler-roadheader/roadheadBoom.webp",
+      "x": 309,
+      "y": 54,
+      "w": 739,
+      "h": 403
+    },
+    {
+      "id": "roadheadApron",
+      "name": "集料铲板",
+      "file": "puzzle/crawler-roadheader/roadheadApron.webp",
+      "x": 210,
+      "y": 398,
+      "w": 815,
+      "h": 314
+    },
+    {
+      "id": "roadheadBody",
+      "name": "机身和操作台",
+      "file": "puzzle/crawler-roadheader/roadheadBody.webp",
+      "x": 946,
+      "y": 152,
+      "w": 763,
+      "h": 343
+    },
+    {
+      "id": "roadheadTracks",
+      "name": "履带底盘",
+      "file": "puzzle/crawler-roadheader/roadheadTracks.webp",
+      "x": 932,
+      "y": 471,
+      "w": 802,
+      "h": 248
+    }
+  ],
+  "layers": [
+    "roadheadTracks",
+    "roadheadBody",
+    "roadheadCutter",
+    "roadheadBoom",
+    "roadheadApron"
+  ],
+  "intro": "roadheadIntro",
+  "foreground": {
+    "part": "roadheadCutter",
+    "withPart": "roadheadBoom",
+    "insetPercent": [
+      0,
+      17,
+      0,
+      0
+    ]
+  }
+}

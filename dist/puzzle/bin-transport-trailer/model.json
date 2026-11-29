@@ -1,0 +1,41 @@
+{
+  "id": "bin-transport-trailer",
+  "name": "垃圾桶运输拖车",
+  "width": 1561,
+  "height": 346,
+  "parts": [
+    {
+      "id": "binRigPickup",
+      "name": "皮卡车头",
+      "file": "puzzle/bin-transport-trailer/binRigPickup.webp",
+      "x": 0,
+      "y": 0,
+      "w": 823,
+      "h": 346
+    },
+    {
+      "id": "binRigTrailer",
+      "name": "护栏拖车",
+      "file": "puzzle/bin-transport-trailer/binRigTrailer.webp",
+      "x": 805,
+      "y": 122,
+      "w": 756,
+      "h": 224
+    },
+    {
+      "id": "binRigBins",
+      "name": "带盖垃圾桶",
+      "file": "puzzle/bin-transport-trailer/binRigBins.webp",
+      "x": 973,
+      "y": 48,
+      "w": 556,
+      "h": 186
+    }
+  ],
+  "layers": [
+    "binRigBins",
+    "binRigPickup",
+    "binRigTrailer"
+  ],
+  "intro": "binRigIntro"
+}

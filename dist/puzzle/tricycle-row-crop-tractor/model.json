@@ -1,0 +1,51 @@
+{
+  "id": "tricycle-row-crop-tractor",
+  "name": "窄前轮中耕拖拉机",
+  "width": 872,
+  "height": 744,
+  "parts": [
+    {
+      "id": "rowCropBase",
+      "name": "拖拉机底盘",
+      "file": "puzzle/tricycle-row-crop-tractor/rowCropBase.webp",
+      "x": 0,
+      "y": 33,
+      "w": 872,
+      "h": 711
+    },
+    {
+      "id": "rowCropDeck",
+      "name": "露天驾驶台",
+      "file": "puzzle/tricycle-row-crop-tractor/rowCropDeck.webp",
+      "x": 393,
+      "y": 0,
+      "w": 302,
+      "h": 283
+    },
+    {
+      "id": "rowCropHoes",
+      "name": "松土铲",
+      "file": "puzzle/tricycle-row-crop-tractor/rowCropHoes.webp",
+      "x": 34,
+      "y": 395,
+      "w": 653,
+      "h": 272
+    }
+  ],
+  "layers": [
+    "rowCropDeck",
+    "rowCropBase",
+    "rowCropHoes"
+  ],
+  "intro": "rowCropIntro",
+  "foreground": {
+    "part": "rowCropBase",
+    "withPart": "rowCropHoes",
+    "insetPercent": [
+      58,
+      71,
+      0,
+      13
+    ]
+  }
+}

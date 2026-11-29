@@ -1,0 +1,60 @@
+{
+  "name": "链式开沟拖拉机",
+  "intro": "ditchTracIntro",
+  "layers": [
+    "ditchTracTool",
+    "ditchTracDeck",
+    "ditchTracBase"
+  ],
+  "parts": [
+    {
+      "id": "ditchTracBase",
+      "name": "拖拉机底盘",
+      "sheet": "base.png",
+      "cell": [
+        0,
+        0,
+        842,
+        547
+      ],
+      "position": [
+        0,
+        94
+      ],
+      "scale": 1
+    },
+    {
+      "id": "ditchTracDeck",
+      "name": "带棚驾驶台",
+      "sheet": "cab.png",
+      "cell": [
+        0,
+        0,
+        545,
+        502
+      ],
+      "position": [
+        314,
+        -41
+      ],
+      "scale": 0.82
+    },
+    {
+      "id": "ditchTracTool",
+      "name": "链式开沟机",
+      "sheet": "tool.png",
+      "cell": [
+        0,
+        0,
+        1228,
+        452
+      ],
+      "position": [
+        753,
+        266
+      ],
+      "scale": 0.6,
+      "angle": -8
+    }
+  ]
+}

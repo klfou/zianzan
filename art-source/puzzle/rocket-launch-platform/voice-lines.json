@@ -1,0 +1,8 @@
+{
+  "launchPadIntro": "这是运载火箭发射台。火箭从这里出发，把航天器送上太空。",
+  "launchPadBase": "这是发射平台。黄色栏杆围着台面，台阶从地面通到平台上。",
+  "launchPadTower": "这是勤务塔。工作人员沿着塔上的通道，走到火箭旁边。",
+  "launchPadCore": "这是火箭主体。顶上的整流罩保护着里面的航天器。",
+  "launchPadLeftBooster": "这是左助推器。它装在火箭左侧，帮助火箭升空。",
+  "launchPadRightBooster": "这是右助推器。它装在火箭右侧，和左助推器一起出力。"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "垃圾填埋压实机",
+  "intro": "landCompIntro",
+  "layers": [
+    "landCompRear",
+    "landCompFront",
+    "landCompBlade"
+  ],
+  "parts": [
+    {
+      "id": "landCompFront",
+      "name": "驾驶室和前钢轮",
+      "cell": [
+        770,
+        0,
+        1536,
+        594
+      ],
+      "position": [
+        608,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "id": "landCompRear",
+      "name": "发动机和后钢轮",
+      "cell": [
+        0,
+        0,
+        770,
+        594
+      ],
+      "position": [
+        0,
+        3
+      ],
+      "scale": 1
+    },
+    {
+      "id": "landCompBlade",
+      "name": "格栅推铲",
+      "cell": [
+        0,
+        594,
+        1536,
+        1024
+      ],
+      "position": [
+        1218,
+        170
+      ],
+      "scale": 0.94
+    }
+  ]
+}

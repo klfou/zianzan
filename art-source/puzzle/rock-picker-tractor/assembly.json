@@ -1,0 +1,59 @@
+{
+  "name": "捡石拖拉机",
+  "intro": "stonePickIntro",
+  "layers": [
+    "stonePickTool",
+    "stonePickBase",
+    "stonePickCab"
+  ],
+  "parts": [
+    {
+      "id": "stonePickBase",
+      "name": "拖拉机底盘",
+      "sheet": "base.png",
+      "cell": [
+        0,
+        0,
+        780,
+        470
+      ],
+      "position": [
+        0,
+        158
+      ],
+      "scale": 1
+    },
+    {
+      "id": "stonePickCab",
+      "name": "驾驶舱",
+      "sheet": "cab.png",
+      "cell": [
+        0,
+        0,
+        453,
+        414
+      ],
+      "position": [
+        289,
+        46
+      ],
+      "scale": 0.92
+    },
+    {
+      "id": "stonePickTool",
+      "name": "捡石机",
+      "sheet": "tool.png",
+      "cell": [
+        0,
+        0,
+        920,
+        406
+      ],
+      "position": [
+        738,
+        207
+      ],
+      "scale": 1
+    }
+  ]
+}

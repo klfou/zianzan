@@ -1,0 +1,8 @@
+{
+  "asphaltDistIntro": "这是沥青洒布车。它从车尾喷出薄薄一层沥青，帮忙铺路。",
+  "asphaltDistCab": "这是车头。司机坐在里面，开着洒布车慢慢向前走。",
+  "asphaltDistFrame": "这是车尾底盘。车架托住大罐子，两组后轮一起往前滚。",
+  "asphaltDistTank": "这是沥青罐。铺路用的沥青装在这个大罐子里。",
+  "asphaltDistPump": "这是输送泵和弯管。泵把罐里的沥青送到车尾的喷洒杆。",
+  "asphaltDistBar": "这是喷洒杆。一排小喷嘴朝下，把沥青均匀地洒在路面上。"
+}

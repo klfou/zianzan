@@ -1,0 +1,88 @@
+{
+  "name": "履带式拆除机器人",
+  "intro": "demoBotIntro",
+  "layers": [
+    "demoBotTracks",
+    "demoBotBody",
+    "demoBotBoom",
+    "demoBotStick",
+    "demoBotHammer"
+  ],
+  "parts": [
+    {
+      "id": "demoBotTracks",
+      "name": "履带底盘",
+      "cell": [
+        0,
+        620,
+        902,
+        1024
+      ],
+      "position": [
+        1002,
+        542
+      ],
+      "scale": 1
+    },
+    {
+      "id": "demoBotBody",
+      "name": "机身",
+      "cell": [
+        0,
+        160,
+        795,
+        590
+      ],
+      "position": [
+        1065,
+        294
+      ],
+      "scale": 1
+    },
+    {
+      "id": "demoBotBoom",
+      "name": "大臂",
+      "cell": [
+        795,
+        0,
+        1536,
+        438
+      ],
+      "position": [
+        799,
+        19
+      ],
+      "scale": 1
+    },
+    {
+      "id": "demoBotStick",
+      "name": "小臂",
+      "cell": [
+        906,
+        440,
+        1246,
+        755
+      ],
+      "position": [
+        544,
+        71
+      ],
+      "scale": 1
+    },
+    {
+      "id": "demoBotHammer",
+      "name": "破碎锤",
+      "cell": [
+        1249,
+        465,
+        1536,
+        1024
+      ],
+      "position": [
+        496,
+        313
+      ],
+      "scale": 1
+    }
+  ]
+}

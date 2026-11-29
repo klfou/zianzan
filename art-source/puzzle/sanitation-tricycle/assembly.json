@@ -1,0 +1,59 @@
+{
+  "name": "三轮保洁车",
+  "intro": "cleanTrikeIntro",
+  "parts": [
+    {
+      "id": "cleanTrikeFront",
+      "name": "车头",
+      "sheet": "cleanTrikeFront.png",
+      "cell": [
+        0,
+        0,
+        649,
+        700
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "id": "cleanTrikeRear",
+      "name": "收集箱车尾",
+      "sheet": "cleanTrikeRear.png",
+      "cell": [
+        0,
+        0,
+        637,
+        657
+      ],
+      "position": [
+        551,
+        28
+      ],
+      "scale": 1
+    },
+    {
+      "id": "cleanTrikeHatch",
+      "name": "投放门",
+      "sheet": "cleanTrikeHatch.png",
+      "cell": [
+        0,
+        0,
+        705,
+        278
+      ],
+      "position": [
+        764,
+        -8
+      ],
+      "scale": 0.49
+    }
+  ],
+  "layers": [
+    "cleanTrikeRear",
+    "cleanTrikeFront",
+    "cleanTrikeHatch"
+  ]
+}

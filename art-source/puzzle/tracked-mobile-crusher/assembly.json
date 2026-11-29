@@ -1,0 +1,89 @@
+{
+  "name": "履带式移动碎石机",
+  "intro": "rockCrusherIntro",
+  "layers": [
+    "rockCrusherTracks",
+    "rockCrusherBelt",
+    "rockCrusherJaw",
+    "rockCrusherHopper",
+    "rockCrusherEngine"
+  ],
+  "parts": [
+    {
+      "id": "rockCrusherHopper",
+      "name": "进料斗",
+      "cell": [
+        0,
+        0,
+        740,
+        370
+      ],
+      "position": [
+        28,
+        45
+      ],
+      "scale": 0.87
+    },
+    {
+      "id": "rockCrusherJaw",
+      "name": "碎石装置",
+      "cell": [
+        770,
+        0,
+        1450,
+        367
+      ],
+      "position": [
+        170,
+        206
+      ],
+      "scale": 0.91
+    },
+    {
+      "id": "rockCrusherEngine",
+      "name": "发动机舱",
+      "cell": [
+        0,
+        370,
+        650,
+        760
+      ],
+      "position": [
+        633,
+        180
+      ],
+      "scale": 0.98
+    },
+    {
+      "id": "rockCrusherBelt",
+      "name": "出料输送带",
+      "cell": [
+        650,
+        369,
+        1536,
+        760
+      ],
+      "position": [
+        903,
+        29
+      ],
+      "scale": 1.13,
+      "angle": 7
+    },
+    {
+      "id": "rockCrusherTracks",
+      "name": "履带底盘",
+      "cell": [
+        0,
+        760,
+        1536,
+        1024
+      ],
+      "position": [
+        110,
+        525
+      ],
+      "scale": 1
+    }
+  ]
+}

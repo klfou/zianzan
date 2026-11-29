@@ -1,0 +1,61 @@
+{
+  "id": "modular-space-station",
+  "name": "模块化空间站",
+  "width": 1451,
+  "height": 871,
+  "parts": [
+    {
+      "id": "orbitLabCore",
+      "name": "核心舱",
+      "file": "puzzle/modular-space-station/orbitLabCore.webp",
+      "x": 589,
+      "y": 77,
+      "w": 275,
+      "h": 794
+    },
+    {
+      "id": "orbitLabPortModule",
+      "name": "左实验舱",
+      "file": "puzzle/modular-space-station/orbitLabPortModule.webp",
+      "x": 213,
+      "y": 140,
+      "w": 421,
+      "h": 215
+    },
+    {
+      "id": "orbitLabStarboardModule",
+      "name": "右实验舱",
+      "file": "puzzle/modular-space-station/orbitLabStarboardModule.webp",
+      "x": 819,
+      "y": 140,
+      "w": 417,
+      "h": 216
+    },
+    {
+      "id": "orbitLabLeftWing",
+      "name": "左太阳翼",
+      "file": "puzzle/modular-space-station/orbitLabLeftWing.webp",
+      "x": 0,
+      "y": 0,
+      "w": 236,
+      "h": 493
+    },
+    {
+      "id": "orbitLabRightWing",
+      "name": "右太阳翼",
+      "file": "puzzle/modular-space-station/orbitLabRightWing.webp",
+      "x": 1214,
+      "y": 0,
+      "w": 237,
+      "h": 493
+    }
+  ],
+  "layers": [
+    "orbitLabLeftWing",
+    "orbitLabRightWing",
+    "orbitLabCore",
+    "orbitLabPortModule",
+    "orbitLabStarboardModule"
+  ],
+  "intro": "orbitLabIntro"
+}

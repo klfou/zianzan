@@ -1,59 +1,89 @@
 {
   "name": "水罐消防车",
   "intro": "fireTenderIntro",
+  "sheet": "revised.png",
   "layers": [
-    "fireTenderFrame",
-    "fireTenderBody",
-    "fireTenderCab"
+    "fireTenderTank",
+    "fireTenderFront",
+    "fireTenderDoor",
+    "fireTenderPipe",
+    "fireTenderValve"
   ],
   "parts": [
     {
-      "id": "fireTenderFrame",
-      "name": "底盘",
+      "id": "fireTenderFront",
+      "name": "车头",
       "cell": [
-        12,
-        14,
-        1465,
-        270
-      ],
-      "position": [
-        24,
-        378
-      ],
-      "scale": 1,
-      "scaleX": 1
-    },
-    {
-      "id": "fireTenderCab",
-      "name": "驾驶室",
-      "cell": [
-        12,
-        300,
-        461,
-        843
+        0,
+        0,
+        600,
+        580
       ],
       "position": [
         0,
-        0
+        20
       ],
-      "scale": 1,
-      "scaleX": 1
+      "scale": 1
     },
     {
-      "id": "fireTenderBody",
-      "name": "消防车厢",
+      "id": "fireTenderTank",
+      "name": "车厢",
       "cell": [
-        485,
-        334,
-        1463,
-        661
+        605,
+        0,
+        1752,
+        583
       ],
       "position": [
-        438,
-        51
+        415,
+        29
       ],
-      "scale": 1.03,
-      "scaleX": 1.03
+      "scale": 1
+    },
+    {
+      "id": "fireTenderDoor",
+      "name": "车厢门",
+      "cell": [
+        0,
+        583,
+        495,
+        897
+      ],
+      "position": [
+        867,
+        117
+      ],
+      "scale": 0.832
+    },
+    {
+      "id": "fireTenderPipe",
+      "name": "车顶水管",
+      "cell": [
+        495,
+        608,
+        1385,
+        897
+      ],
+      "position": [
+        674,
+        -39
+      ],
+      "scale": 0.86
+    },
+    {
+      "id": "fireTenderValve",
+      "name": "车厢消防栓",
+      "cell": [
+        1385,
+        584,
+        1752,
+        897
+      ],
+      "position": [
+        1208,
+        169
+      ],
+      "scale": 0.48
     }
   ]
 }

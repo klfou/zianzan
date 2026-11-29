@@ -1,0 +1,57 @@
+{
+  "name": "吸叶车",
+  "intro": "leafVacIntro",
+  "layers": [
+    "leafVacCab",
+    "leafVacRear",
+    "leafVacHose"
+  ],
+  "parts": [
+    {
+      "id": "leafVacCab",
+      "name": "车头",
+      "cell": [
+        0,
+        0,
+        735,
+        551
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "id": "leafVacRear",
+      "name": "集叶车厢",
+      "cell": [
+        739,
+        0,
+        1536,
+        553
+      ],
+      "position": [
+        332,
+        -58
+      ],
+      "scale": 1.1
+    },
+    {
+      "id": "leafVacHose",
+      "name": "吸叶管",
+      "cell": [
+        0,
+        553,
+        1536,
+        1024
+      ],
+      "position": [
+        972,
+        36
+      ],
+      "scale": 0.82,
+      "angle": -9
+    }
+  ]
+}

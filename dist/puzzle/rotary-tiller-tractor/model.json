@@ -1,0 +1,41 @@
+{
+  "id": "rotary-tiller-tractor",
+  "name": "旋耕拖拉机",
+  "width": 1196,
+  "height": 651,
+  "parts": [
+    {
+      "id": "rotTillBase",
+      "name": "拖拉机底盘",
+      "file": "puzzle/rotary-tiller-tractor/rotTillBase.webp",
+      "x": 0,
+      "y": 51,
+      "w": 877,
+      "h": 600
+    },
+    {
+      "id": "rotTillCab",
+      "name": "驾驶舱",
+      "file": "puzzle/rotary-tiller-tractor/rotTillCab.webp",
+      "x": 372,
+      "y": 0,
+      "w": 437,
+      "h": 397
+    },
+    {
+      "id": "rotTillTool",
+      "name": "旋耕机",
+      "file": "puzzle/rotary-tiller-tractor/rotTillTool.webp",
+      "x": 724,
+      "y": 284,
+      "w": 472,
+      "h": 303
+    }
+  ],
+  "layers": [
+    "rotTillTool",
+    "rotTillBase",
+    "rotTillCab"
+  ],
+  "intro": "rotTillIntro"
+}

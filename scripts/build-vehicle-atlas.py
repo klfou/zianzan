@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+from functools import lru_cache
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw
@@ -13,8 +14,13 @@ vehicle = parser.parse_args().vehicle
 source = root / "art-source/puzzle" / vehicle
 out = root / "dist/puzzle" / vehicle
 config = json.loads((source / "assembly.json").read_text("utf-8-sig"))
-sheet = Image.open(source / config.get("sheet", "master.png")).convert("RGBA")
-sheet.putalpha(sheet.getchannel("A").point(lambda v: 0 if v < 14 else min(255, round(v*255/250))))
+@lru_cache(maxsize=None)
+def load_sheet(filename):
+    sheet = Image.open(source / filename).convert("RGBA")
+    sheet.putalpha(sheet.getchannel("A").point(lambda v: 0 if v < 14 else min(255, round(v*255/250))))
+    return sheet
+
+default_sheet = config.get("sheet", "master.png")
 out.mkdir(parents=True, exist_ok=True)
 
 parts = []
@@ -41,12 +47,13 @@ for entry in config["parts"]:
         wx, wy = (p + round((w-h)*scale) for p,w,h in zip(entry["position"], water_box, hardware_box))
         painted_sprays.append((water, wx, wy))
     else:
-        sprite = sheet.crop(entry["cell"])
+        source_sheet = load_sheet(entry.get("sheet", default_sheet))
+        sprite = source_sheet.crop(entry["cell"])
     if "pin" in entry:
         # Paint the captive pin on its own module; it remains visible through
         # the matching eye when both modules are mounted.
         pin = entry["pin"]
-        cap = sheet.crop(pin["source"]).resize(tuple(pin["size"]), Image.Resampling.LANCZOS)
+        cap = load_sheet(default_sheet).crop(pin["source"]).resize(tuple(pin["size"]), Image.Resampling.LANCZOS)
         mask = Image.new("L", cap.size)
         ImageDraw.Draw(mask).ellipse((0, 0, cap.width-1, cap.height-1), fill=255)
         cap.putalpha(mask)
@@ -92,6 +99,22 @@ assembled = Image.new("RGBA", (width, height))
 for key in layers:
     p = by_id[key]
     assembled.alpha_composite(images[key], (p["x"], p["y"]))
+if "foreground" in config:
+    front = config["foreground"]
+    model["foreground"] = front
+    part = by_id[front["part"]]
+    tile = images[part["id"]]
+    if "outline" in front:
+        mask = Image.new("L", tile.size)
+        ImageDraw.Draw(mask).polygon([tuple(point) for point in front["outline"]], fill=255)
+        overlay = tile.copy()
+        overlay.putalpha(ImageChops.multiply(mask, tile.getchannel("A")))
+        assembled.alpha_composite(overlay, (part["x"], part["y"]))
+    else:
+        top, right, bottom, left_inset = front["insetPercent"]
+        crop = (round(tile.width*left_inset/100), round(tile.height*top/100),
+                round(tile.width*(1-right/100)), round(tile.height*(1-bottom/100)))
+        assembled.alpha_composite(tile.crop(crop), (part["x"]+crop[0], part["y"]+crop[1]))
 if "spray" in config:
     spray = config["spray"]
     fan = Image.open(source / spray["file"]).convert("RGBA")

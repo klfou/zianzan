@@ -1,0 +1,51 @@
+{
+  "id": "space-shuttle",
+  "name": "航天飞机",
+  "width": 650,
+  "height": 1100,
+  "parts": [
+    {
+      "id": "shuttleOrbTank",
+      "name": "外挂燃料箱",
+      "file": "puzzle/space-shuttle/shuttleOrbTank.webp",
+      "x": 166,
+      "y": 0,
+      "w": 324,
+      "h": 1100
+    },
+    {
+      "id": "shuttleOrbLeft",
+      "name": "左助推器",
+      "file": "puzzle/space-shuttle/shuttleOrbLeft.webp",
+      "x": 40,
+      "y": 170,
+      "w": 149,
+      "h": 925
+    },
+    {
+      "id": "shuttleOrbRight",
+      "name": "右助推器",
+      "file": "puzzle/space-shuttle/shuttleOrbRight.webp",
+      "x": 469,
+      "y": 170,
+      "w": 149,
+      "h": 928
+    },
+    {
+      "id": "shuttleOrbOrbiter",
+      "name": "轨道器",
+      "file": "puzzle/space-shuttle/shuttleOrbOrbiter.webp",
+      "x": 0,
+      "y": 315,
+      "w": 650,
+      "h": 775
+    }
+  ],
+  "layers": [
+    "shuttleOrbLeft",
+    "shuttleOrbRight",
+    "shuttleOrbTank",
+    "shuttleOrbOrbiter"
+  ],
+  "intro": "shuttleOrbIntro"
+}

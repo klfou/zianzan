@@ -1,0 +1,41 @@
+{
+  "id": "wood-chipper-tractor",
+  "name": "碎枝拖拉机",
+  "width": 1352,
+  "height": 695,
+  "parts": [
+    {
+      "id": "branchChipBase",
+      "name": "拖拉机底盘",
+      "file": "puzzle/wood-chipper-tractor/branchChipBase.webp",
+      "x": 0,
+      "y": 260,
+      "w": 829,
+      "h": 426
+    },
+    {
+      "id": "branchChipCab",
+      "name": "驾驶舱",
+      "file": "puzzle/wood-chipper-tractor/branchChipCab.webp",
+      "x": 224,
+      "y": 0,
+      "w": 465,
+      "h": 381
+    },
+    {
+      "id": "branchChipTool",
+      "name": "碎枝机",
+      "file": "puzzle/wood-chipper-tractor/branchChipTool.webp",
+      "x": 637,
+      "y": 171,
+      "w": 715,
+      "h": 524
+    }
+  ],
+  "layers": [
+    "branchChipBase",
+    "branchChipCab",
+    "branchChipTool"
+  ],
+  "intro": "branchChipIntro"
+}

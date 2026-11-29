@@ -1,0 +1,59 @@
+{
+  "name": "指轮搂草拖拉机",
+  "intro": "hayRakeIntro",
+  "layers": [
+    "hayRakeTool",
+    "hayRakeDeck",
+    "hayRakeBase"
+  ],
+  "parts": [
+    {
+      "id": "hayRakeBase",
+      "name": "拖拉机底盘",
+      "sheet": "base.png",
+      "cell": [
+        0,
+        0,
+        926,
+        570
+      ],
+      "position": [
+        0,
+        10
+      ],
+      "scale": 1
+    },
+    {
+      "id": "hayRakeDeck",
+      "name": "露天驾驶台",
+      "sheet": "cab.png",
+      "cell": [
+        0,
+        0,
+        392,
+        344
+      ],
+      "position": [
+        401,
+        34
+      ],
+      "scale": 0.86
+    },
+    {
+      "id": "hayRakeTool",
+      "name": "指轮搂草机",
+      "sheet": "tool.png",
+      "cell": [
+        0,
+        0,
+        1467,
+        499
+      ],
+      "position": [
+        826,
+        80
+      ],
+      "scale": 0.77
+    }
+  ]
+}

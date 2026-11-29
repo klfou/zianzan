@@ -1,0 +1,41 @@
+{
+  "id": "walking-tractor-potato-digger",
+  "name": "手扶挖薯拖拉机",
+  "width": 1352,
+  "height": 797,
+  "parts": [
+    {
+      "id": "spudWalkBase",
+      "name": "动力底盘",
+      "file": "puzzle/walking-tractor-potato-digger/spudWalkBase.webp",
+      "x": 0,
+      "y": 216,
+      "w": 666,
+      "h": 581
+    },
+    {
+      "id": "spudWalkBars",
+      "name": "操纵扶手",
+      "file": "puzzle/walking-tractor-potato-digger/spudWalkBars.webp",
+      "x": 533,
+      "y": 0,
+      "w": 651,
+      "h": 367
+    },
+    {
+      "id": "spudWalkTool",
+      "name": "挖薯机",
+      "file": "puzzle/walking-tractor-potato-digger/spudWalkTool.webp",
+      "x": 629,
+      "y": 405,
+      "w": 723,
+      "h": 326
+    }
+  ],
+  "layers": [
+    "spudWalkTool",
+    "spudWalkBase",
+    "spudWalkBars"
+  ],
+  "intro": "spudWalkIntro"
+}

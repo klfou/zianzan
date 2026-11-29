@@ -1,0 +1,72 @@
+{
+  "name": "航天飞机",
+  "intro": "shuttleOrbIntro",
+  "parts": [
+    {
+      "id": "shuttleOrbTank",
+      "name": "外挂燃料箱",
+      "cell": [
+        301,
+        2,
+        471,
+        509
+      ],
+      "position": [
+        166,
+        0
+      ],
+      "scale": 2.25
+    },
+    {
+      "id": "shuttleOrbLeft",
+      "name": "左助推器",
+      "cell": [
+        1100,
+        1,
+        1201,
+        509
+      ],
+      "position": [
+        40,
+        170
+      ],
+      "scale": 1.91026
+    },
+    {
+      "id": "shuttleOrbRight",
+      "name": "右助推器",
+      "cell": [
+        334,
+        510,
+        442,
+        1017
+      ],
+      "position": [
+        469,
+        170
+      ],
+      "scale": 1.91026
+    },
+    {
+      "id": "shuttleOrbOrbiter",
+      "name": "轨道器",
+      "cell": [
+        930,
+        510,
+        1375,
+        1024
+      ],
+      "position": [
+        0,
+        315
+      ],
+      "scale": 1.56627
+    }
+  ],
+  "layers": [
+    "shuttleOrbLeft",
+    "shuttleOrbRight",
+    "shuttleOrbTank",
+    "shuttleOrbOrbiter"
+  ]
+}

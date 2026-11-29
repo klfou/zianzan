@@ -1,0 +1,41 @@
+{
+  "id": "walking-tractor",
+  "name": "手扶拖拉机",
+  "width": 1666,
+  "height": 638,
+  "parts": [
+    {
+      "id": "walkTracBase",
+      "name": "动力底盘",
+      "file": "puzzle/walking-tractor/walkTracBase.webp",
+      "x": 0,
+      "y": 128,
+      "w": 736,
+      "h": 510
+    },
+    {
+      "id": "walkTracBars",
+      "name": "操纵扶手",
+      "file": "puzzle/walking-tractor/walkTracBars.webp",
+      "x": 446,
+      "y": 0,
+      "w": 588,
+      "h": 306
+    },
+    {
+      "id": "walkTracTrailer",
+      "name": "运砖拖车",
+      "file": "puzzle/walking-tractor/walkTracTrailer.webp",
+      "x": 692,
+      "y": 135,
+      "w": 974,
+      "h": 427
+    }
+  ],
+  "layers": [
+    "walkTracTrailer",
+    "walkTracBase",
+    "walkTracBars"
+  ],
+  "intro": "walkTracIntro"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "小小工程队 · 车辆拼装乐园",
+  "short_name": "小小工程队",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4e9",
+  "theme_color": "#f7f4e9",
+  "icons": [
+    { "src": "./puzzle/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./puzzle/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

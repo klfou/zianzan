@@ -1,0 +1,61 @@
+{
+  "id": "asphalt-distributor",
+  "name": "沥青洒布车",
+  "width": 1513,
+  "height": 778,
+  "parts": [
+    {
+      "id": "asphaltDistCab",
+      "name": "车头",
+      "file": "puzzle/asphalt-distributor/asphaltDistCab.webp",
+      "x": 0,
+      "y": 203,
+      "w": 416,
+      "h": 575
+    },
+    {
+      "id": "asphaltDistFrame",
+      "name": "车尾底盘",
+      "file": "puzzle/asphalt-distributor/asphaltDistFrame.webp",
+      "x": 350,
+      "y": 427,
+      "w": 1035,
+      "h": 351
+    },
+    {
+      "id": "asphaltDistTank",
+      "name": "沥青罐",
+      "file": "puzzle/asphalt-distributor/asphaltDistTank.webp",
+      "x": 393,
+      "y": 0,
+      "w": 833,
+      "h": 473
+    },
+    {
+      "id": "asphaltDistPump",
+      "name": "输送泵和弯管",
+      "file": "puzzle/asphalt-distributor/asphaltDistPump.webp",
+      "x": 1183,
+      "y": 248,
+      "w": 249,
+      "h": 251
+    },
+    {
+      "id": "asphaltDistBar",
+      "name": "喷洒杆",
+      "file": "puzzle/asphalt-distributor/asphaltDistBar.webp",
+      "x": 1079,
+      "y": 476,
+      "w": 434,
+      "h": 231
+    }
+  ],
+  "layers": [
+    "asphaltDistFrame",
+    "asphaltDistCab",
+    "asphaltDistTank",
+    "asphaltDistPump",
+    "asphaltDistBar"
+  ],
+  "intro": "asphaltDistIntro"
+}

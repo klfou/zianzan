@@ -1,41 +1,61 @@
 {
-  "name": "水罐消防车",
-  "intro": "fireTenderIntro",
-  "layers": [
-    "fireTenderFrame",
-    "fireTenderBody",
-    "fireTenderCab"
-  ],
   "id": "fire-water-tender",
-  "width": 1477,
-  "height": 634,
+  "name": "水罐消防车",
+  "width": 1421,
+  "height": 613,
   "parts": [
     {
-      "id": "fireTenderFrame",
-      "name": "底盘",
-      "file": "puzzle/fire-water-tender/fireTenderFrame.webp",
-      "x": 24,
-      "y": 378,
-      "w": 1453,
-      "h": 256
-    },
-    {
-      "id": "fireTenderCab",
-      "name": "驾驶室",
-      "file": "puzzle/fire-water-tender/fireTenderCab.webp",
+      "id": "fireTenderFront",
+      "name": "车头",
+      "file": "puzzle/fire-water-tender/fireTenderFront.webp",
       "x": 0,
-      "y": 0,
-      "w": 449,
-      "h": 543
+      "y": 59,
+      "w": 467,
+      "h": 554
     },
     {
-      "id": "fireTenderBody",
-      "name": "消防车厢",
-      "file": "puzzle/fire-water-tender/fireTenderBody.webp",
-      "x": 438,
-      "y": 51,
-      "w": 1007,
-      "h": 337
+      "id": "fireTenderTank",
+      "name": "车厢",
+      "file": "puzzle/fire-water-tender/fireTenderTank.webp",
+      "x": 415,
+      "y": 68,
+      "w": 1006,
+      "h": 545
+    },
+    {
+      "id": "fireTenderDoor",
+      "name": "车厢门",
+      "file": "puzzle/fire-water-tender/fireTenderDoor.webp",
+      "x": 867,
+      "y": 156,
+      "w": 326,
+      "h": 227
+    },
+    {
+      "id": "fireTenderPipe",
+      "name": "车顶水管",
+      "file": "puzzle/fire-water-tender/fireTenderPipe.webp",
+      "x": 674,
+      "y": 0,
+      "w": 705,
+      "h": 120
+    },
+    {
+      "id": "fireTenderValve",
+      "name": "车厢消防栓",
+      "file": "puzzle/fire-water-tender/fireTenderValve.webp",
+      "x": 1208,
+      "y": 208,
+      "w": 124,
+      "h": 135
     }
-  ]
+  ],
+  "layers": [
+    "fireTenderTank",
+    "fireTenderFront",
+    "fireTenderDoor",
+    "fireTenderPipe",
+    "fireTenderValve"
+  ],
+  "intro": "fireTenderIntro"
 }

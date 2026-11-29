@@ -1,0 +1,59 @@
+{
+  "name": "前滚刷养护车",
+  "intro": "roadBroomIntro",
+  "parts": [
+    {
+      "id": "roadBroomCab",
+      "name": "车头",
+      "sheet": "roadBroomCab.png",
+      "cell": [
+        0,
+        0,
+        607,
+        609
+      ],
+      "position": [
+        345,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "id": "roadBroomRear",
+      "name": "后车斗",
+      "sheet": "roadBroomRear.png",
+      "cell": [
+        0,
+        0,
+        603,
+        435
+      ],
+      "position": [
+        875,
+        165
+      ],
+      "scale": 0.98
+    },
+    {
+      "id": "roadBroomBrush",
+      "name": "前滚刷",
+      "sheet": "roadBroomBrush.png",
+      "cell": [
+        0,
+        0,
+        692,
+        432
+      ],
+      "position": [
+        159,
+        422
+      ],
+      "scale": 0.54
+    }
+  ],
+  "layers": [
+    "roadBroomRear",
+    "roadBroomCab",
+    "roadBroomBrush"
+  ]
+}

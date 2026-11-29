@@ -1,0 +1,59 @@
+{
+  "name": "林地粉碎拖拉机",
+  "intro": "woodMulchIntro",
+  "layers": [
+    "woodMulchCab",
+    "woodMulchBase",
+    "woodMulchTool"
+  ],
+  "parts": [
+    {
+      "id": "woodMulchBase",
+      "name": "拖拉机底盘",
+      "sheet": "base.png",
+      "cell": [
+        0,
+        0,
+        832,
+        427
+      ],
+      "position": [
+        0,
+        307
+      ],
+      "scale": 1
+    },
+    {
+      "id": "woodMulchCab",
+      "name": "驾驶舱",
+      "sheet": "cab.png",
+      "cell": [
+        0,
+        0,
+        550,
+        485
+      ],
+      "position": [
+        232,
+        0
+      ],
+      "scale": 0.86
+    },
+    {
+      "id": "woodMulchTool",
+      "name": "粉碎机",
+      "sheet": "tool.png",
+      "cell": [
+        0,
+        0,
+        822,
+        461
+      ],
+      "position": [
+        551,
+        389
+      ],
+      "scale": 0.82
+    }
+  ]
+}

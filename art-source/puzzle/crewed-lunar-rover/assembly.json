@@ -1,0 +1,88 @@
+{
+  "name": "载人月球车",
+  "intro": "moonRoverIntro",
+  "parts": [
+    {
+      "id": "moonRoverChassis",
+      "name": "行走底盘",
+      "cell": [
+        0,
+        100,
+        899,
+        451
+      ],
+      "position": [
+        0,
+        510
+      ],
+      "scale": 1.6
+    },
+    {
+      "id": "moonRoverCab",
+      "name": "驾驶舱",
+      "cell": [
+        899,
+        20,
+        1536,
+        450
+      ],
+      "position": [
+        40,
+        166
+      ],
+      "scale": 1.36
+    },
+    {
+      "id": "moonRoverPod",
+      "name": "设备舱",
+      "cell": [
+        10,
+        530,
+        575,
+        890
+      ],
+      "position": [
+        828,
+        356
+      ],
+      "scale": 0.98
+    },
+    {
+      "id": "moonRoverPanel",
+      "name": "太阳能板",
+      "cell": [
+        575,
+        510,
+        1105,
+        886
+      ],
+      "position": [
+        912,
+        74
+      ],
+      "scale": 1
+    },
+    {
+      "id": "moonRoverDish",
+      "name": "通信天线",
+      "cell": [
+        1110,
+        510,
+        1495,
+        890
+      ],
+      "position": [
+        132,
+        -32
+      ],
+      "scale": 0.86
+    }
+  ],
+  "layers": [
+    "moonRoverChassis",
+    "moonRoverPod",
+    "moonRoverCab",
+    "moonRoverPanel",
+    "moonRoverDish"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "orbitLabIntro": "这是空间站。航天员在这里生活，也在这里做科学实验。",
+  "orbitLabCore": "这是核心舱。航天员在里面生活，还能从这里走进实验舱。",
+  "orbitLabPortModule": "这是左实验舱。航天员在舱里观察样品，记录变化。",
+  "orbitLabStarboardModule": "这是右实验舱。它连着核心舱，航天员可以穿过去做实验。",
+  "orbitLabLeftWing": "这是左太阳翼。蓝色电池板展开，接收阳光来发电。",
+  "orbitLabRightWing": "这是右太阳翼。它装在右实验舱外面，为空间站供电。"
+}

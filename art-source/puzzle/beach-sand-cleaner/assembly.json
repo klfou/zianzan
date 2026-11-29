@@ -1,0 +1,59 @@
+{
+  "name": "沙滩清洁车",
+  "intro": "beachRakeIntro",
+  "parts": [
+    {
+      "id": "beachRakeFront",
+      "name": "驾驶台和前轮",
+      "sheet": "beachRakeFront.png",
+      "cell": [
+        0,
+        0,
+        653,
+        571
+      ],
+      "position": [
+        516,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "id": "beachRakeRear",
+      "name": "后轮收集斗",
+      "sheet": "beachRakeRear.png",
+      "cell": [
+        0,
+        0,
+        550,
+        445
+      ],
+      "position": [
+        0,
+        126
+      ],
+      "scale": 1
+    },
+    {
+      "id": "beachRakeScreen",
+      "name": "筛沙器",
+      "sheet": "beachRakeScreen.png",
+      "cell": [
+        0,
+        0,
+        895,
+        515
+      ],
+      "position": [
+        859,
+        302
+      ],
+      "scale": 0.58
+    }
+  ],
+  "layers": [
+    "beachRakeRear",
+    "beachRakeFront",
+    "beachRakeScreen"
+  ]
+}

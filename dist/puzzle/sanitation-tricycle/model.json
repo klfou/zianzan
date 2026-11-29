@@ -1,0 +1,41 @@
+{
+  "id": "sanitation-tricycle",
+  "name": "三轮保洁车",
+  "width": 1188,
+  "height": 708,
+  "parts": [
+    {
+      "id": "cleanTrikeFront",
+      "name": "车头",
+      "file": "puzzle/sanitation-tricycle/cleanTrikeFront.webp",
+      "x": 0,
+      "y": 8,
+      "w": 649,
+      "h": 700
+    },
+    {
+      "id": "cleanTrikeRear",
+      "name": "收集箱车尾",
+      "file": "puzzle/sanitation-tricycle/cleanTrikeRear.webp",
+      "x": 551,
+      "y": 36,
+      "w": 637,
+      "h": 657
+    },
+    {
+      "id": "cleanTrikeHatch",
+      "name": "投放门",
+      "file": "puzzle/sanitation-tricycle/cleanTrikeHatch.webp",
+      "x": 764,
+      "y": 0,
+      "w": 345,
+      "h": 136
+    }
+  ],
+  "layers": [
+    "cleanTrikeRear",
+    "cleanTrikeFront",
+    "cleanTrikeHatch"
+  ],
+  "intro": "cleanTrikeIntro"
+}

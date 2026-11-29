@@ -1,0 +1,89 @@
+{
+  "name": "沥青洒布车",
+  "intro": "asphaltDistIntro",
+  "layers": [
+    "asphaltDistFrame",
+    "asphaltDistCab",
+    "asphaltDistTank",
+    "asphaltDistPump",
+    "asphaltDistBar"
+  ],
+  "parts": [
+    {
+      "id": "asphaltDistCab",
+      "name": "车头",
+      "cell": [
+        0,
+        0,
+        420,
+        524
+      ],
+      "position": [
+        0,
+        165
+      ],
+      "scale": 1.19
+    },
+    {
+      "id": "asphaltDistFrame",
+      "name": "车尾底盘",
+      "cell": [
+        0,
+        526,
+        1218,
+        901
+      ],
+      "position": [
+        350,
+        389
+      ],
+      "scale": 1
+    },
+    {
+      "id": "asphaltDistTank",
+      "name": "沥青罐",
+      "cell": [
+        420,
+        0,
+        1218,
+        524
+      ],
+      "position": [
+        393,
+        -38
+      ],
+      "scale": 1.12
+    },
+    {
+      "id": "asphaltDistPump",
+      "name": "输送泵和弯管",
+      "cell": [
+        0,
+        902,
+        450,
+        1291
+      ],
+      "position": [
+        1183,
+        210
+      ],
+      "scale": 0.755
+    },
+    {
+      "id": "asphaltDistBar",
+      "name": "喷洒杆",
+      "cell": [
+        451,
+        902,
+        1218,
+        1291
+      ],
+      "position": [
+        1079,
+        438
+      ],
+      "scale": 0.635,
+      "angle": 6
+    }
+  ]
+}

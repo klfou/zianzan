@@ -1,0 +1,72 @@
+{
+  "name": "通信卫星",
+  "intro": "comSatIntro",
+  "parts": [
+    {
+      "id": "comSatBody",
+      "name": "卫星本体",
+      "cell": [
+        0,
+        0,
+        768,
+        510
+      ],
+      "position": [
+        580,
+        305
+      ],
+      "scale": 1.02273
+    },
+    {
+      "id": "comSatLeft",
+      "name": "左太阳翼",
+      "cell": [
+        768,
+        0,
+        1536,
+        510
+      ],
+      "position": [
+        13,
+        374
+      ],
+      "scale": 1.01176
+    },
+    {
+      "id": "comSatRight",
+      "name": "右太阳翼",
+      "cell": [
+        0,
+        512,
+        768,
+        1024
+      ],
+      "position": [
+        1088,
+        374
+      ],
+      "scale": 1.00838
+    },
+    {
+      "id": "comSatDish",
+      "name": "通信天线",
+      "cell": [
+        855,
+        535,
+        1400,
+        980
+      ],
+      "position": [
+        612,
+        -25
+      ],
+      "scale": 0.9165
+    }
+  ],
+  "layers": [
+    "comSatBody",
+    "comSatLeft",
+    "comSatRight",
+    "comSatDish"
+  ]
+}

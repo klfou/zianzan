@@ -1,0 +1,59 @@
+{
+  "name": "手扶挖薯拖拉机",
+  "intro": "spudWalkIntro",
+  "layers": [
+    "spudWalkTool",
+    "spudWalkBase",
+    "spudWalkBars"
+  ],
+  "parts": [
+    {
+      "id": "spudWalkBase",
+      "name": "动力底盘",
+      "sheet": "base.png",
+      "cell": [
+        0,
+        0,
+        666,
+        581
+      ],
+      "position": [
+        0,
+        218
+      ],
+      "scale": 1
+    },
+    {
+      "id": "spudWalkBars",
+      "name": "操纵扶手",
+      "sheet": "cab.png",
+      "cell": [
+        0,
+        0,
+        757,
+        427
+      ],
+      "position": [
+        533,
+        2
+      ],
+      "scale": 0.86
+    },
+    {
+      "id": "spudWalkTool",
+      "name": "挖薯机",
+      "sheet": "tool.png",
+      "cell": [
+        0,
+        0,
+        1004,
+        453
+      ],
+      "position": [
+        629,
+        407
+      ],
+      "scale": 0.72
+    }
+  ]
+}

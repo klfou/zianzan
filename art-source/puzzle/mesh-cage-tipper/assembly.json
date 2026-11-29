@@ -1,0 +1,57 @@
+{
+  "name": "网栏自卸车",
+  "intro": "meshTipIntro",
+  "layers": [
+    "meshTipRear",
+    "meshTipCab",
+    "meshTipBed"
+  ],
+  "parts": [
+    {
+      "id": "meshTipCab",
+      "name": "车头",
+      "cell": [
+        0,
+        0,
+        600,
+        480
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "id": "meshTipRear",
+      "name": "后车架",
+      "cell": [
+        640,
+        0,
+        1536,
+        485
+      ],
+      "position": [
+        351,
+        226
+      ],
+      "scale": 0.93
+    },
+    {
+      "id": "meshTipBed",
+      "name": "网栏车斗",
+      "cell": [
+        0,
+        0,
+        1536,
+        542
+      ],
+      "position": [
+        335,
+        -132
+      ],
+      "scale": 0.81,
+      "sheet": "cage.png"
+    }
+  ]
+}

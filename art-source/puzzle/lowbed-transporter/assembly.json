@@ -1,0 +1,57 @@
+{
+  "name": "低平板运输车",
+  "intro": "lowbedIntro",
+  "layers": [
+    "lowbedTrailer",
+    "lowbedTractor",
+    "lowbedDigger"
+  ],
+  "parts": [
+    {
+      "id": "lowbedTractor",
+      "name": "牵引车头",
+      "cell": [
+        0,
+        0,
+        900,
+        510
+      ],
+      "position": [
+        0,
+        194
+      ],
+      "scale": 1.07
+    },
+    {
+      "id": "lowbedTrailer",
+      "name": "低平板挂车",
+      "cell": [
+        0,
+        0,
+        1499,
+        381
+      ],
+      "position": [
+        513,
+        361
+      ],
+      "scale": 1,
+      "sheet": "short-trailer.webp"
+    },
+    {
+      "id": "lowbedDigger",
+      "name": "随车挖掘机",
+      "cell": [
+        940,
+        0,
+        1752,
+        510
+      ],
+      "position": [
+        858,
+        57
+      ],
+      "scale": 1.17
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "name": "窄前轮中耕拖拉机",
+  "intro": "rowCropIntro",
+  "layers": [
+    "rowCropDeck",
+    "rowCropBase",
+    "rowCropHoes"
+  ],
+  "parts": [
+    {
+      "id": "rowCropBase",
+      "name": "拖拉机底盘",
+      "sheet": "base.png",
+      "cell": [
+        0,
+        0,
+        872,
+        711
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "id": "rowCropDeck",
+      "name": "露天驾驶台",
+      "sheet": "cab.png",
+      "cell": [
+        0,
+        0,
+        480,
+        449
+      ],
+      "position": [
+        393,
+        -33
+      ],
+      "scale": 0.63
+    },
+    {
+      "id": "rowCropHoes",
+      "name": "松土铲",
+      "sheet": "tool.png",
+      "cell": [
+        0,
+        0,
+        895,
+        372
+      ],
+      "position": [
+        34,
+        362
+      ],
+      "scale": 0.73
+    }
+  ],
+  "foreground": {
+    "part": "rowCropBase",
+    "withPart": "rowCropHoes",
+    "insetPercent": [
+      58,
+      71,
+      0,
+      13
+    ]
+  }
+}

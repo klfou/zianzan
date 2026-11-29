@@ -1,0 +1,41 @@
+{
+  "id": "lowbed-transporter",
+  "name": "低平板运输车",
+  "width": 2012,
+  "height": 643,
+  "parts": [
+    {
+      "id": "lowbedTractor",
+      "name": "牵引车头",
+      "file": "puzzle/lowbed-transporter/lowbedTractor.webp",
+      "x": 0,
+      "y": 137,
+      "w": 809,
+      "h": 506
+    },
+    {
+      "id": "lowbedTrailer",
+      "name": "低平板挂车",
+      "file": "puzzle/lowbed-transporter/lowbedTrailer.webp",
+      "x": 513,
+      "y": 304,
+      "w": 1499,
+      "h": 339
+    },
+    {
+      "id": "lowbedDigger",
+      "name": "随车挖掘机",
+      "file": "puzzle/lowbed-transporter/lowbedDigger.webp",
+      "x": 858,
+      "y": 0,
+      "w": 752,
+      "h": 515
+    }
+  ],
+  "layers": [
+    "lowbedTrailer",
+    "lowbedTractor",
+    "lowbedDigger"
+  ],
+  "intro": "lowbedIntro"
+}

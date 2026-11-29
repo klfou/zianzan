@@ -1,0 +1,41 @@
+{
+  "id": "water-tower-engine",
+  "name": "高喷消防车",
+  "width": 1401,
+  "height": 804,
+  "parts": [
+    {
+      "id": "waterTowerCab",
+      "name": "车头",
+      "file": "puzzle/water-tower-engine/waterTowerCab.webp",
+      "x": 0,
+      "y": 352,
+      "w": 586,
+      "h": 452
+    },
+    {
+      "id": "waterTowerRear",
+      "name": "车尾",
+      "file": "puzzle/water-tower-engine/waterTowerRear.webp",
+      "x": 535,
+      "y": 433,
+      "w": 866,
+      "h": 369
+    },
+    {
+      "id": "waterTowerBoom",
+      "name": "举高喷水臂",
+      "file": "puzzle/water-tower-engine/waterTowerBoom.webp",
+      "x": 180,
+      "y": 0,
+      "w": 1068,
+      "h": 448
+    }
+  ],
+  "layers": [
+    "waterTowerRear",
+    "waterTowerCab",
+    "waterTowerBoom"
+  ],
+  "intro": "waterTowerIntro"
+}

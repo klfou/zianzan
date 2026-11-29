@@ -1,0 +1,41 @@
+{
+  "id": "armored-clearance-vehicle",
+  "name": "扫雷工程车",
+  "width": 1185,
+  "height": 686,
+  "parts": [
+    {
+      "id": "clearanceChassis",
+      "name": "车轮底盘",
+      "file": "puzzle/armored-clearance-vehicle/clearanceChassis.webp",
+      "x": 181,
+      "y": 264,
+      "w": 1000,
+      "h": 418
+    },
+    {
+      "id": "clearanceBody",
+      "name": "防护车身",
+      "file": "puzzle/armored-clearance-vehicle/clearanceBody.webp",
+      "x": 310,
+      "y": 0,
+      "w": 875,
+      "h": 364
+    },
+    {
+      "id": "clearanceRoller",
+      "name": "前置滚轮",
+      "file": "puzzle/armored-clearance-vehicle/clearanceRoller.webp",
+      "x": 0,
+      "y": 377,
+      "w": 533,
+      "h": 309
+    }
+  ],
+  "layers": [
+    "clearanceChassis",
+    "clearanceBody",
+    "clearanceRoller"
+  ],
+  "intro": "clearanceIntro"
+}

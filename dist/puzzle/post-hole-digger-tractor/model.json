@@ -1,0 +1,41 @@
+{
+  "id": "post-hole-digger-tractor",
+  "name": "螺旋挖坑拖拉机",
+  "width": 1279,
+  "height": 684,
+  "parts": [
+    {
+      "id": "holeTracBase",
+      "name": "拖拉机底盘",
+      "file": "puzzle/post-hole-digger-tractor/holeTracBase.webp",
+      "x": 0,
+      "y": 136,
+      "w": 835,
+      "h": 548
+    },
+    {
+      "id": "holeTracCab",
+      "name": "驾驶舱",
+      "file": "puzzle/post-hole-digger-tractor/holeTracCab.webp",
+      "x": 216,
+      "y": 0,
+      "w": 474,
+      "h": 370
+    },
+    {
+      "id": "holeTracTool",
+      "name": "螺旋地钻",
+      "file": "puzzle/post-hole-digger-tractor/holeTracTool.webp",
+      "x": 687,
+      "y": 153,
+      "w": 592,
+      "h": 517
+    }
+  ],
+  "layers": [
+    "holeTracCab",
+    "holeTracBase",
+    "holeTracTool"
+  ],
+  "intro": "holeTracIntro"
+}

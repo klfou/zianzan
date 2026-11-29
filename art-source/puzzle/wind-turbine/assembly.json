@@ -1,0 +1,92 @@
+{
+  "name": "风力发电机",
+  "intro": "windGenIntro",
+  "parts": [
+    {
+      "id": "windGenBase",
+      "name": "底座",
+      "cell": [
+        132,
+        280,
+        647,
+        479
+      ],
+      "position": [
+        388,
+        1238
+      ],
+      "scale": 0.85774
+    },
+    {
+      "id": "windGenSupport",
+      "name": "撑杆",
+      "sheet": "five-piece-supplement.png",
+      "cell": [
+        0,
+        0,
+        768,
+        696
+      ],
+      "position": [
+        407,
+        402
+      ],
+      "scale": 1.33
+    },
+    {
+      "id": "windGenTopBlade",
+      "name": "上叶片",
+      "sheet": "five-piece-supplement.png",
+      "cell": [
+        768,
+        0,
+        1536,
+        696
+      ],
+      "position": [
+        445,
+        -52
+      ],
+      "scale": 0.82
+    },
+    {
+      "id": "windGenLeftBlade",
+      "name": "左下叶片",
+      "sheet": "five-piece-supplement.png",
+      "cell": [
+        0,
+        696,
+        768,
+        1024
+      ],
+      "position": [
+        60,
+        544
+      ],
+      "scale": 0.86
+    },
+    {
+      "id": "windGenRightBlade",
+      "name": "右下叶片",
+      "sheet": "five-piece-supplement.png",
+      "cell": [
+        768,
+        696,
+        1536,
+        1024
+      ],
+      "position": [
+        534,
+        547
+      ],
+      "scale": 0.86
+    }
+  ],
+  "layers": [
+    "windGenBase",
+    "windGenSupport",
+    "windGenTopBlade",
+    "windGenLeftBlade",
+    "windGenRightBlade"
+  ]
+}

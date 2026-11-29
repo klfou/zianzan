@@ -1,0 +1,40 @@
+{
+  "name": "双仓分类回收车",
+  "intro": "splitSortIntro",
+  "layers": [
+    "splitSortCab",
+    "splitSortRear"
+  ],
+  "parts": [
+    {
+      "id": "splitSortCab",
+      "name": "车头",
+      "cell": [
+        0,
+        0,
+        1199,
+        561
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "scale": 1
+    },
+    {
+      "id": "splitSortRear",
+      "name": "双仓车厢",
+      "cell": [
+        0,
+        561,
+        1199,
+        1312
+      ],
+      "position": [
+        220,
+        91
+      ],
+      "scale": 0.88
+    }
+  ]
+}

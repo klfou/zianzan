@@ -1,0 +1,51 @@
+{
+  "id": "tail-lift-bin-truck",
+  "name": "尾板运桶车",
+  "width": 1346,
+  "height": 483,
+  "parts": [
+    {
+      "id": "tailgateBinCab",
+      "name": "车头",
+      "file": "puzzle/tail-lift-bin-truck/tailgateBinCab.webp",
+      "x": 0,
+      "y": 0,
+      "w": 467,
+      "h": 483
+    },
+    {
+      "id": "tailgateBinRear",
+      "name": "运桶车厢",
+      "file": "puzzle/tail-lift-bin-truck/tailgateBinRear.webp",
+      "x": 410,
+      "y": 25,
+      "w": 639,
+      "h": 453
+    },
+    {
+      "id": "tailgateBinLift",
+      "name": "升降尾板",
+      "file": "puzzle/tail-lift-bin-truck/tailgateBinLift.webp",
+      "x": 979,
+      "y": 312,
+      "w": 367,
+      "h": 160
+    },
+    {
+      "id": "tailgateBinBin",
+      "name": "带轮垃圾桶",
+      "file": "puzzle/tail-lift-bin-truck/tailgateBinBin.webp",
+      "x": 1134,
+      "y": 191,
+      "w": 172,
+      "h": 239
+    }
+  ],
+  "layers": [
+    "tailgateBinRear",
+    "tailgateBinCab",
+    "tailgateBinLift",
+    "tailgateBinBin"
+  ],
+  "intro": "tailgateBinIntro"
+}

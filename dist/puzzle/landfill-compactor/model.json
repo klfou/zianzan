@@ -1,0 +1,41 @@
+{
+  "id": "landfill-compactor",
+  "name": "垃圾填埋压实机",
+  "width": 2010,
+  "height": 587,
+  "parts": [
+    {
+      "id": "landCompFront",
+      "name": "驾驶室和前钢轮",
+      "file": "puzzle/landfill-compactor/landCompFront.webp",
+      "x": 608,
+      "y": 0,
+      "w": 657,
+      "h": 587
+    },
+    {
+      "id": "landCompRear",
+      "name": "发动机和后钢轮",
+      "file": "puzzle/landfill-compactor/landCompRear.webp",
+      "x": 0,
+      "y": 3,
+      "w": 654,
+      "h": 579
+    },
+    {
+      "id": "landCompBlade",
+      "name": "格栅推铲",
+      "file": "puzzle/landfill-compactor/landCompBlade.webp",
+      "x": 1218,
+      "y": 170,
+      "w": 792,
+      "h": 398
+    }
+  ],
+  "layers": [
+    "landCompRear",
+    "landCompFront",
+    "landCompBlade"
+  ],
+  "intro": "landCompIntro"
+}

@@ -1,0 +1,72 @@
+{
+  "name": "长臂修篱拖拉机",
+  "intro": "hedgeTrimIntro",
+  "layers": [
+    "hedgeTrimCab",
+    "hedgeTrimBase",
+    "hedgeTrimHead",
+    "hedgeTrimArm"
+  ],
+  "parts": [
+    {
+      "id": "hedgeTrimBase",
+      "name": "拖拉机底盘",
+      "cell": [
+        0,
+        0,
+        830,
+        517
+      ],
+      "position": [
+        0,
+        300
+      ],
+      "scale": 1
+    },
+    {
+      "id": "hedgeTrimCab",
+      "name": "驾驶舱",
+      "cell": [
+        830,
+        0,
+        1448,
+        517
+      ],
+      "position": [
+        140,
+        0
+      ],
+      "scale": 0.85
+    },
+    {
+      "id": "hedgeTrimArm",
+      "name": "折叠长臂",
+      "cell": [
+        0,
+        517,
+        900,
+        1086
+      ],
+      "position": [
+        555,
+        62
+      ],
+      "scale": 0.98
+    },
+    {
+      "id": "hedgeTrimHead",
+      "name": "修剪头",
+      "cell": [
+        900,
+        517,
+        1448,
+        1086
+      ],
+      "position": [
+        1217,
+        158
+      ],
+      "scale": 0.82
+    }
+  ]
+}
