@@ -1,0 +1,1648 @@
+[
+  {
+    "id": "underground-bin-collector",
+    "name": "地埋式垃圾桶吊装车",
+    "width": 1226,
+    "height": 770,
+    "parts": [
+      {
+        "id": "deepBinCab",
+        "name": "车头",
+        "file": "puzzle/underground-bin-collector/deepBinCab.webp",
+        "x": 0,
+        "y": 319,
+        "w": 473,
+        "h": 451
+      },
+      {
+        "id": "deepBinBoom",
+        "name": "吊臂和吊钩",
+        "file": "puzzle/underground-bin-collector/deepBinBoom.webp",
+        "x": 385,
+        "y": 0,
+        "w": 425,
+        "h": 579
+      },
+      {
+        "id": "deepBinRear",
+        "name": "车尾和垃圾车厢",
+        "file": "puzzle/underground-bin-collector/deepBinRear.webp",
+        "x": 366,
+        "y": 380,
+        "w": 860,
+        "h": 390
+      },
+      {
+        "id": "deepBinBin",
+        "name": "地埋式垃圾桶",
+        "file": "puzzle/underground-bin-collector/deepBinBin.webp",
+        "x": 723,
+        "y": 164,
+        "w": 137,
+        "h": 217
+      }
+    ],
+    "layers": [
+      "deepBinRear",
+      "deepBinCab",
+      "deepBinBin",
+      "deepBinBoom"
+    ],
+    "intro": "deepBinIntro",
+    "number": 96
+  },
+  {
+    "id": "wing-body-paper-recycler",
+    "name": "飞翼式纸箱回收车",
+    "width": 1212,
+    "height": 613,
+    "parts": [
+      {
+        "id": "paperWingCab",
+        "name": "车头",
+        "file": "puzzle/wing-body-paper-recycler/paperWingCab.webp",
+        "x": 0,
+        "y": 158,
+        "w": 379,
+        "h": 455
+      },
+      {
+        "id": "paperWingBody",
+        "name": "车厢",
+        "file": "puzzle/wing-body-paper-recycler/paperWingBody.webp",
+        "x": 367,
+        "y": 193,
+        "w": 774,
+        "h": 417
+      },
+      {
+        "id": "paperWingDoor",
+        "name": "飞翼车厢盖",
+        "file": "puzzle/wing-body-paper-recycler/paperWingDoor.webp",
+        "x": 376,
+        "y": 8,
+        "w": 836,
+        "h": 355
+      },
+      {
+        "id": "paperWingBigBox",
+        "name": "大纸箱",
+        "file": "puzzle/wing-body-paper-recycler/paperWingBigBox.webp",
+        "x": 490,
+        "y": 250,
+        "w": 276,
+        "h": 170
+      },
+      {
+        "id": "paperWingSmallBox",
+        "name": "小纸箱",
+        "file": "puzzle/wing-body-paper-recycler/paperWingSmallBox.webp",
+        "x": 799,
+        "y": 287,
+        "w": 202,
+        "h": 133
+      }
+    ],
+    "layers": [
+      "paperWingBody",
+      "paperWingCab",
+      "paperWingBigBox",
+      "paperWingSmallBox",
+      "paperWingDoor"
+    ],
+    "intro": "paperWingIntro",
+    "uniformTargets": true,
+    "interiorTargets": {
+      "paperWingBigBox": "paperWingBody",
+      "paperWingSmallBox": "paperWingBody"
+    },
+    "number": 97
+  },
+  {
+    "id": "guardrail-wash-truck",
+    "name": "护栏清洗车",
+    "width": 1079,
+    "height": 528,
+    "parts": [
+      {
+        "id": "railWashCab",
+        "name": "车头",
+        "file": "puzzle/guardrail-wash-truck/railWashCab.webp",
+        "x": 0,
+        "y": 22,
+        "w": 447,
+        "h": 497
+      },
+      {
+        "id": "railWashBody",
+        "name": "水箱车身",
+        "file": "puzzle/guardrail-wash-truck/railWashBody.webp",
+        "x": 423,
+        "y": 52,
+        "w": 656,
+        "h": 428
+      },
+      {
+        "id": "railWashArm",
+        "name": "伸缩臂",
+        "file": "puzzle/guardrail-wash-truck/railWashArm.webp",
+        "x": 450,
+        "y": 9,
+        "w": 343,
+        "h": 301
+      },
+      {
+        "id": "railWashRollers",
+        "name": "双滚刷",
+        "file": "puzzle/guardrail-wash-truck/railWashRollers.webp",
+        "x": 598,
+        "y": 209,
+        "w": 305,
+        "h": 319
+      }
+    ],
+    "layers": [
+      "railWashBody",
+      "railWashCab",
+      "railWashRollers",
+      "railWashArm"
+    ],
+    "intro": "railWashIntro",
+    "uniformTargets": true,
+    "foregroundTargets": {
+      "railWashRollers": [
+        "railWashBody",
+        "railWashArm"
+      ],
+      "railWashArm": [
+        "railWashBody"
+      ]
+    },
+    "number": 98
+  },
+  {
+    "id": "road-marking-truck",
+    "name": "道路划线车",
+    "width": 1001,
+    "height": 536,
+    "parts": [
+      {
+        "id": "roadMarkCab",
+        "name": "车头",
+        "file": "puzzle/road-marking-truck/roadMarkCab.webp",
+        "x": 0,
+        "y": 0,
+        "w": 466,
+        "h": 531
+      },
+      {
+        "id": "roadMarkDeck",
+        "name": "作业平台",
+        "file": "puzzle/road-marking-truck/roadMarkDeck.webp",
+        "x": 452,
+        "y": 203,
+        "w": 549,
+        "h": 273
+      },
+      {
+        "id": "roadMarkPaint",
+        "name": "涂料桶和泵",
+        "file": "puzzle/road-marking-truck/roadMarkPaint.webp",
+        "x": 469,
+        "y": 63,
+        "w": 380,
+        "h": 244
+      },
+      {
+        "id": "roadMarkHead",
+        "name": "喷划装置",
+        "file": "puzzle/road-marking-truck/roadMarkHead.webp",
+        "x": 557,
+        "y": 300,
+        "w": 206,
+        "h": 236
+      }
+    ],
+    "layers": [
+      "roadMarkDeck",
+      "roadMarkCab",
+      "roadMarkPaint",
+      "roadMarkHead"
+    ],
+    "intro": "roadMarkIntro",
+    "uniformTargets": true,
+    "interiorTargets": {
+      "roadMarkPaint": "roadMarkDeck"
+    },
+    "foregroundTargets": {
+      "roadMarkHead": [
+        "roadMarkDeck"
+      ]
+    },
+    "foreground": {
+      "part": "roadMarkDeck",
+      "withPart": "roadMarkPaint",
+      "outline": [
+        [
+          260,
+          31
+        ],
+        [
+          362,
+          31
+        ],
+        [
+          362,
+          0
+        ],
+        [
+          549,
+          0
+        ],
+        [
+          549,
+          100
+        ],
+        [
+          260,
+          116
+        ]
+      ]
+    },
+    "number": 99
+  },
+  {
+    "id": "compost-windrow-turner",
+    "name": "履带式堆肥翻堆机",
+    "width": 973,
+    "height": 674,
+    "parts": [
+      {
+        "id": "compostTurnCab",
+        "name": "驾驶舱",
+        "file": "puzzle/compost-windrow-turner/compostTurnCab.webp",
+        "x": 132,
+        "y": 8,
+        "w": 244,
+        "h": 249
+      },
+      {
+        "id": "compostTurnFrame",
+        "name": "门形机身",
+        "file": "puzzle/compost-windrow-turner/compostTurnFrame.webp",
+        "x": 50,
+        "y": 66,
+        "w": 798,
+        "h": 501
+      },
+      {
+        "id": "compostTurnLeft",
+        "name": "左履带",
+        "file": "puzzle/compost-windrow-turner/compostTurnLeft.webp",
+        "x": 0,
+        "y": 487,
+        "w": 312,
+        "h": 166
+      },
+      {
+        "id": "compostTurnRight",
+        "name": "右履带",
+        "file": "puzzle/compost-windrow-turner/compostTurnRight.webp",
+        "x": 650,
+        "y": 500,
+        "w": 323,
+        "h": 174
+      },
+      {
+        "id": "compostTurnRotor",
+        "name": "翻拌滚筒",
+        "file": "puzzle/compost-windrow-turner/compostTurnRotor.webp",
+        "x": 216,
+        "y": 402,
+        "w": 443,
+        "h": 122
+      }
+    ],
+    "layers": [
+      "compostTurnLeft",
+      "compostTurnFrame",
+      "compostTurnCab",
+      "compostTurnRotor",
+      "compostTurnRight"
+    ],
+    "intro": "compostTurnIntro",
+    "uniformTargets": true,
+    "interiorTargets": {
+      "compostTurnFrame": "compostTurnLeft",
+      "compostTurnRight": "compostTurnFrame",
+      "compostTurnCab": "compostTurnFrame",
+      "compostTurnRotor": "compostTurnFrame"
+    },
+    "foregroundTargets": {
+      "compostTurnLeft": [
+        "compostTurnFrame"
+      ]
+    },
+    "number": 100
+  },
+  {
+    "id": "dual-bin-washer",
+    "name": "双工位垃圾桶清洗车",
+    "width": 1202,
+    "height": 540,
+    "parts": [
+      {
+        "id": "binWashCab",
+        "name": "驾驶室",
+        "file": "puzzle/dual-bin-washer/binWashCab.webp",
+        "x": 0,
+        "y": 0,
+        "w": 368,
+        "h": 403
+      },
+      {
+        "id": "binWashChassis",
+        "name": "底盘",
+        "file": "puzzle/dual-bin-washer/binWashChassis.webp",
+        "x": 93,
+        "y": 222,
+        "w": 793,
+        "h": 318
+      },
+      {
+        "id": "binWashModule",
+        "name": "清洗模块",
+        "file": "puzzle/dual-bin-washer/binWashModule.webp",
+        "x": 266,
+        "y": 5,
+        "w": 676,
+        "h": 406
+      },
+      {
+        "id": "binWashLift",
+        "name": "翻桶架",
+        "file": "puzzle/dual-bin-washer/binWashLift.webp",
+        "x": 822,
+        "y": 185,
+        "w": 380,
+        "h": 229
+      }
+    ],
+    "layers": [
+      "binWashChassis",
+      "binWashCab",
+      "binWashModule",
+      "binWashLift"
+    ],
+    "intro": "binWashIntro",
+    "uniformTargets": true,
+    "foregroundTargets": {
+      "binWashCab": [
+        "binWashChassis"
+      ],
+      "binWashModule": [
+        "binWashChassis"
+      ],
+      "binWashLift": [
+        "binWashModule",
+        "binWashChassis"
+      ]
+    },
+    "number": 101
+  },
+  {
+    "id": "garden-chipper-truck",
+    "name": "园林垃圾粉碎收集车",
+    "width": 1374,
+    "height": 576,
+    "parts": [
+      {
+        "id": "gardenChipCab",
+        "name": "车头",
+        "file": "puzzle/garden-chipper-truck/gardenChipCab.webp",
+        "x": 0,
+        "y": 11,
+        "w": 488,
+        "h": 497
+      },
+      {
+        "id": "gardenChipChassis",
+        "name": "底盘",
+        "file": "puzzle/garden-chipper-truck/gardenChipChassis.webp",
+        "x": 150,
+        "y": 225,
+        "w": 1110,
+        "h": 351
+      },
+      {
+        "id": "gardenChipMachine",
+        "name": "粉碎机",
+        "file": "puzzle/garden-chipper-truck/gardenChipMachine.webp",
+        "x": 397,
+        "y": 0,
+        "w": 549,
+        "h": 408
+      },
+      {
+        "id": "gardenChipBox",
+        "name": "碎料车厢",
+        "file": "puzzle/garden-chipper-truck/gardenChipBox.webp",
+        "x": 839,
+        "y": 47,
+        "w": 535,
+        "h": 287
+      }
+    ],
+    "layers": [
+      "gardenChipChassis",
+      "gardenChipCab",
+      "gardenChipBox",
+      "gardenChipMachine"
+    ],
+    "intro": "gardenChipIntro",
+    "uniformTargets": true,
+    "foreground": {
+      "part": "gardenChipBox",
+      "withPart": "gardenChipMachine",
+      "outline": [
+        [
+          25,
+          34
+        ],
+        [
+          51,
+          42
+        ],
+        [
+          73,
+          45
+        ],
+        [
+          99,
+          42
+        ],
+        [
+          117,
+          34
+        ],
+        [
+          125,
+          20
+        ],
+        [
+          125,
+          78
+        ],
+        [
+          25,
+          78
+        ]
+      ]
+    },
+    "foregroundTargets": {
+      "gardenChipCab": [
+        "gardenChipChassis"
+      ],
+      "gardenChipBox": [
+        "gardenChipChassis",
+        "gardenChipMachine"
+      ],
+      "gardenChipMachine": [
+        "gardenChipChassis",
+        "gardenChipBox"
+      ]
+    },
+    "number": 102
+  },
+  {
+    "id": "scrap-magnet-truck",
+    "name": "随车磁吸式废铁回收车",
+    "width": 1278,
+    "height": 573,
+    "parts": [
+      {
+        "id": "scrapMagnetCab",
+        "name": "车头",
+        "file": "puzzle/scrap-magnet-truck/scrapMagnetCab.webp",
+        "x": 0,
+        "y": 113,
+        "w": 450,
+        "h": 428
+      },
+      {
+        "id": "scrapMagnetChassis",
+        "name": "底盘",
+        "file": "puzzle/scrap-magnet-truck/scrapMagnetChassis.webp",
+        "x": 149,
+        "y": 343,
+        "w": 926,
+        "h": 230
+      },
+      {
+        "id": "scrapMagnetBoom",
+        "name": "液压臂",
+        "file": "puzzle/scrap-magnet-truck/scrapMagnetBoom.webp",
+        "x": 441,
+        "y": 0,
+        "w": 785,
+        "h": 377
+      },
+      {
+        "id": "scrapMagnetDisc",
+        "name": "电磁吸盘",
+        "file": "puzzle/scrap-magnet-truck/scrapMagnetDisc.webp",
+        "x": 1074,
+        "y": 252,
+        "w": 204,
+        "h": 160
+      }
+    ],
+    "layers": [
+      "scrapMagnetChassis",
+      "scrapMagnetBoom",
+      "scrapMagnetCab",
+      "scrapMagnetDisc"
+    ],
+    "intro": "scrapMagnetIntro",
+    "uniformTargets": true,
+    "foregroundTargets": {
+      "scrapMagnetCab": [
+        "scrapMagnetChassis"
+      ],
+      "scrapMagnetBoom": [
+        "scrapMagnetChassis"
+      ],
+      "scrapMagnetDisc": [
+        "scrapMagnetBoom"
+      ]
+    },
+    "number": 103
+  },
+  {
+    "id": "rear-food-bin-collector",
+    "name": "后翻桶式餐厨垃圾清运车",
+    "width": 1299,
+    "height": 613,
+    "parts": [
+      {
+        "id": "rearFoodCab",
+        "name": "车头",
+        "file": "puzzle/rear-food-bin-collector/rearFoodCab.webp",
+        "x": 0,
+        "y": 38,
+        "w": 450,
+        "h": 429
+      },
+      {
+        "id": "rearFoodChassis",
+        "name": "底盘",
+        "file": "puzzle/rear-food-bin-collector/rearFoodChassis.webp",
+        "x": 125,
+        "y": 266,
+        "w": 985,
+        "h": 347
+      },
+      {
+        "id": "rearFoodBody",
+        "name": "密封车厢",
+        "file": "puzzle/rear-food-bin-collector/rearFoodBody.webp",
+        "x": 395,
+        "y": 0,
+        "w": 777,
+        "h": 375
+      },
+      {
+        "id": "rearFoodLift",
+        "name": "翻桶架",
+        "file": "puzzle/rear-food-bin-collector/rearFoodLift.webp",
+        "x": 943,
+        "y": 258,
+        "w": 329,
+        "h": 207
+      },
+      {
+        "id": "rearFoodBin",
+        "name": "餐厨桶",
+        "file": "puzzle/rear-food-bin-collector/rearFoodBin.webp",
+        "x": 1068,
+        "y": 89,
+        "w": 231,
+        "h": 301
+      }
+    ],
+    "layers": [
+      "rearFoodChassis",
+      "rearFoodCab",
+      "rearFoodBody",
+      "rearFoodLift",
+      "rearFoodBin"
+    ],
+    "intro": "rearFoodIntro",
+    "uniformTargets": true,
+    "foreground": {
+      "part": "rearFoodLift",
+      "withPart": "rearFoodBin",
+      "outline": [
+        [
+          155,
+          156
+        ],
+        [
+          155,
+          114
+        ],
+        [
+          327,
+          95
+        ],
+        [
+          328,
+          144
+        ]
+      ]
+    },
+    "foregroundTargets": {
+      "rearFoodCab": [
+        "rearFoodChassis"
+      ],
+      "rearFoodBody": [
+        "rearFoodChassis",
+        "rearFoodCab"
+      ],
+      "rearFoodBin": [
+        "rearFoodBody",
+        "rearFoodLift"
+      ],
+      "rearFoodLift": [
+        "rearFoodChassis",
+        "rearFoodBody",
+        "rearFoodBin"
+      ]
+    },
+    "number": 104
+  },
+  {
+    "id": "curb-weed-brush",
+    "name": "路缘杂草清除车",
+    "width": 1043,
+    "height": 623,
+    "parts": [
+      {
+        "id": "curbWeedFront",
+        "name": "车头",
+        "file": "puzzle/curb-weed-brush/curbWeedFront.webp",
+        "x": 306,
+        "y": 0,
+        "w": 511,
+        "h": 603
+      },
+      {
+        "id": "curbWeedRear",
+        "name": "后车身",
+        "file": "puzzle/curb-weed-brush/curbWeedRear.webp",
+        "x": 679,
+        "y": 244,
+        "w": 364,
+        "h": 327
+      },
+      {
+        "id": "curbWeedArm",
+        "name": "调节臂",
+        "file": "puzzle/curb-weed-brush/curbWeedArm.webp",
+        "x": 125,
+        "y": 373,
+        "w": 333,
+        "h": 138
+      },
+      {
+        "id": "curbWeedBrush",
+        "name": "除草盘刷",
+        "file": "puzzle/curb-weed-brush/curbWeedBrush.webp",
+        "x": 0,
+        "y": 424,
+        "w": 282,
+        "h": 199
+      }
+    ],
+    "layers": [
+      "curbWeedRear",
+      "curbWeedFront",
+      "curbWeedBrush",
+      "curbWeedArm"
+    ],
+    "intro": "curbWeedIntro",
+    "uniformTargets": true,
+    "foregroundTargets": {
+      "curbWeedFront": [
+        "curbWeedRear",
+        "curbWeedArm"
+      ],
+      "curbWeedRear": [
+        "curbWeedFront"
+      ],
+      "curbWeedArm": [
+        "curbWeedFront",
+        "curbWeedBrush"
+      ],
+      "curbWeedBrush": [
+        "curbWeedArm"
+      ]
+    },
+    "number": 105
+  },
+  {
+    "id": "waterjet-line-remover",
+    "name": "高压水射流标线清除车",
+    "width": 1146,
+    "height": 536,
+    "parts": [
+      {
+        "id": "lineEraseFront",
+        "name": "车头",
+        "file": "puzzle/waterjet-line-remover/lineEraseFront.webp",
+        "x": 61,
+        "y": 0,
+        "w": 535,
+        "h": 498
+      },
+      {
+        "id": "lineEraseRear",
+        "name": "后底盘",
+        "file": "puzzle/waterjet-line-remover/lineEraseRear.webp",
+        "x": 406,
+        "y": 250,
+        "w": 713,
+        "h": 190
+      },
+      {
+        "id": "lineEraseTank",
+        "name": "水箱与回收舱",
+        "file": "puzzle/waterjet-line-remover/lineEraseTank.webp",
+        "x": 541,
+        "y": 64,
+        "w": 605,
+        "h": 250
+      },
+      {
+        "id": "lineEraseHead",
+        "name": "清线装置",
+        "file": "puzzle/waterjet-line-remover/lineEraseHead.webp",
+        "x": 0,
+        "y": 347,
+        "w": 233,
+        "h": 189
+      }
+    ],
+    "layers": [
+      "lineEraseRear",
+      "lineEraseTank",
+      "lineEraseFront",
+      "lineEraseHead"
+    ],
+    "intro": "lineEraseIntro",
+    "uniformTargets": true,
+    "foregroundTargets": {
+      "lineEraseFront": [
+        "lineEraseRear",
+        "lineEraseTank",
+        "lineEraseHead"
+      ],
+      "lineEraseRear": [
+        "lineEraseFront",
+        "lineEraseTank"
+      ],
+      "lineEraseTank": [
+        "lineEraseFront",
+        "lineEraseRear"
+      ],
+      "lineEraseHead": [
+        "lineEraseFront"
+      ]
+    },
+    "number": 106
+  },
+  {
+    "id": "grape-harvester",
+    "name": "自走式葡萄采收机",
+    "width": 884,
+    "height": 614,
+    "parts": [
+      {
+        "id": "grapeHarvestCab",
+        "name": "驾驶室",
+        "file": "puzzle/grape-harvester/grapeHarvestCab.webp",
+        "x": 0,
+        "y": 0,
+        "w": 384,
+        "h": 325
+      },
+      {
+        "id": "grapeHarvestFrame",
+        "name": "跨行底盘",
+        "file": "puzzle/grape-harvester/grapeHarvestFrame.webp",
+        "x": 34,
+        "y": 64,
+        "w": 850,
+        "h": 550
+      },
+      {
+        "id": "grapeHarvestBin",
+        "name": "集果箱",
+        "file": "puzzle/grape-harvester/grapeHarvestBin.webp",
+        "x": 569,
+        "y": 160,
+        "w": 311,
+        "h": 185
+      },
+      {
+        "id": "grapeHarvestPick",
+        "name": "采收组件",
+        "file": "puzzle/grape-harvester/grapeHarvestPick.webp",
+        "x": 236,
+        "y": 255,
+        "w": 422,
+        "h": 279
+      }
+    ],
+    "layers": [
+      "grapeHarvestPick",
+      "grapeHarvestFrame",
+      "grapeHarvestCab",
+      "grapeHarvestBin"
+    ],
+    "intro": "grapeHarvestIntro",
+    "uniformTargets": true,
+    "foregroundTargets": {
+      "grapeHarvestCab": [
+        "grapeHarvestFrame"
+      ],
+      "grapeHarvestFrame": [
+        "grapeHarvestCab",
+        "grapeHarvestBin",
+        "grapeHarvestPick"
+      ],
+      "grapeHarvestBin": [
+        "grapeHarvestFrame"
+      ],
+      "grapeHarvestPick": [
+        "grapeHarvestFrame"
+      ]
+    },
+    "number": 107
+  },
+  {
+    "id": "tractor-square-baler",
+    "name": "拖拉机牵引式方捆打捆机",
+    "width": 1609,
+    "height": 479,
+    "parts": [
+      {
+        "id": "squareBaleTractor",
+        "name": "拖拉机",
+        "file": "puzzle/tractor-square-baler/squareBaleTractor.webp",
+        "x": 0,
+        "y": 0,
+        "w": 675,
+        "h": 479
+      },
+      {
+        "id": "squareBaleBody",
+        "name": "打捆机机身",
+        "file": "puzzle/tractor-square-baler/squareBaleBody.webp",
+        "x": 643,
+        "y": 73,
+        "w": 959,
+        "h": 375
+      },
+      {
+        "id": "squareBalePickup",
+        "name": "捡拾器",
+        "file": "puzzle/tractor-square-baler/squareBalePickup.webp",
+        "x": 737,
+        "y": 297,
+        "w": 301,
+        "h": 170
+      },
+      {
+        "id": "squareBaleHay",
+        "name": "方草捆",
+        "file": "puzzle/tractor-square-baler/squareBaleHay.webp",
+        "x": 1347,
+        "y": 179,
+        "w": 262,
+        "h": 133
+      }
+    ],
+    "layers": [
+      "squareBalePickup",
+      "squareBaleBody",
+      "squareBaleTractor",
+      "squareBaleHay"
+    ],
+    "intro": "squareBaleIntro",
+    "uniformTargets": true,
+    "grounded": true,
+    "foreground": {
+      "part": "squareBaleBody",
+      "withPart": "squareBaleHay",
+      "outline": [
+        [
+          715,
+          264
+        ],
+        [
+          715,
+          229
+        ],
+        [
+          959,
+          186
+        ],
+        [
+          959,
+          234
+        ]
+      ]
+    },
+    "foregroundTargets": {
+      "squareBaleTractor": [
+        "squareBaleBody"
+      ],
+      "squareBaleBody": [
+        "squareBaleTractor",
+        "squareBalePickup",
+        "squareBaleHay"
+      ],
+      "squareBaleHay": [
+        "squareBaleBody"
+      ],
+      "squareBalePickup": [
+        "squareBaleBody"
+      ]
+    },
+    "number": 108
+  },
+  {
+    "id": "sugar-beet-harvester",
+    "name": "自走式甜菜收获机",
+    "width": 1517,
+    "height": 541,
+    "parts": [
+      {
+        "id": "sugarBeetCab",
+        "name": "车头",
+        "file": "puzzle/sugar-beet-harvester/sugarBeetCab.webp",
+        "x": 270,
+        "y": 0,
+        "w": 557,
+        "h": 527
+      },
+      {
+        "id": "sugarBeetBody",
+        "name": "后车身",
+        "file": "puzzle/sugar-beet-harvester/sugarBeetBody.webp",
+        "x": 767,
+        "y": 47,
+        "w": 750,
+        "h": 458
+      },
+      {
+        "id": "sugarBeetDigger",
+        "name": "挖掘台",
+        "file": "puzzle/sugar-beet-harvester/sugarBeetDigger.webp",
+        "x": 0,
+        "y": 304,
+        "w": 527,
+        "h": 237
+      },
+      {
+        "id": "sugarBeetElevator",
+        "name": "提升带",
+        "file": "puzzle/sugar-beet-harvester/sugarBeetElevator.webp",
+        "x": 689,
+        "y": 19,
+        "w": 188,
+        "h": 437
+      }
+    ],
+    "layers": [
+      "sugarBeetBody",
+      "sugarBeetElevator",
+      "sugarBeetCab",
+      "sugarBeetDigger"
+    ],
+    "intro": "sugarBeetIntro",
+    "uniformTargets": true,
+    "grounded": true,
+    "number": 109,
+    "foregroundTargets": {
+      "sugarBeetElevator": [
+        "sugarBeetCab",
+        "sugarBeetBody"
+      ],
+      "sugarBeetCab": [
+        "sugarBeetElevator",
+        "sugarBeetDigger",
+        "sugarBeetBody"
+      ],
+      "sugarBeetBody": [
+        "sugarBeetElevator",
+        "sugarBeetCab"
+      ],
+      "sugarBeetDigger": [
+        "sugarBeetCab"
+      ]
+    }
+  },
+  {
+    "id": "cotton-picker",
+    "name": "自走式采棉机",
+    "width": 1387,
+    "height": 527,
+    "parts": [
+      {
+        "id": "cottonPickerCab",
+        "name": "车头",
+        "file": "puzzle/cotton-picker/cottonPickerCab.webp",
+        "x": 260,
+        "y": 2,
+        "w": 515,
+        "h": 511
+      },
+      {
+        "id": "cottonPickerBody",
+        "name": "后车身",
+        "file": "puzzle/cotton-picker/cottonPickerBody.webp",
+        "x": 574,
+        "y": 0,
+        "w": 648,
+        "h": 510
+      },
+      {
+        "id": "cottonPickerHead",
+        "name": "采棉头",
+        "file": "puzzle/cotton-picker/cottonPickerHead.webp",
+        "x": 0,
+        "y": 222,
+        "w": 541,
+        "h": 305
+      },
+      {
+        "id": "cottonPickerBaler",
+        "name": "打包舱",
+        "file": "puzzle/cotton-picker/cottonPickerBaler.webp",
+        "x": 903,
+        "y": 62,
+        "w": 484,
+        "h": 350
+      }
+    ],
+    "layers": [
+      "cottonPickerBaler",
+      "cottonPickerBody",
+      "cottonPickerCab",
+      "cottonPickerHead"
+    ],
+    "foreground": {
+      "part": "cottonPickerBaler",
+      "withPart": "cottonPickerBody",
+      "outline": [
+        [
+          191,
+          0
+        ],
+        [
+          484,
+          0
+        ],
+        [
+          484,
+          350
+        ],
+        [
+          150,
+          350
+        ],
+        [
+          167,
+          267
+        ],
+        [
+          185,
+          163
+        ]
+      ]
+    },
+    "intro": "cottonPickerIntro",
+    "uniformTargets": true,
+    "grounded": true,
+    "number": 110,
+    "foregroundTargets": {
+      "cottonPickerBaler": [
+        "cottonPickerBody"
+      ],
+      "cottonPickerBody": [
+        "cottonPickerBaler",
+        "cottonPickerCab"
+      ],
+      "cottonPickerCab": [
+        "cottonPickerBody",
+        "cottonPickerHead"
+      ],
+      "cottonPickerHead": [
+        "cottonPickerCab"
+      ]
+    }
+  },
+  {
+    "id": "self-propelled-swather",
+    "name": "自走式割晒机",
+    "width": 996,
+    "height": 481,
+    "parts": [
+      {
+        "id": "swatherCab",
+        "name": "车头",
+        "file": "puzzle/self-propelled-swather/swatherCab.webp",
+        "x": 255,
+        "y": 0,
+        "w": 532,
+        "h": 458
+      },
+      {
+        "id": "swatherBody",
+        "name": "后车身",
+        "file": "puzzle/self-propelled-swather/swatherBody.webp",
+        "x": 518,
+        "y": 179,
+        "w": 478,
+        "h": 274
+      },
+      {
+        "id": "swatherHead",
+        "name": "割台",
+        "file": "puzzle/self-propelled-swather/swatherHead.webp",
+        "x": 0,
+        "y": 263,
+        "w": 608,
+        "h": 218
+      }
+    ],
+    "layers": [
+      "swatherBody",
+      "swatherCab",
+      "swatherHead"
+    ],
+    "intro": "swatherIntro",
+    "uniformTargets": true,
+    "grounded": true,
+    "number": 111,
+    "foregroundTargets": {
+      "swatherHead": [
+        "swatherCab"
+      ],
+      "swatherBody": [
+        "swatherCab"
+      ],
+      "swatherCab": [
+        "swatherHead",
+        "swatherBody"
+      ]
+    }
+  },
+  {
+    "id": "orchard-picking-platform",
+    "name": "果园采摘平台车",
+    "width": 1030,
+    "height": 702,
+    "parts": [
+      {
+        "id": "orchardLiftBase",
+        "name": "底盘",
+        "file": "puzzle/orchard-picking-platform/orchardLiftBase.webp",
+        "x": 4,
+        "y": 393,
+        "w": 921,
+        "h": 309
+      },
+      {
+        "id": "orchardLiftScissor",
+        "name": "升降架",
+        "file": "puzzle/orchard-picking-platform/orchardLiftScissor.webp",
+        "x": 227,
+        "y": 230,
+        "w": 593,
+        "h": 276
+      },
+      {
+        "id": "orchardLiftDeck",
+        "name": "采摘平台",
+        "file": "puzzle/orchard-picking-platform/orchardLiftDeck.webp",
+        "x": 0,
+        "y": 0,
+        "w": 1030,
+        "h": 354
+      },
+      {
+        "id": "orchardLiftCrate",
+        "name": "苹果箱",
+        "file": "puzzle/orchard-picking-platform/orchardLiftCrate.webp",
+        "x": 698,
+        "y": 48,
+        "w": 305,
+        "h": 221
+      }
+    ],
+    "layers": [
+      "orchardLiftBase",
+      "orchardLiftScissor",
+      "orchardLiftDeck",
+      "orchardLiftCrate"
+    ],
+    "foreground": {
+      "part": "orchardLiftDeck",
+      "withPart": "orchardLiftCrate",
+      "outline": [
+        [
+          698,
+          178
+        ],
+        [
+          960,
+          165
+        ],
+        [
+          968,
+          161
+        ],
+        [
+          969,
+          77
+        ],
+        [
+          1001,
+          74
+        ],
+        [
+          1001,
+          291
+        ],
+        [
+          966,
+          295
+        ],
+        [
+          966,
+          180
+        ],
+        [
+          698,
+          193
+        ]
+      ]
+    },
+    "intro": "orchardLiftIntro",
+    "uniformTargets": true,
+    "grounded": true,
+    "number": 112,
+    "foregroundTargets": {
+      "orchardLiftCrate": [
+        "orchardLiftDeck"
+      ],
+      "orchardLiftDeck": [
+        "orchardLiftScissor",
+        "orchardLiftCrate"
+      ],
+      "orchardLiftBase": [
+        "orchardLiftScissor"
+      ],
+      "orchardLiftScissor": [
+        "orchardLiftDeck",
+        "orchardLiftBase"
+      ]
+    }
+  },
+  {
+    "width": 1134,
+    "height": 682,
+    "parts": [
+      {
+        "id": "forageCab",
+        "name": "车头",
+        "file": "puzzle/self-propelled-forage-harvester/forageCab.webp",
+        "x": 283,
+        "y": 122,
+        "w": 513,
+        "h": 542
+      },
+      {
+        "id": "forageRear",
+        "name": "后车身",
+        "file": "puzzle/self-propelled-forage-harvester/forageRear.webp",
+        "x": 615,
+        "y": 288,
+        "w": 519,
+        "h": 339
+      },
+      {
+        "id": "forageHeader",
+        "name": "玉米割台",
+        "file": "puzzle/self-propelled-forage-harvester/forageHeader.webp",
+        "x": 0,
+        "y": 411,
+        "w": 591,
+        "h": 271
+      },
+      {
+        "id": "forageSpout",
+        "name": "抛料筒",
+        "file": "puzzle/self-propelled-forage-harvester/forageSpout.webp",
+        "x": 690,
+        "y": 0,
+        "w": 424,
+        "h": 313
+      }
+    ],
+    "layers": [
+      "forageRear",
+      "forageCab",
+      "forageHeader",
+      "forageSpout"
+    ],
+    "foregroundTargets": {
+      "forageCab": [
+        "forageHeader",
+        "forageRear"
+      ],
+      "forageRear": [
+        "forageCab",
+        "forageSpout"
+      ],
+      "forageHeader": [
+        "forageCab"
+      ],
+      "forageSpout": [
+        "forageRear"
+      ]
+    },
+    "id": "self-propelled-forage-harvester",
+    "name": "自走式青贮收获机",
+    "intro": "forageIntro",
+    "grounded": true,
+    "uniformTargets": true,
+    "number": 113
+  },
+  {
+    "width": 1256,
+    "height": 619,
+    "parts": [
+      {
+        "id": "oliveCab",
+        "name": "驾驶舱",
+        "file": "puzzle/self-propelled-olive-harvester/oliveCab.webp",
+        "x": 693,
+        "y": 0,
+        "w": 379,
+        "h": 401
+      },
+      {
+        "id": "oliveBase",
+        "name": "底盘",
+        "file": "puzzle/self-propelled-olive-harvester/oliveBase.webp",
+        "x": 595,
+        "y": 215,
+        "w": 661,
+        "h": 389
+      },
+      {
+        "id": "oliveArm",
+        "name": "振动夹臂",
+        "file": "puzzle/self-propelled-olive-harvester/oliveArm.webp",
+        "x": 251,
+        "y": 208,
+        "w": 526,
+        "h": 252
+      },
+      {
+        "id": "oliveUmbrella",
+        "name": "接果伞",
+        "file": "puzzle/self-propelled-olive-harvester/oliveUmbrella.webp",
+        "x": 0,
+        "y": 273,
+        "w": 772,
+        "h": 346
+      }
+    ],
+    "layers": [
+      "oliveBase",
+      "oliveCab",
+      "oliveUmbrella",
+      "oliveArm"
+    ],
+    "foregroundTargets": {
+      "oliveCab": [
+        "oliveBase",
+        "oliveArm"
+      ],
+      "oliveBase": [
+        "oliveCab",
+        "oliveUmbrella",
+        "oliveArm"
+      ],
+      "oliveUmbrella": [
+        "oliveBase",
+        "oliveArm"
+      ],
+      "oliveArm": [
+        "oliveUmbrella",
+        "oliveBase",
+        "oliveCab"
+      ]
+    },
+    "id": "self-propelled-olive-harvester",
+    "name": "自走式橄榄采收机",
+    "intro": "oliveIntro",
+    "grounded": true,
+    "uniformTargets": true,
+    "number": 114
+  },
+  {
+    "width": 1420,
+    "height": 549,
+    "parts": [
+      {
+        "id": "iceHull",
+        "name": "船体",
+        "file": "puzzle/polar-icebreaker/iceHull.webp",
+        "x": 0,
+        "y": 252,
+        "w": 1420,
+        "h": 297
+      },
+      {
+        "id": "iceBridge",
+        "name": "驾驶台",
+        "file": "puzzle/polar-icebreaker/iceBridge.webp",
+        "x": 371,
+        "y": 0,
+        "w": 452,
+        "h": 346
+      },
+      {
+        "id": "iceWorkDeck",
+        "name": "作业甲板",
+        "file": "puzzle/polar-icebreaker/iceWorkDeck.webp",
+        "x": 653,
+        "y": 212,
+        "w": 758,
+        "h": 195
+      },
+      {
+        "id": "iceHangar",
+        "name": "直升机机库",
+        "file": "puzzle/polar-icebreaker/iceHangar.webp",
+        "x": 952,
+        "y": 186,
+        "w": 219,
+        "h": 144
+      },
+      {
+        "id": "iceCrane",
+        "name": "甲板吊机",
+        "file": "puzzle/polar-icebreaker/iceCrane.webp",
+        "x": 758,
+        "y": 179,
+        "w": 178,
+        "h": 167
+      }
+    ],
+    "layers": [
+      "iceHull",
+      "iceBridge",
+      "iceWorkDeck",
+      "iceHangar",
+      "iceCrane"
+    ],
+    "foreground": {
+      "part": "iceHull",
+      "withPart": "iceWorkDeck",
+      "outline": [
+        [
+          614,
+          148
+        ],
+        [
+          660,
+          144
+        ],
+        [
+          740,
+          135
+        ],
+        [
+          820,
+          126
+        ],
+        [
+          900,
+          118
+        ],
+        [
+          980,
+          109
+        ],
+        [
+          1060,
+          100
+        ],
+        [
+          1140,
+          92
+        ],
+        [
+          1220,
+          83
+        ],
+        [
+          1300,
+          74
+        ],
+        [
+          1380,
+          65
+        ],
+        [
+          1419,
+          60
+        ],
+        [
+          1419,
+          296
+        ],
+        [
+          614,
+          296
+        ]
+      ]
+    },
+    "id": "polar-icebreaker",
+    "name": "极地破冰船",
+    "intro": "iceIntro",
+    "uniformTargets": true,
+    "number": 115
+  },
+  {
+    "id": "cable-laying-vessel",
+    "name": "海底电缆铺设船",
+    "number": 116,
+    "width": 1240,
+    "height": 489,
+    "parts": [
+      {
+        "id": "cableShipHull",
+        "name": "船体与甲板",
+        "file": "puzzle/cable-laying-vessel/cableShipHull.webp",
+        "x": 20,
+        "y": 246,
+        "w": 1200,
+        "h": 235
+      },
+      {
+        "id": "cableShipBridge",
+        "name": "驾驶台",
+        "file": "puzzle/cable-laying-vessel/cableShipBridge.webp",
+        "x": 171,
+        "y": 25,
+        "w": 265,
+        "h": 307
+      },
+      {
+        "id": "cableShipCarousel",
+        "name": "电缆转盘",
+        "file": "puzzle/cable-laying-vessel/cableShipCarousel.webp",
+        "x": 444,
+        "y": 108,
+        "w": 422,
+        "h": 241
+      },
+      {
+        "id": "cableShipStern",
+        "name": "船尾布缆装置",
+        "file": "puzzle/cable-laying-vessel/cableShipStern.webp",
+        "x": 952,
+        "y": 140,
+        "w": 265,
+        "h": 188
+      }
+    ],
+    "layers": [
+      "cableShipHull",
+      "cableShipBridge",
+      "cableShipCarousel",
+      "cableShipStern"
+    ],
+    "intro": "cableShipIntro",
+    "uniformTargets": true,
+    "guide": "puzzle/cable-laying-vessel/guide.webp"
+  }
+]

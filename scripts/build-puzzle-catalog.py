@@ -40,6 +40,20 @@ for number, identifier in enumerate(["wheel-trencher", "tipper", "mixer", "rolle
     card["number"] = number
     cards.append(card)
     (OUT/(card["id"]+".webp")).write_bytes((manifest.parent/"preview.webp").read_bytes())
+# Released 2.5D puzzles added on the live site after entry 95. Their preview
+# artwork is already rendered; don't regenerate it or silently truncate the shelf.
+additions = json.loads((Path(__file__).with_name("puzzle-catalog-additions.json")).read_text("utf8"))
+registered = {card["id"] for card in cards}
+for card in additions:
+    if card["number"] != len(cards) + 1 or card["id"] in registered:
+        raise ValueError(f"Invalid release order or duplicate puzzle: {card['id']}")
+    for asset in [OUT / (card["id"] + ".webp"), *(DIST / p["file"] for p in card["parts"])]:
+        if not asset.is_file():
+            raise FileNotFoundError(asset)
+    if card.get("guide") and not (DIST / card["guide"]).is_file():
+        raise FileNotFoundError(card["guide"])
+    registered.add(card["id"])
+    cards.append(card)
 for card in cards:
     clips = [card["intro"], *(part["id"] for part in card["parts"])]
     for clip in clips:

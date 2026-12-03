@@ -1,4 +1,4 @@
-import { speak, stopVoice, setMuted, isMuted } from "../excavator/audio.mjs?v=safari-voice";
+import { speak, stopVoice, setMuted, isMuted } from "../excavator/audio.mjs?v=cable-laying-85";
 
 const stage = document.querySelector("#stage");
 const pageSize = 6;
@@ -26,12 +26,14 @@ const groups = [
   {id:"transport", name:"运输车辆"},
   {id:"special", name:"特种车辆"},
   {id:"rescue", name:"消防救援"},
+  {id:"marine", name:"特种船舶", unit:"艘"},
 ];
 const garageName = "我的车库";
 const groupMembers = {
+  marine:["polar-icebreaker", "cable-laying-vessel"],
   rescue:["fire-water-tender","turntable-ladder-engine","water-tower-engine"],
-  farm:["grain-combine","reversible-plough","rice-transplanter","round-baler","high-clearance-sprayer","sugarcane-harvester","hedge-cutter-tractor","post-hole-digger-tractor","snow-blower-tractor","tractor-drawn-scraper","forestry-mulcher-tractor","tree-spade-tractor","rock-picker-tractor","cable-reel-tractor","walking-tractor","steam-tractor","articulated-4wd-tractor","tricycle-row-crop-tractor","rotary-tiller-tractor","chain-trencher-tractor","walking-tractor-potato-digger","orchard-sprayer-tractor","four-row-planter-tractor","wheel-rake-tractor","twin-disc-spreader-tractor","wood-chipper-tractor","ring-roller-tractor"],
-  sanitation:["vacuum-sweeper","sprinkler-truck","sewer-vacuum-truck","plow-truck","rear-load-refuse-truck","hooklift-refuse-truck","sealed-refuse-tipper","integral-side-loader","kitchen-waste-collector","swing-arm-skip-truck","front-fork-refuse-truck","bin-transport-trailer","leaf-vacuum-truck","landfill-compactor","garden-grapple-truck","split-compartment-collector","mesh-cage-tipper","front-broom-maintenance-truck","sanitation-tricycle","tail-lift-bin-truck","crane-bin-collector","refuse-transfer-semitrailer","beach-sand-cleaner","magnetic-road-sweeper","pneumatic-waste-collector","compact-twin-brush-sweeper"],
+  farm:["grain-combine","reversible-plough","rice-transplanter","round-baler","high-clearance-sprayer","sugarcane-harvester","hedge-cutter-tractor","post-hole-digger-tractor","snow-blower-tractor","tractor-drawn-scraper","forestry-mulcher-tractor","tree-spade-tractor","rock-picker-tractor","cable-reel-tractor","walking-tractor","steam-tractor","articulated-4wd-tractor","tricycle-row-crop-tractor","rotary-tiller-tractor","chain-trencher-tractor","walking-tractor-potato-digger","orchard-sprayer-tractor","four-row-planter-tractor","wheel-rake-tractor","twin-disc-spreader-tractor","wood-chipper-tractor","ring-roller-tractor","grape-harvester","tractor-square-baler","sugar-beet-harvester","cotton-picker","self-propelled-swather","orchard-picking-platform","self-propelled-forage-harvester","self-propelled-olive-harvester"],
+  sanitation:["vacuum-sweeper","sprinkler-truck","sewer-vacuum-truck","plow-truck","rear-load-refuse-truck","hooklift-refuse-truck","sealed-refuse-tipper","integral-side-loader","kitchen-waste-collector","swing-arm-skip-truck","front-fork-refuse-truck","bin-transport-trailer","leaf-vacuum-truck","landfill-compactor","garden-grapple-truck","split-compartment-collector","mesh-cage-tipper","front-broom-maintenance-truck","sanitation-tricycle","tail-lift-bin-truck","crane-bin-collector","refuse-transfer-semitrailer","beach-sand-cleaner","magnetic-road-sweeper","pneumatic-waste-collector","compact-twin-brush-sweeper","underground-bin-collector","wing-body-paper-recycler","guardrail-wash-truck","road-marking-truck","compost-windrow-turner","dual-bin-washer","garden-chipper-truck","scrap-magnet-truck","rear-food-bin-collector","curb-weed-brush","waterjet-line-remover"],
   transport:["tipper","timber-truck","articulated-hauler","mining-truck","lowbed-transporter","refrigerated-truck","double-deck-car-carrier"],
   special:["forklift","truck-crane","bucket-truck","scissor-lift","log-grapple","port-reach-stacker","crewed-lunar-rover", "comms-satellite", "modular-space-station", "space-shuttle", "rocket-launch-platform", "armored-clearance-vehicle"],
 };
@@ -298,7 +300,8 @@ function groupHome() {
     const members = vehicles.filter(v => groupId(v) === group.id);
     const visible = members.slice(0, Math.max(1, Math.min(previewSize, members.length - 1)));
     const finished = members.filter(v => progressById.get(v.id) === v.parts.length).length;
-    const status = members.length ? `${members.length} 辆 · 已拼 ${finished} 辆` : "待开放";
+    const unit = group.unit || "辆";
+    const status = members.length ? `${members.length} ${unit} · 已拼 ${finished} ${unit}` : "待开放";
     const content = `<div class="category-caption"><div><strong>${group.name}</strong><small>${status}</small></div>${icon(members.length ? "right" : "lock")}</div>
       <div class="category-preview${visible.length === 2 ? " pair" : ""}" data-swaps="0" aria-hidden="true">${members.length ? previewSlots(visible) : `<img class="upcoming-vehicle" src="${asset("puzzle/categories/rescue.webp")}" alt="">`}</div>`;
     return members.length
@@ -328,7 +331,7 @@ function shelf(page) {
   page = Math.max(1, Math.min(Number.isSafeInteger(page) ? page : 1, pages));
   shelfPage = page;
   stage.className = "shelf garage";
-  stage.innerHTML = `<header class="page-bar">${backLink(location.pathname, "首页")}<h1 class="page-title">${currentGroup?.name || garageName}</h1><small class="garage-count">${shelfVehicles.length} 辆车</small></header><div class="shelf-window"><div class="shelf-track"><div class="cards">${shelfCards(page)}</div></div></div>`;
+  stage.innerHTML = `<header class="page-bar">${backLink(location.pathname, "首页")}<h1 class="page-title">${currentGroup?.name || garageName}</h1><small class="garage-count">${shelfVehicles.length} ${currentGroup?.unit || "辆车"}</small></header><div class="shelf-window"><div class="shelf-track"><div class="cards">${shelfCards(page)}</div></div></div>`;
 }
 const portraitShelf = matchMedia("(orientation: portrait)");
 function cancelInteraction() {
@@ -542,26 +545,54 @@ function drawVehicle() {
       : `inset(${inset})`;
     layers.push(`<img class="layer installed" data-front alt="" hidden draggable="false" src="${asset(p.file)}" style="${pos(p)};clip-path:${clip}">`);
   }
+  if (model.id === "cable-laying-vessel") layers.push(
+    `<svg class="cable-line" viewBox="0 0 1240 489" aria-hidden="true" data-cable-line hidden>
+       <path d="M849 220 C869 225 879 240 905 241 L970 243 M1198 254 C1216 265 1223 282 1223 310 L1223 371" fill="none" stroke="#2c333b" stroke-width="8" stroke-linecap="round"/>
+       <path d="M851 218 C869 223 881 238 905 239 L970 241 M1201 254 C1218 265 1225 282 1225 310 L1225 369" fill="none" stroke="#66717b" stroke-width="1.7" stroke-linecap="round"/>
+     </svg>`);
   return '<div class="model-space"><div class="vehicle-art"><div class="model"><span class="model-shadow"></span>'+layers.join("")+'</div></div></div>';
 }
-function syncFront() {
+function syncModelLayers() {
+  if (model.id === "polar-icebreaker") {
+    stage.classList.toggle("ice-hull-mounted", placed.has("iceHull"));
+    stage.classList.toggle("ice-deck-mounted", placed.has("iceWorkDeck"));
+  }
+  if (model.id === "cable-laying-vessel") {
+    const hasHull = placed.has("cableShipHull");
+    stage.classList.toggle("cable-hull-mounted", hasHull);
+    stage.querySelector("[data-cable-line]").toggleAttribute("hidden", !(hasHull && placed.has("cableShipCarousel") && placed.has("cableShipStern")));
+  }
   if(model.foreground)stage.querySelector("[data-front]").hidden=!(placed.has(model.foreground.part)&&placed.has(model.foreground.withPart));
+  for (const [id, host] of Object.entries(model.interiorTargets || {})) {
+    // Keep the interior target above its fitted host, below controls and later assembly layers.
+    const target = stage.querySelector(`[data-ghost="${id}"]`);
+    if (target) target.classList.toggle("interior-target", placed.has(host));
+  }
+  for (const [id, blockers] of Object.entries(model.foregroundTargets || {})) {
+    const target = stage.querySelector(`[data-ghost="${id}"]`);
+    if (!target) continue;
+    const raised = blockers.some(blocker => placed.has(blocker));
+    target.classList.toggle("interior-target", raised && !model.uniformTargets);
+    target.classList.toggle("foreground-target", raised);
+  }
 }
 function renderBench(announce = true) {
   selected=null;
   const complete=placed.size===ids.length;
-  stage.className="stage workshop"+(model.id==="rotary-piling-rig"?" tall-rig":"")+(complete?" ready finished":"");
+  stage.className="stage workshop"+(model.id==="rotary-piling-rig"?" tall-rig":"")+(complete?" ready finished":"")+(model.uniformTargets?" uniform-targets":"")+(model.grounded?" grounded-workshop":"")+(model.id==="orchard-picking-platform"?" orchard-platform-workshop":"")+(model.id==="self-propelled-forage-harvester"?" forage-harvester-workshop":"")+(model.id==="self-propelled-olive-harvester"?" olive-harvester-workshop":"")+(model.id==="polar-icebreaker"?" icebreaker-workshop":"")+(model.id==="cable-laying-vessel"?" cable-laying-workshop":"");
   const index = vehicles.indexOf(model);
   const previous = vehicles[(index + vehicles.length - 1) % vehicles.length];
   const next = vehicles[(index + 1) % vehicles.length];
   stage.innerHTML=`<header class="page-bar">${backLink(pageLink(pageOf(model)), "选车")}
     <nav class="vehicle-nav" aria-label="切换车辆"><a href="${vehicleLink(previous)}" aria-label="上一辆" title="上一辆">${icon("left")}</a>
       <h1 class="page-title stage-title"></h1>
-      <a rel="next" href="${vehicleLink(next)}" aria-label="下一辆" title="下一辆">${icon("right")}</a></nav></header>`+drawVehicle();
+      <a rel="next" href="${vehicleLink(next)}" aria-label="下一辆" title="下一辆">${icon("right")}</a></nav>
+    ${model.guide ? '<button class="model-help" data-act="guide" type="button" aria-label="拼装提示" aria-expanded="false" aria-controls="model-guide">?</button>' : ""}</header>`+drawVehicle();
+  if (model.guide) stage.insertAdjacentHTML("beforeend", `<div id="model-guide" class="model-guide" hidden><img src="${asset(model.guide)}" loading="lazy" alt="整船预览与四个拼装部件"><button data-act="guide-close" type="button" aria-label="关闭提示">×</button></div>`);
   stage.querySelector("h1").textContent=model.name;
   stage.insertAdjacentHTML("beforeend",`<section class="parts-dock"><header><strong>${icon("parts")}零件盘 <span class="tray-progress" role="status"></span></strong><small>拖动零件，或点零件再点亮处</small><button type="button" class="tray-reset" data-act="reset">${icon("reset")}重拼</button></header><div class="tray" aria-label="零件盘" style="--count:${ids.length}">`+model.parts.map(p=>`<button type="button" class="part" data-id="${p.id}" aria-label="${p.name}" aria-pressed="false" ${placed.has(p.id)?"disabled":""}><img alt="" draggable="false" src="${asset(p.file)}"></button>`).join("")+"</div></section>");
   if(complete)finish();
-  progress();syncFront();layoutModel();
+  progress();syncModelLayers();layoutModel();
   if (announce) playDescription();
 }
 function progress() {
@@ -634,7 +665,7 @@ function install() {
   mounted.classList.add("just-mounted");
   const tile=stage.querySelector(`[data-id="${id}"]`);
   tile.disabled=true;tile.setAttribute("aria-pressed","false");
-  syncFront();progress();
+  syncModelLayers();progress();
   if(placed.size===ids.length){
     finish();
     speak(completionFeedback().voice);
@@ -676,6 +707,18 @@ function touchesSelectedPart(x,y) {
   }
   return false;
 }
+function showGuide(open) {
+  const guide = stage.querySelector(".model-guide");
+  const button = stage.querySelector("[data-act=guide]");
+  if (!guide || !button) return;
+  guide.hidden = !open;
+  button.setAttribute("aria-expanded", String(open));
+  (open ? guide.querySelector("button") : button).focus({preventScroll:true});
+}
+stage.addEventListener("keydown", e => {
+  const guide = stage.querySelector(".model-guide:not([hidden])");
+  if (e.key === "Escape" && guide) showGuide(false);
+});
 stage.addEventListener("click",e=>{
   if ((suppressPointerClick && e.detail !== 0) || e.target.closest(".shelf-track[data-settling]")) {
     suppressPointerClick = false;
@@ -696,6 +739,11 @@ stage.addEventListener("click",e=>{
     return;
   }
   if(!b||b.disabled)return;
+  if (b.dataset.act === "guide" || b.dataset.act === "guide-close") {
+    showGuide(b.dataset.act === "guide" && b.getAttribute("aria-expanded") !== "true");
+    return;
+  }
+
   if (b.dataset.act === "reset-all") {
     if (window.confirm("重置所有车辆？已拼好和拼到一半的车都会从头开始。")) resetAllProgress();
     return;
@@ -877,7 +925,7 @@ window.addEventListener("pagehide",() => { pauseClock(); silence(); });
 window.addEventListener("pageshow",event => { if (event.persisted && vehicles) openRoute(); });
 async function startGarage() {
   try {
-    const response=await fetch(asset("puzzle/vehicles.json?catalog=numbered"), {cache:"no-store"});
+    const response=await fetch(asset("puzzle/vehicles.json?catalog=cable-laying-85"), {cache:"no-store"});
     if(!response.ok)throw Error("catalog");
     vehicles=await response.json();
     if (!vehicles.length || !vehicles.every((vehicle,i)=>vehicle.number===i+1)) {
