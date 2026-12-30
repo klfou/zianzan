@@ -47,5 +47,6 @@
     "paverScreed",
     "paverBase"
   ],
-  "intro": "paverIntro"
+  "intro": "paverIntro",
+  "group": "construction"
 }

@@ -37,5 +37,6 @@
     "walkTracBase",
     "walkTracBars"
   ],
-  "intro": "walkTracIntro"
+  "intro": "walkTracIntro",
+  "group": "farm"
 }

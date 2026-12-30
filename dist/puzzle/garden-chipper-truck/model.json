@@ -1,0 +1,104 @@
+{
+  "id": "garden-chipper-truck",
+  "name": "园林垃圾粉碎收集车",
+  "width": 1374,
+  "height": 576,
+  "parts": [
+    {
+      "id": "gardenChipCab",
+      "name": "车头",
+      "file": "puzzle/garden-chipper-truck/gardenChipCab.webp",
+      "x": 0,
+      "y": 11,
+      "w": 488,
+      "h": 497
+    },
+    {
+      "id": "gardenChipChassis",
+      "name": "底盘",
+      "file": "puzzle/garden-chipper-truck/gardenChipChassis.webp",
+      "x": 150,
+      "y": 225,
+      "w": 1110,
+      "h": 351
+    },
+    {
+      "id": "gardenChipMachine",
+      "name": "粉碎机",
+      "file": "puzzle/garden-chipper-truck/gardenChipMachine.webp",
+      "x": 397,
+      "y": 0,
+      "w": 549,
+      "h": 408
+    },
+    {
+      "id": "gardenChipBox",
+      "name": "碎料车厢",
+      "file": "puzzle/garden-chipper-truck/gardenChipBox.webp",
+      "x": 839,
+      "y": 47,
+      "w": 535,
+      "h": 287
+    }
+  ],
+  "layers": [
+    "gardenChipChassis",
+    "gardenChipCab",
+    "gardenChipBox",
+    "gardenChipMachine"
+  ],
+  "intro": "gardenChipIntro",
+  "uniformTargets": true,
+  "foreground": {
+    "part": "gardenChipBox",
+    "withPart": "gardenChipMachine",
+    "outline": [
+      [
+        25,
+        34
+      ],
+      [
+        51,
+        42
+      ],
+      [
+        73,
+        45
+      ],
+      [
+        99,
+        42
+      ],
+      [
+        117,
+        34
+      ],
+      [
+        125,
+        20
+      ],
+      [
+        125,
+        78
+      ],
+      [
+        25,
+        78
+      ]
+    ]
+  },
+  "foregroundTargets": {
+    "gardenChipCab": [
+      "gardenChipChassis"
+    ],
+    "gardenChipBox": [
+      "gardenChipChassis",
+      "gardenChipMachine"
+    ],
+    "gardenChipMachine": [
+      "gardenChipChassis",
+      "gardenChipBox"
+    ]
+  },
+  "group": "sanitation"
+}

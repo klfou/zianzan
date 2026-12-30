@@ -27,5 +27,6 @@
     "steamTracDeck",
     "steamTracBase"
   ],
-  "intro": "steamTracIntro"
+  "intro": "steamTracIntro",
+  "group": "farm"
 }

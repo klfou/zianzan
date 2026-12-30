@@ -6,8 +6,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f4e9",
-  "theme_color": "#f7f4e9",
+  "background_color": "#c8ebff",
+  "theme_color": "#c8ebff",
   "icons": [
     { "src": "./puzzle/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "./puzzle/icon-512.png", "sizes": "512x512", "type": "image/png" }

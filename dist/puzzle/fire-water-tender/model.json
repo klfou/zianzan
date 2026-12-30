@@ -57,5 +57,6 @@
     "fireTenderPipe",
     "fireTenderValve"
   ],
-  "intro": "fireTenderIntro"
+  "intro": "fireTenderIntro",
+  "group": "rescue"
 }

@@ -1,0 +1,53 @@
+{
+  "id": "fireboat",
+  "name": "消防船",
+  "width": 1184,
+  "height": 454,
+  "parts": [
+    {
+      "id": "fireboatHull",
+      "name": "船体与甲板",
+      "file": "puzzle/fireboat/fireboatHull.webp",
+      "x": 0,
+      "y": 209,
+      "w": 1184,
+      "h": 245
+    },
+    {
+      "id": "fireboatBridge",
+      "name": "驾驶台",
+      "file": "puzzle/fireboat/fireboatBridge.webp",
+      "x": 224,
+      "y": 0,
+      "w": 249,
+      "h": 312
+    },
+    {
+      "id": "fireboatTower",
+      "name": "消防水炮塔",
+      "file": "puzzle/fireboat/fireboatTower.webp",
+      "x": 539,
+      "y": 6,
+      "w": 224,
+      "h": 316
+    },
+    {
+      "id": "fireboatRescue",
+      "name": "救援艇与吊架",
+      "file": "puzzle/fireboat/fireboatRescue.webp",
+      "x": 844,
+      "y": 117,
+      "w": 274,
+      "h": 201
+    }
+  ],
+  "layers": [
+    "fireboatHull",
+    "fireboatBridge",
+    "fireboatTower",
+    "fireboatRescue"
+  ],
+  "intro": "fireboatIntro",
+  "uniformTargets": true,
+  "group": "marine"
+}

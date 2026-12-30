@@ -1,0 +1,92 @@
+{
+  "id": "grain-cart-tractor",
+  "name": "运粮卸粮拖拉机",
+  "width": 1154,
+  "height": 549,
+  "parts": [
+    {
+      "id": "grainCartTractor",
+      "name": "拖拉机",
+      "file": "puzzle/grain-cart-tractor/grainCartTractor.webp",
+      "x": 0,
+      "y": 124,
+      "w": 586,
+      "h": 425
+    },
+    {
+      "id": "grainCartChassis",
+      "name": "拖车底盘",
+      "file": "puzzle/grain-cart-tractor/grainCartChassis.webp",
+      "x": 556,
+      "y": 328,
+      "w": 595,
+      "h": 175
+    },
+    {
+      "id": "grainCartHopper",
+      "name": "大粮斗",
+      "file": "puzzle/grain-cart-tractor/grainCartHopper.webp",
+      "x": 624,
+      "y": 91,
+      "w": 530,
+      "h": 319
+    },
+    {
+      "id": "grainCartAuger",
+      "name": "卸粮长管",
+      "file": "puzzle/grain-cart-tractor/grainCartAuger.webp",
+      "x": 484,
+      "y": 0,
+      "w": 320,
+      "h": 394
+    }
+  ],
+  "layers": [
+    "grainCartChassis",
+    "grainCartHopper",
+    "grainCartTractor",
+    "grainCartAuger"
+  ],
+  "foreground": {
+    "part": "grainCartChassis",
+    "withPart": "grainCartHopper",
+    "outline": [
+      [
+        252,
+        49
+      ],
+      [
+        378,
+        39
+      ],
+      [
+        385,
+        0
+      ],
+      [
+        595,
+        0
+      ],
+      [
+        595,
+        175
+      ],
+      [
+        375,
+        175
+      ],
+      [
+        375,
+        102
+      ],
+      [
+        252,
+        96
+      ]
+    ]
+  },
+  "intro": "grainCartIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "farm"
+}

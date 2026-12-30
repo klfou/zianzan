@@ -37,5 +37,15 @@
     "binRigPickup",
     "binRigTrailer"
   ],
-  "intro": "binRigIntro"
+  "intro": "binRigIntro",
+  "uniformTargets": true,
+  "foregroundTargets": {
+    "binRigBins": [
+      "binRigTrailer"
+    ],
+    "binRigTrailer": [
+      "binRigBins"
+    ]
+  },
+  "group": "sanitation"
 }

@@ -1,0 +1,52 @@
+{
+  "id": "underground-bin-collector",
+  "name": "地埋式垃圾桶吊装车",
+  "width": 1226,
+  "height": 770,
+  "parts": [
+    {
+      "id": "deepBinCab",
+      "name": "车头",
+      "file": "puzzle/underground-bin-collector/deepBinCab.webp",
+      "x": 0,
+      "y": 319,
+      "w": 473,
+      "h": 451
+    },
+    {
+      "id": "deepBinBoom",
+      "name": "吊臂和吊钩",
+      "file": "puzzle/underground-bin-collector/deepBinBoom.webp",
+      "x": 385,
+      "y": 0,
+      "w": 425,
+      "h": 579
+    },
+    {
+      "id": "deepBinRear",
+      "name": "车尾和垃圾车厢",
+      "file": "puzzle/underground-bin-collector/deepBinRear.webp",
+      "x": 366,
+      "y": 380,
+      "w": 860,
+      "h": 390
+    },
+    {
+      "id": "deepBinBin",
+      "name": "地埋式垃圾桶",
+      "file": "puzzle/underground-bin-collector/deepBinBin.webp",
+      "x": 723,
+      "y": 164,
+      "w": 137,
+      "h": 217
+    }
+  ],
+  "layers": [
+    "deepBinRear",
+    "deepBinCab",
+    "deepBinBin",
+    "deepBinBoom"
+  ],
+  "intro": "deepBinIntro",
+  "group": "sanitation"
+}

@@ -37,5 +37,6 @@
     "clearanceBody",
     "clearanceRoller"
   ],
-  "intro": "clearanceIntro"
+  "intro": "clearanceIntro",
+  "group": "special"
 }

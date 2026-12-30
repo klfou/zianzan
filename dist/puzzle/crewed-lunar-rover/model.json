@@ -57,5 +57,7 @@
     "moonRoverPanel",
     "moonRoverDish"
   ],
-  "intro": "moonRoverIntro"
+  "intro": "moonRoverIntro",
+  "group": "special",
+  "scene": "space"
 }

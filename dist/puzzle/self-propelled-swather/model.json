@@ -1,0 +1,56 @@
+{
+  "id": "self-propelled-swather",
+  "name": "自走式割晒机",
+  "width": 996,
+  "height": 481,
+  "parts": [
+    {
+      "id": "swatherCab",
+      "name": "车头",
+      "file": "puzzle/self-propelled-swather/swatherCab.webp",
+      "x": 255,
+      "y": 0,
+      "w": 532,
+      "h": 458
+    },
+    {
+      "id": "swatherBody",
+      "name": "后车身",
+      "file": "puzzle/self-propelled-swather/swatherBody.webp",
+      "x": 518,
+      "y": 179,
+      "w": 478,
+      "h": 274
+    },
+    {
+      "id": "swatherHead",
+      "name": "割台",
+      "file": "puzzle/self-propelled-swather/swatherHead.webp",
+      "x": 0,
+      "y": 263,
+      "w": 608,
+      "h": 218
+    }
+  ],
+  "layers": [
+    "swatherBody",
+    "swatherCab",
+    "swatherHead"
+  ],
+  "intro": "swatherIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "foregroundTargets": {
+    "swatherHead": [
+      "swatherCab"
+    ],
+    "swatherBody": [
+      "swatherCab"
+    ],
+    "swatherCab": [
+      "swatherHead",
+      "swatherBody"
+    ]
+  },
+  "group": "farm"
+}

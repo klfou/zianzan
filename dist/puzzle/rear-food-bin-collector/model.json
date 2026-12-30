@@ -1,0 +1,103 @@
+{
+  "id": "rear-food-bin-collector",
+  "name": "后翻桶式餐厨垃圾清运车",
+  "width": 1299,
+  "height": 613,
+  "parts": [
+    {
+      "id": "rearFoodCab",
+      "name": "车头",
+      "file": "puzzle/rear-food-bin-collector/rearFoodCab.webp",
+      "x": 0,
+      "y": 38,
+      "w": 450,
+      "h": 429
+    },
+    {
+      "id": "rearFoodChassis",
+      "name": "底盘",
+      "file": "puzzle/rear-food-bin-collector/rearFoodChassis.webp",
+      "x": 125,
+      "y": 266,
+      "w": 985,
+      "h": 347
+    },
+    {
+      "id": "rearFoodBody",
+      "name": "密封车厢",
+      "file": "puzzle/rear-food-bin-collector/rearFoodBody.webp",
+      "x": 395,
+      "y": 0,
+      "w": 777,
+      "h": 375
+    },
+    {
+      "id": "rearFoodLift",
+      "name": "翻桶架",
+      "file": "puzzle/rear-food-bin-collector/rearFoodLift.webp",
+      "x": 943,
+      "y": 258,
+      "w": 329,
+      "h": 207
+    },
+    {
+      "id": "rearFoodBin",
+      "name": "餐厨桶",
+      "file": "puzzle/rear-food-bin-collector/rearFoodBin.webp",
+      "x": 1068,
+      "y": 89,
+      "w": 231,
+      "h": 301
+    }
+  ],
+  "layers": [
+    "rearFoodChassis",
+    "rearFoodCab",
+    "rearFoodBody",
+    "rearFoodLift",
+    "rearFoodBin"
+  ],
+  "intro": "rearFoodIntro",
+  "uniformTargets": true,
+  "foreground": {
+    "part": "rearFoodLift",
+    "withPart": "rearFoodBin",
+    "outline": [
+      [
+        155,
+        156
+      ],
+      [
+        155,
+        114
+      ],
+      [
+        327,
+        95
+      ],
+      [
+        328,
+        144
+      ]
+    ]
+  },
+  "foregroundTargets": {
+    "rearFoodCab": [
+      "rearFoodChassis"
+    ],
+    "rearFoodBody": [
+      "rearFoodChassis",
+      "rearFoodCab"
+    ],
+    "rearFoodBin": [
+      "rearFoodBody",
+      "rearFoodLift"
+    ],
+    "rearFoodLift": [
+      "rearFoodChassis",
+      "rearFoodBody",
+      "rearFoodBin"
+    ]
+  },
+  "group": "sanitation"
+}

@@ -37,5 +37,6 @@
     "snowTracBase",
     "snowTracTool"
   ],
-  "intro": "snowTracIntro"
+  "intro": "snowTracIntro",
+  "group": "farm"
 }

@@ -57,5 +57,6 @@
     "rockCrusherHopper",
     "rockCrusherEngine"
   ],
-  "intro": "rockCrusherIntro"
+  "intro": "rockCrusherIntro",
+  "group": "construction"
 }

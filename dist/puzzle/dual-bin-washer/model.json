@@ -1,0 +1,68 @@
+{
+  "id": "dual-bin-washer",
+  "name": "双工位垃圾桶清洗车",
+  "width": 1202,
+  "height": 540,
+  "parts": [
+    {
+      "id": "binWashCab",
+      "name": "驾驶室",
+      "file": "puzzle/dual-bin-washer/binWashCab.webp",
+      "x": 0,
+      "y": 0,
+      "w": 368,
+      "h": 403
+    },
+    {
+      "id": "binWashChassis",
+      "name": "底盘",
+      "file": "puzzle/dual-bin-washer/binWashChassis.webp",
+      "x": 93,
+      "y": 222,
+      "w": 793,
+      "h": 318
+    },
+    {
+      "id": "binWashModule",
+      "name": "清洗模块",
+      "file": "puzzle/dual-bin-washer/binWashModule.webp",
+      "x": 266,
+      "y": 5,
+      "w": 676,
+      "h": 406
+    },
+    {
+      "id": "binWashLift",
+      "name": "翻桶架",
+      "file": "puzzle/dual-bin-washer/binWashLift.webp",
+      "x": 822,
+      "y": 185,
+      "w": 380,
+      "h": 229
+    }
+  ],
+  "layers": [
+    "binWashChassis",
+    "binWashCab",
+    "binWashModule",
+    "binWashLift"
+  ],
+  "intro": "binWashIntro",
+  "uniformTargets": true,
+  "foregroundTargets": {
+    "binWashCab": [
+      "binWashChassis"
+    ],
+    "binWashModule": [
+      "binWashChassis"
+    ],
+    "binWashLift": [
+      "binWashModule",
+      "binWashChassis"
+    ],
+    "binWashChassis": [
+      "binWashModule"
+    ]
+  },
+  "group": "sanitation"
+}

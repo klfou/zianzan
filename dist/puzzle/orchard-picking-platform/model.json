@@ -1,0 +1,112 @@
+{
+  "id": "orchard-picking-platform",
+  "name": "果园采摘平台车",
+  "width": 1030,
+  "height": 702,
+  "parts": [
+    {
+      "id": "orchardLiftBase",
+      "name": "底盘",
+      "file": "puzzle/orchard-picking-platform/orchardLiftBase.webp",
+      "x": 4,
+      "y": 393,
+      "w": 921,
+      "h": 309
+    },
+    {
+      "id": "orchardLiftScissor",
+      "name": "升降架",
+      "file": "puzzle/orchard-picking-platform/orchardLiftScissor.webp",
+      "x": 227,
+      "y": 230,
+      "w": 593,
+      "h": 276
+    },
+    {
+      "id": "orchardLiftDeck",
+      "name": "采摘平台",
+      "file": "puzzle/orchard-picking-platform/orchardLiftDeck.webp",
+      "x": 0,
+      "y": 0,
+      "w": 1030,
+      "h": 354
+    },
+    {
+      "id": "orchardLiftCrate",
+      "name": "苹果箱",
+      "file": "puzzle/orchard-picking-platform/orchardLiftCrate.webp",
+      "x": 698,
+      "y": 48,
+      "w": 305,
+      "h": 221
+    }
+  ],
+  "layers": [
+    "orchardLiftBase",
+    "orchardLiftScissor",
+    "orchardLiftDeck",
+    "orchardLiftCrate"
+  ],
+  "foreground": {
+    "part": "orchardLiftDeck",
+    "withPart": "orchardLiftCrate",
+    "outline": [
+      [
+        698,
+        178
+      ],
+      [
+        960,
+        165
+      ],
+      [
+        968,
+        161
+      ],
+      [
+        969,
+        77
+      ],
+      [
+        1001,
+        74
+      ],
+      [
+        1001,
+        291
+      ],
+      [
+        966,
+        295
+      ],
+      [
+        966,
+        180
+      ],
+      [
+        698,
+        193
+      ]
+    ]
+  },
+  "intro": "orchardLiftIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "foregroundTargets": {
+    "orchardLiftCrate": [
+      "orchardLiftDeck"
+    ],
+    "orchardLiftDeck": [
+      "orchardLiftScissor",
+      "orchardLiftCrate"
+    ],
+    "orchardLiftBase": [
+      "orchardLiftScissor"
+    ],
+    "orchardLiftScissor": [
+      "orchardLiftDeck",
+      "orchardLiftBase"
+    ]
+  },
+  "group": "farm"
+}

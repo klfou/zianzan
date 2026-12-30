@@ -57,5 +57,6 @@
     "wreckCraneBoom",
     "wreckCraneCab"
   ],
-  "intro": "wreckCraneIntro"
+  "intro": "wreckCraneIntro",
+  "group": "construction"
 }

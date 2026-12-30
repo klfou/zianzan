@@ -1,0 +1,55 @@
+{
+  "id": "cable-laying-vessel",
+  "name": "海底电缆铺设船",
+  "width": 1240,
+  "height": 489,
+  "parts": [
+    {
+      "id": "cableShipHull",
+      "name": "船体与甲板",
+      "file": "puzzle/cable-laying-vessel/cableShipHull.webp",
+      "x": 20,
+      "y": 246,
+      "w": 1200,
+      "h": 235
+    },
+    {
+      "id": "cableShipBridge",
+      "name": "驾驶台",
+      "file": "puzzle/cable-laying-vessel/cableShipBridge.webp",
+      "x": 171,
+      "y": 25,
+      "w": 265,
+      "h": 307
+    },
+    {
+      "id": "cableShipCarousel",
+      "name": "电缆转盘",
+      "file": "puzzle/cable-laying-vessel/cableShipCarousel.webp",
+      "x": 444,
+      "y": 108,
+      "w": 422,
+      "h": 241
+    },
+    {
+      "id": "cableShipStern",
+      "name": "船尾布缆装置",
+      "file": "puzzle/cable-laying-vessel/cableShipStern.webp",
+      "x": 952,
+      "y": 140,
+      "w": 265,
+      "h": 188
+    }
+  ],
+  "layers": [
+    "cableShipHull",
+    "cableShipBridge",
+    "cableShipCarousel",
+    "cableShipStern"
+  ],
+  "intro": "cableShipIntro",
+  "uniformTargets": true,
+  "guide": "puzzle/cable-laying-vessel/guide.webp",
+  "group": "marine",
+  "scene": "cable"
+}

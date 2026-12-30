@@ -27,5 +27,6 @@
     "jointTracBase",
     "jointTracCab"
   ],
-  "intro": "jointTracIntro"
+  "intro": "jointTracIntro",
+  "group": "farm"
 }

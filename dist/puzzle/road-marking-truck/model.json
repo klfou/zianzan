@@ -1,0 +1,91 @@
+{
+  "id": "road-marking-truck",
+  "name": "道路划线车",
+  "width": 1001,
+  "height": 536,
+  "parts": [
+    {
+      "id": "roadMarkCab",
+      "name": "车头",
+      "file": "puzzle/road-marking-truck/roadMarkCab.webp",
+      "x": 0,
+      "y": 0,
+      "w": 466,
+      "h": 531
+    },
+    {
+      "id": "roadMarkDeck",
+      "name": "作业平台",
+      "file": "puzzle/road-marking-truck/roadMarkDeck.webp",
+      "x": 452,
+      "y": 203,
+      "w": 549,
+      "h": 273
+    },
+    {
+      "id": "roadMarkPaint",
+      "name": "涂料桶和泵",
+      "file": "puzzle/road-marking-truck/roadMarkPaint.webp",
+      "x": 469,
+      "y": 63,
+      "w": 380,
+      "h": 244
+    },
+    {
+      "id": "roadMarkHead",
+      "name": "喷划装置",
+      "file": "puzzle/road-marking-truck/roadMarkHead.webp",
+      "x": 557,
+      "y": 300,
+      "w": 206,
+      "h": 236
+    }
+  ],
+  "layers": [
+    "roadMarkDeck",
+    "roadMarkCab",
+    "roadMarkPaint",
+    "roadMarkHead"
+  ],
+  "intro": "roadMarkIntro",
+  "uniformTargets": true,
+  "interiorTargets": {
+    "roadMarkPaint": "roadMarkDeck"
+  },
+  "foregroundTargets": {
+    "roadMarkHead": [
+      "roadMarkDeck"
+    ]
+  },
+  "foreground": {
+    "part": "roadMarkDeck",
+    "withPart": "roadMarkPaint",
+    "outline": [
+      [
+        260,
+        31
+      ],
+      [
+        362,
+        31
+      ],
+      [
+        362,
+        0
+      ],
+      [
+        549,
+        0
+      ],
+      [
+        549,
+        100
+      ],
+      [
+        260,
+        116
+      ]
+    ]
+  },
+  "group": "sanitation"
+}

@@ -1,0 +1,72 @@
+{
+  "id": "sugar-beet-harvester",
+  "name": "自走式甜菜收获机",
+  "width": 1517,
+  "height": 541,
+  "parts": [
+    {
+      "id": "sugarBeetCab",
+      "name": "车头",
+      "file": "puzzle/sugar-beet-harvester/sugarBeetCab.webp",
+      "x": 270,
+      "y": 0,
+      "w": 557,
+      "h": 527
+    },
+    {
+      "id": "sugarBeetBody",
+      "name": "后车身",
+      "file": "puzzle/sugar-beet-harvester/sugarBeetBody.webp",
+      "x": 767,
+      "y": 47,
+      "w": 750,
+      "h": 458
+    },
+    {
+      "id": "sugarBeetDigger",
+      "name": "挖掘台",
+      "file": "puzzle/sugar-beet-harvester/sugarBeetDigger.webp",
+      "x": 0,
+      "y": 304,
+      "w": 527,
+      "h": 237
+    },
+    {
+      "id": "sugarBeetElevator",
+      "name": "提升带",
+      "file": "puzzle/sugar-beet-harvester/sugarBeetElevator.webp",
+      "x": 689,
+      "y": 19,
+      "w": 188,
+      "h": 437
+    }
+  ],
+  "layers": [
+    "sugarBeetBody",
+    "sugarBeetElevator",
+    "sugarBeetCab",
+    "sugarBeetDigger"
+  ],
+  "intro": "sugarBeetIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "foregroundTargets": {
+    "sugarBeetElevator": [
+      "sugarBeetCab",
+      "sugarBeetBody"
+    ],
+    "sugarBeetCab": [
+      "sugarBeetElevator",
+      "sugarBeetDigger",
+      "sugarBeetBody"
+    ],
+    "sugarBeetBody": [
+      "sugarBeetElevator",
+      "sugarBeetCab"
+    ],
+    "sugarBeetDigger": [
+      "sugarBeetCab"
+    ]
+  },
+  "group": "farm"
+}

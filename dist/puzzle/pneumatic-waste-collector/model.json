@@ -47,5 +47,6 @@
     "pneuWasteInlet",
     "pneuWasteHose"
   ],
-  "intro": "pneuWasteIntro"
+  "intro": "pneuWasteIntro",
+  "group": "sanitation"
 }

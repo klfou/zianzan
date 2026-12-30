@@ -37,5 +37,6 @@
     "beachRakeFront",
     "beachRakeScreen"
   ],
-  "intro": "beachRakeIntro"
+  "intro": "beachRakeIntro",
+  "group": "sanitation"
 }

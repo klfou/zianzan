@@ -15,9 +15,9 @@
       "name": "轮式底盘",
       "file": "puzzle/tipper/truckframe.webp",
       "x": 0,
-      "y": 260,
+      "y": 497,
       "w": 1670,
-      "h": 624
+      "h": 387
     },
     {
       "id": "truckcab",
@@ -26,14 +26,14 @@
       "x": 14,
       "y": 9,
       "w": 589,
-      "h": 636
+      "h": 635
     },
     {
       "id": "trucklift",
       "name": "液压油缸",
       "file": "puzzle/tipper/trucklift.webp",
-      "x": 661,
-      "y": 255,
+      "x": 660,
+      "y": 254,
       "w": 230,
       "h": 333
     },
@@ -44,8 +44,9 @@
       "x": 515,
       "y": 0,
       "w": 1196,
-      "h": 532
+      "h": 531
     }
   ],
-  "intro": "truckintro"
+  "intro": "truckintro",
+  "group": "transport"
 }

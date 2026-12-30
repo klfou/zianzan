@@ -57,5 +57,6 @@
     "caneHeader",
     "caneTopper"
   ],
-  "intro": "caneIntro"
+  "intro": "caneIntro",
+  "group": "farm"
 }

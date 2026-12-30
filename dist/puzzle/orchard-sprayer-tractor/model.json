@@ -37,5 +37,12 @@
     "orchMistDeck",
     "orchMistBase"
   ],
-  "intro": "orchMistIntro"
+  "intro": "orchMistIntro",
+  "uniformTargets": true,
+  "foregroundTargets": {
+    "orchMistDeck": [
+      "orchMistBase"
+    ]
+  },
+  "group": "farm"
 }

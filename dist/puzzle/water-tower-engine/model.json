@@ -37,5 +37,6 @@
     "waterTowerCab",
     "waterTowerBoom"
   ],
-  "intro": "waterTowerIntro"
+  "intro": "waterTowerIntro",
+  "group": "rescue"
 }

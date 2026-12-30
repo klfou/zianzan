@@ -1,0 +1,69 @@
+{
+  "id": "grape-harvester",
+  "name": "自走式葡萄采收机",
+  "width": 884,
+  "height": 614,
+  "parts": [
+    {
+      "id": "grapeHarvestCab",
+      "name": "驾驶室",
+      "file": "puzzle/grape-harvester/grapeHarvestCab.webp",
+      "x": 0,
+      "y": 0,
+      "w": 384,
+      "h": 325
+    },
+    {
+      "id": "grapeHarvestFrame",
+      "name": "跨行底盘",
+      "file": "puzzle/grape-harvester/grapeHarvestFrame.webp",
+      "x": 34,
+      "y": 64,
+      "w": 850,
+      "h": 550
+    },
+    {
+      "id": "grapeHarvestBin",
+      "name": "集果箱",
+      "file": "puzzle/grape-harvester/grapeHarvestBin.webp",
+      "x": 569,
+      "y": 160,
+      "w": 311,
+      "h": 185
+    },
+    {
+      "id": "grapeHarvestPick",
+      "name": "采收组件",
+      "file": "puzzle/grape-harvester/grapeHarvestPick.webp",
+      "x": 236,
+      "y": 255,
+      "w": 422,
+      "h": 279
+    }
+  ],
+  "layers": [
+    "grapeHarvestPick",
+    "grapeHarvestFrame",
+    "grapeHarvestCab",
+    "grapeHarvestBin"
+  ],
+  "intro": "grapeHarvestIntro",
+  "uniformTargets": true,
+  "foregroundTargets": {
+    "grapeHarvestCab": [
+      "grapeHarvestFrame"
+    ],
+    "grapeHarvestFrame": [
+      "grapeHarvestCab",
+      "grapeHarvestBin",
+      "grapeHarvestPick"
+    ],
+    "grapeHarvestBin": [
+      "grapeHarvestFrame"
+    ],
+    "grapeHarvestPick": [
+      "grapeHarvestFrame"
+    ]
+  },
+  "group": "farm"
+}

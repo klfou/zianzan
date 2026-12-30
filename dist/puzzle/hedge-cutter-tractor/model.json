@@ -47,5 +47,6 @@
     "hedgeTrimHead",
     "hedgeTrimArm"
   ],
-  "intro": "hedgeTrimIntro"
+  "intro": "hedgeTrimIntro",
+  "group": "farm"
 }

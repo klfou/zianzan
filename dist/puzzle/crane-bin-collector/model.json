@@ -47,5 +47,6 @@
     "hoistBinBox",
     "hoistBinBoom"
   ],
-  "intro": "hoistBinIntro"
+  "intro": "hoistBinIntro",
+  "group": "sanitation"
 }

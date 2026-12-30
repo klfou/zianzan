@@ -43,9 +43,10 @@
       "file": "puzzle/wheel-trencher/trencherArm.webp",
       "x": 709,
       "y": 183,
-      "w": 716,
+      "w": 608,
       "h": 364
     }
   ],
-  "intro": "trencherIntro"
+  "intro": "trencherIntro",
+  "group": "construction"
 }

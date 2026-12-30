@@ -37,5 +37,6 @@
     "refuseSemiTrailer",
     "refuseSemiDoor"
   ],
-  "intro": "refuseSemiIntro"
+  "intro": "refuseSemiIntro",
+  "group": "sanitation"
 }

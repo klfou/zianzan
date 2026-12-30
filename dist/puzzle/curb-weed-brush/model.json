@@ -1,0 +1,69 @@
+{
+  "id": "curb-weed-brush",
+  "name": "路缘杂草清除车",
+  "width": 1043,
+  "height": 623,
+  "parts": [
+    {
+      "id": "curbWeedFront",
+      "name": "车头",
+      "file": "puzzle/curb-weed-brush/curbWeedFront.webp",
+      "x": 306,
+      "y": 0,
+      "w": 511,
+      "h": 603
+    },
+    {
+      "id": "curbWeedRear",
+      "name": "后车身",
+      "file": "puzzle/curb-weed-brush/curbWeedRear.webp",
+      "x": 679,
+      "y": 244,
+      "w": 364,
+      "h": 327
+    },
+    {
+      "id": "curbWeedArm",
+      "name": "调节臂",
+      "file": "puzzle/curb-weed-brush/curbWeedArm.webp",
+      "x": 125,
+      "y": 373,
+      "w": 333,
+      "h": 138
+    },
+    {
+      "id": "curbWeedBrush",
+      "name": "除草盘刷",
+      "file": "puzzle/curb-weed-brush/curbWeedBrush.webp",
+      "x": 0,
+      "y": 424,
+      "w": 282,
+      "h": 199
+    }
+  ],
+  "layers": [
+    "curbWeedRear",
+    "curbWeedFront",
+    "curbWeedBrush",
+    "curbWeedArm"
+  ],
+  "intro": "curbWeedIntro",
+  "uniformTargets": true,
+  "foregroundTargets": {
+    "curbWeedFront": [
+      "curbWeedRear",
+      "curbWeedArm"
+    ],
+    "curbWeedRear": [
+      "curbWeedFront"
+    ],
+    "curbWeedArm": [
+      "curbWeedFront",
+      "curbWeedBrush"
+    ],
+    "curbWeedBrush": [
+      "curbWeedArm"
+    ]
+  },
+  "group": "sanitation"
+}

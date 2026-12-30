@@ -27,5 +27,6 @@
     "splitSortCab",
     "splitSortRear"
   ],
-  "intro": "splitSortIntro"
+  "intro": "splitSortIntro",
+  "group": "sanitation"
 }

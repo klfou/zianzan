@@ -47,5 +47,6 @@
     "sewerVacTank",
     "sewerVacBase"
   ],
-  "intro": "sewerVacIntro"
+  "intro": "sewerVacIntro",
+  "group": "sanitation"
 }

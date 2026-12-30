@@ -48,5 +48,6 @@
     "sprinklerJets"
   ],
   "intro": "sprinklerWashIntro",
-  "completedView": "puzzle/sprinkler-truck/washing.webp"
+  "completedView": "puzzle/sprinkler-truck/washing.webp",
+  "group": "sanitation"
 }

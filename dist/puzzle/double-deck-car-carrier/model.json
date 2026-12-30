@@ -57,5 +57,6 @@
     "carrierRed",
     "carrierBlue"
   ],
-  "intro": "carrierIntro"
+  "intro": "carrierIntro",
+  "group": "transport"
 }
