@@ -47,5 +47,6 @@
     "yardGrabRear",
     "yardGrabCab"
   ],
-  "intro": "yardGrabIntro"
+  "intro": "yardGrabIntro",
+  "group": "sanitation"
 }

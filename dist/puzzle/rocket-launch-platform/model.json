@@ -57,5 +57,7 @@
     "launchPadLeftBooster",
     "launchPadRightBooster"
   ],
-  "intro": "launchPadIntro"
+  "intro": "launchPadIntro",
+  "group": "special",
+  "scene": "space"
 }

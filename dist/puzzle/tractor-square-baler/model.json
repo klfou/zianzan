@@ -1,0 +1,92 @@
+{
+  "id": "tractor-square-baler",
+  "name": "拖拉机牵引式方捆打捆机",
+  "width": 1609,
+  "height": 479,
+  "parts": [
+    {
+      "id": "squareBaleTractor",
+      "name": "拖拉机",
+      "file": "puzzle/tractor-square-baler/squareBaleTractor.webp",
+      "x": 0,
+      "y": 0,
+      "w": 675,
+      "h": 479
+    },
+    {
+      "id": "squareBaleBody",
+      "name": "打捆机机身",
+      "file": "puzzle/tractor-square-baler/squareBaleBody.webp",
+      "x": 643,
+      "y": 73,
+      "w": 959,
+      "h": 375
+    },
+    {
+      "id": "squareBalePickup",
+      "name": "捡拾器",
+      "file": "puzzle/tractor-square-baler/squareBalePickup.webp",
+      "x": 737,
+      "y": 297,
+      "w": 301,
+      "h": 170
+    },
+    {
+      "id": "squareBaleHay",
+      "name": "方草捆",
+      "file": "puzzle/tractor-square-baler/squareBaleHay.webp",
+      "x": 1347,
+      "y": 179,
+      "w": 262,
+      "h": 133
+    }
+  ],
+  "layers": [
+    "squareBalePickup",
+    "squareBaleBody",
+    "squareBaleTractor",
+    "squareBaleHay"
+  ],
+  "intro": "squareBaleIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "foreground": {
+    "part": "squareBaleBody",
+    "withPart": "squareBaleHay",
+    "outline": [
+      [
+        715,
+        264
+      ],
+      [
+        715,
+        229
+      ],
+      [
+        959,
+        186
+      ],
+      [
+        959,
+        234
+      ]
+    ]
+  },
+  "foregroundTargets": {
+    "squareBaleTractor": [
+      "squareBaleBody"
+    ],
+    "squareBaleBody": [
+      "squareBaleTractor",
+      "squareBalePickup",
+      "squareBaleHay"
+    ],
+    "squareBaleHay": [
+      "squareBaleBody"
+    ],
+    "squareBalePickup": [
+      "squareBaleBody"
+    ]
+  },
+  "group": "farm"
+}

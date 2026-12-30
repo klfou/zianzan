@@ -47,5 +47,16 @@
     "shuttleOrbTank",
     "shuttleOrbOrbiter"
   ],
-  "intro": "shuttleOrbIntro"
+  "intro": "shuttleOrbIntro",
+  "uniformTargets": true,
+  "foregroundTargets": {
+    "shuttleOrbTank": [
+      "shuttleOrbOrbiter"
+    ],
+    "shuttleOrbOrbiter": [
+      "shuttleOrbTank"
+    ]
+  },
+  "group": "special",
+  "scene": "space"
 }

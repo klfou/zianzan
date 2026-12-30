@@ -47,5 +47,6 @@
       "h": 245
     }
   ],
-  "intro": "forkliftIntro"
+  "intro": "forkliftIntro",
+  "group": "special"
 }

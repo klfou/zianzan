@@ -37,5 +37,6 @@
     "holeTracBase",
     "holeTracTool"
   ],
-  "intro": "holeTracIntro"
+  "intro": "holeTracIntro",
+  "group": "farm"
 }

@@ -47,5 +47,6 @@
       "h": 218
     }
   ],
-  "intro": "truckCraneIntro"
+  "intro": "truckCraneIntro",
+  "group": "special"
 }

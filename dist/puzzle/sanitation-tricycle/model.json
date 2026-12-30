@@ -37,5 +37,6 @@
     "cleanTrikeFront",
     "cleanTrikeHatch"
   ],
-  "intro": "cleanTrikeIntro"
+  "intro": "cleanTrikeIntro",
+  "group": "sanitation"
 }

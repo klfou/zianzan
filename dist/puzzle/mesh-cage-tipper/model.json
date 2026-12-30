@@ -37,5 +37,6 @@
     "meshTipCab",
     "meshTipBed"
   ],
-  "intro": "meshTipIntro"
+  "intro": "meshTipIntro",
+  "group": "sanitation"
 }

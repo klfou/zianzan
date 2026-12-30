@@ -1,0 +1,71 @@
+{
+  "id": "waterjet-line-remover",
+  "name": "高压水射流标线清除车",
+  "width": 1146,
+  "height": 536,
+  "parts": [
+    {
+      "id": "lineEraseFront",
+      "name": "车头",
+      "file": "puzzle/waterjet-line-remover/lineEraseFront.webp",
+      "x": 61,
+      "y": 0,
+      "w": 535,
+      "h": 498
+    },
+    {
+      "id": "lineEraseRear",
+      "name": "后底盘",
+      "file": "puzzle/waterjet-line-remover/lineEraseRear.webp",
+      "x": 406,
+      "y": 250,
+      "w": 713,
+      "h": 190
+    },
+    {
+      "id": "lineEraseTank",
+      "name": "水箱与回收舱",
+      "file": "puzzle/waterjet-line-remover/lineEraseTank.webp",
+      "x": 541,
+      "y": 64,
+      "w": 605,
+      "h": 250
+    },
+    {
+      "id": "lineEraseHead",
+      "name": "清线装置",
+      "file": "puzzle/waterjet-line-remover/lineEraseHead.webp",
+      "x": 0,
+      "y": 347,
+      "w": 233,
+      "h": 189
+    }
+  ],
+  "layers": [
+    "lineEraseRear",
+    "lineEraseTank",
+    "lineEraseFront",
+    "lineEraseHead"
+  ],
+  "intro": "lineEraseIntro",
+  "uniformTargets": true,
+  "foregroundTargets": {
+    "lineEraseFront": [
+      "lineEraseRear",
+      "lineEraseTank",
+      "lineEraseHead"
+    ],
+    "lineEraseRear": [
+      "lineEraseFront",
+      "lineEraseTank"
+    ],
+    "lineEraseTank": [
+      "lineEraseFront",
+      "lineEraseRear"
+    ],
+    "lineEraseHead": [
+      "lineEraseFront"
+    ]
+  },
+  "group": "sanitation"
+}

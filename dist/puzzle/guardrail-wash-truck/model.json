@@ -1,0 +1,62 @@
+{
+  "id": "guardrail-wash-truck",
+  "name": "护栏清洗车",
+  "width": 1079,
+  "height": 528,
+  "parts": [
+    {
+      "id": "railWashCab",
+      "name": "车头",
+      "file": "puzzle/guardrail-wash-truck/railWashCab.webp",
+      "x": 0,
+      "y": 22,
+      "w": 447,
+      "h": 497
+    },
+    {
+      "id": "railWashBody",
+      "name": "水箱车身",
+      "file": "puzzle/guardrail-wash-truck/railWashBody.webp",
+      "x": 423,
+      "y": 52,
+      "w": 656,
+      "h": 428
+    },
+    {
+      "id": "railWashArm",
+      "name": "伸缩臂",
+      "file": "puzzle/guardrail-wash-truck/railWashArm.webp",
+      "x": 450,
+      "y": 9,
+      "w": 343,
+      "h": 301
+    },
+    {
+      "id": "railWashRollers",
+      "name": "双滚刷",
+      "file": "puzzle/guardrail-wash-truck/railWashRollers.webp",
+      "x": 598,
+      "y": 209,
+      "w": 305,
+      "h": 319
+    }
+  ],
+  "layers": [
+    "railWashBody",
+    "railWashCab",
+    "railWashRollers",
+    "railWashArm"
+  ],
+  "intro": "railWashIntro",
+  "uniformTargets": true,
+  "foregroundTargets": {
+    "railWashRollers": [
+      "railWashBody",
+      "railWashArm"
+    ],
+    "railWashArm": [
+      "railWashBody"
+    ]
+  },
+  "group": "sanitation"
+}

@@ -47,5 +47,6 @@
     "skidSteerLift",
     "skidSteerBucket"
   ],
-  "intro": "skidSteerIntro"
+  "intro": "skidSteerIntro",
+  "group": "construction"
 }

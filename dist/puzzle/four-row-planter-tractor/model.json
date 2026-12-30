@@ -37,5 +37,6 @@
     "fourSeedBase",
     "fourSeedTool"
   ],
-  "intro": "fourSeedIntro"
+  "intro": "fourSeedIntro",
+  "group": "farm"
 }

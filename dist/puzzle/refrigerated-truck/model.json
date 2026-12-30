@@ -47,5 +47,6 @@
     "coldTruckCab",
     "coldTruckDoor"
   ],
-  "intro": "coldTruckIntro"
+  "intro": "coldTruckIntro",
+  "group": "transport"
 }

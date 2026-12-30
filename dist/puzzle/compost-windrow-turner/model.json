@@ -1,0 +1,74 @@
+{
+  "id": "compost-windrow-turner",
+  "name": "履带式堆肥翻堆机",
+  "width": 973,
+  "height": 674,
+  "parts": [
+    {
+      "id": "compostTurnCab",
+      "name": "驾驶舱",
+      "file": "puzzle/compost-windrow-turner/compostTurnCab.webp",
+      "x": 132,
+      "y": 8,
+      "w": 244,
+      "h": 249
+    },
+    {
+      "id": "compostTurnFrame",
+      "name": "门形机身",
+      "file": "puzzle/compost-windrow-turner/compostTurnFrame.webp",
+      "x": 50,
+      "y": 66,
+      "w": 798,
+      "h": 501
+    },
+    {
+      "id": "compostTurnLeft",
+      "name": "左履带",
+      "file": "puzzle/compost-windrow-turner/compostTurnLeft.webp",
+      "x": 0,
+      "y": 487,
+      "w": 312,
+      "h": 166
+    },
+    {
+      "id": "compostTurnRight",
+      "name": "右履带",
+      "file": "puzzle/compost-windrow-turner/compostTurnRight.webp",
+      "x": 650,
+      "y": 500,
+      "w": 323,
+      "h": 174
+    },
+    {
+      "id": "compostTurnRotor",
+      "name": "翻拌滚筒",
+      "file": "puzzle/compost-windrow-turner/compostTurnRotor.webp",
+      "x": 216,
+      "y": 402,
+      "w": 443,
+      "h": 122
+    }
+  ],
+  "layers": [
+    "compostTurnLeft",
+    "compostTurnFrame",
+    "compostTurnCab",
+    "compostTurnRotor",
+    "compostTurnRight"
+  ],
+  "intro": "compostTurnIntro",
+  "uniformTargets": true,
+  "interiorTargets": {
+    "compostTurnFrame": "compostTurnLeft",
+    "compostTurnRight": "compostTurnFrame",
+    "compostTurnCab": "compostTurnFrame",
+    "compostTurnRotor": "compostTurnFrame"
+  },
+  "foregroundTargets": {
+    "compostTurnLeft": [
+      "compostTurnFrame"
+    ]
+  },
+  "group": "sanitation"
+}

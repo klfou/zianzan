@@ -37,5 +37,6 @@
     "spudWalkBase",
     "spudWalkBars"
   ],
-  "intro": "spudWalkIntro"
+  "intro": "spudWalkIntro",
+  "group": "farm"
 }

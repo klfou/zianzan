@@ -37,5 +37,6 @@
     "ditchTracDeck",
     "ditchTracBase"
   ],
-  "intro": "ditchTracIntro"
+  "intro": "ditchTracIntro",
+  "group": "farm"
 }

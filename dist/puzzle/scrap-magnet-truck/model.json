@@ -1,0 +1,64 @@
+{
+  "id": "scrap-magnet-truck",
+  "name": "随车磁吸式废铁回收车",
+  "width": 1278,
+  "height": 573,
+  "parts": [
+    {
+      "id": "scrapMagnetCab",
+      "name": "车头",
+      "file": "puzzle/scrap-magnet-truck/scrapMagnetCab.webp",
+      "x": 0,
+      "y": 113,
+      "w": 450,
+      "h": 428
+    },
+    {
+      "id": "scrapMagnetChassis",
+      "name": "底盘",
+      "file": "puzzle/scrap-magnet-truck/scrapMagnetChassis.webp",
+      "x": 149,
+      "y": 343,
+      "w": 926,
+      "h": 230
+    },
+    {
+      "id": "scrapMagnetBoom",
+      "name": "液压臂",
+      "file": "puzzle/scrap-magnet-truck/scrapMagnetBoom.webp",
+      "x": 441,
+      "y": 0,
+      "w": 785,
+      "h": 377
+    },
+    {
+      "id": "scrapMagnetDisc",
+      "name": "电磁吸盘",
+      "file": "puzzle/scrap-magnet-truck/scrapMagnetDisc.webp",
+      "x": 1074,
+      "y": 252,
+      "w": 204,
+      "h": 160
+    }
+  ],
+  "layers": [
+    "scrapMagnetChassis",
+    "scrapMagnetBoom",
+    "scrapMagnetCab",
+    "scrapMagnetDisc"
+  ],
+  "intro": "scrapMagnetIntro",
+  "uniformTargets": true,
+  "foregroundTargets": {
+    "scrapMagnetCab": [
+      "scrapMagnetChassis"
+    ],
+    "scrapMagnetBoom": [
+      "scrapMagnetChassis"
+    ],
+    "scrapMagnetDisc": [
+      "scrapMagnetBoom"
+    ]
+  },
+  "group": "sanitation"
+}

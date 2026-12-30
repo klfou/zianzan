@@ -1,0 +1,67 @@
+{
+  "id": "wing-body-paper-recycler",
+  "name": "飞翼式纸箱回收车",
+  "width": 1212,
+  "height": 613,
+  "parts": [
+    {
+      "id": "paperWingCab",
+      "name": "车头",
+      "file": "puzzle/wing-body-paper-recycler/paperWingCab.webp",
+      "x": 0,
+      "y": 158,
+      "w": 379,
+      "h": 455
+    },
+    {
+      "id": "paperWingBody",
+      "name": "车厢",
+      "file": "puzzle/wing-body-paper-recycler/paperWingBody.webp",
+      "x": 367,
+      "y": 193,
+      "w": 774,
+      "h": 417
+    },
+    {
+      "id": "paperWingDoor",
+      "name": "飞翼车厢盖",
+      "file": "puzzle/wing-body-paper-recycler/paperWingDoor.webp",
+      "x": 376,
+      "y": 8,
+      "w": 836,
+      "h": 355
+    },
+    {
+      "id": "paperWingBigBox",
+      "name": "大纸箱",
+      "file": "puzzle/wing-body-paper-recycler/paperWingBigBox.webp",
+      "x": 490,
+      "y": 250,
+      "w": 276,
+      "h": 170
+    },
+    {
+      "id": "paperWingSmallBox",
+      "name": "小纸箱",
+      "file": "puzzle/wing-body-paper-recycler/paperWingSmallBox.webp",
+      "x": 799,
+      "y": 287,
+      "w": 202,
+      "h": 133
+    }
+  ],
+  "layers": [
+    "paperWingBody",
+    "paperWingCab",
+    "paperWingBigBox",
+    "paperWingSmallBox",
+    "paperWingDoor"
+  ],
+  "intro": "paperWingIntro",
+  "uniformTargets": true,
+  "interiorTargets": {
+    "paperWingBigBox": "paperWingBody",
+    "paperWingSmallBox": "paperWingBody"
+  },
+  "group": "sanitation"
+}

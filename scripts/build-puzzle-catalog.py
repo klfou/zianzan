@@ -1,64 +1,126 @@
-"""Build the selection pictures and fitted puzzle pieces from the registered vehicle art."""
+"""Build the runtime puzzle catalog from unified per-vehicle model.json manifests and sync cache versions."""
+from __future__ import annotations
+
+import argparse
 import json
-import math
+import re
 from pathlib import Path
-import subprocess
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / "scripts"
 DIST = ROOT / "dist"
-OUT = DIST / "puzzle"
-OUT.mkdir(exist_ok=True)
-# Only the approved reference and individually repainted vehicles belong on the shelf.
-query = """
-import {fleet} from './dist/excavator/chapter.mjs';
-import {lines} from './dist/excavator/audio.mjs';
-console.log(JSON.stringify([fleet.excavator, lines]));
-"""
-reference, lines = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", query], cwd=ROOT))
-art = DIST / "excavator/art"
-model = json.loads((art / reference["file"]).read_text("utf8"))
-canvas = Image.new("RGBA", (model["width"], model["height"]))
-by_id = {part["id"]: part for part in model["parts"]}
-for identifier in model["layers"]:
-    part = by_id[identifier]
-    bitmap = Image.open(art/part["file"]).convert("RGBA")
-    bitmap = bitmap.resize((round(part["w"]),round(part["h"])),Image.Resampling.LANCZOS)
-    canvas.alpha_composite(bitmap,(round(part["x"]),round(part["y"])))
-    part["file"] = "excavator/art/"+part["file"]
-    part["name"] = reference["names"][identifier]
-    part.pop("pivot",None)
-canvas.thumbnail((420,230),Image.Resampling.LANCZOS)
-canvas.save(OUT/"excavator.webp",quality=88)
-model.update(id="excavator",name=reference["name"],intro="intro",number=1)
-cards=[model]
-# Append newly released puzzles here to preserve children's familiar numbers.
-for number, identifier in enumerate(["wheel-trencher", "tipper", "mixer", "roller", "loader", "bucket-truck", "crawler-dozer", "forklift", "truck-crane", "vacuum-sweeper", "pump-truck", "timber-truck", "sprinkler-truck", "log-grapple", "paving-machine", "sewer-vacuum-truck", "plow-truck", "scissor-lift", "motor-grader", "skid-steer", "backhoe-loader", "rotary-piling-rig", "twin-drill-jumbo", "port-reach-stacker", "articulated-hauler", "mining-truck", "grain-combine", "reversible-plough", "rice-transplanter", "round-baler", "rear-load-refuse-truck", "hooklift-refuse-truck", "sealed-refuse-tipper", "integral-side-loader", "kitchen-waste-collector", "swing-arm-skip-truck", "front-fork-refuse-truck", "fire-water-tender", "turntable-ladder-engine", "water-tower-engine", "lowbed-transporter", "refrigerated-truck", "double-deck-car-carrier", "asphalt-distributor", "tracked-mobile-crusher", "sugarcane-harvester", "demolition-robot", "wrecking-ball-crane", "crawler-roadheader", "hydraulic-pile-breaker", "crewed-lunar-rover", "comms-satellite", "wind-turbine", "surface-miner", "modular-space-station", "space-shuttle", "rocket-launch-platform", "armored-clearance-vehicle", "bin-transport-trailer", "leaf-vacuum-truck", "landfill-compactor", "garden-grapple-truck", "split-compartment-collector", "mesh-cage-tipper", "front-broom-maintenance-truck", "sanitation-tricycle", "tail-lift-bin-truck", "crane-bin-collector", "refuse-transfer-semitrailer", "beach-sand-cleaner", "magnetic-road-sweeper", "pneumatic-waste-collector", "compact-twin-brush-sweeper", "hedge-cutter-tractor", "post-hole-digger-tractor", "snow-blower-tractor", "tractor-drawn-scraper", "forestry-mulcher-tractor", "tree-spade-tractor", "rock-picker-tractor", "cable-reel-tractor", "walking-tractor", "steam-tractor", "articulated-4wd-tractor", "tricycle-row-crop-tractor", "rotary-tiller-tractor", "chain-trencher-tractor", "walking-tractor-potato-digger", "orchard-sprayer-tractor", "four-row-planter-tractor", "wheel-rake-tractor", "twin-disc-spreader-tractor", "wood-chipper-tractor", "ring-roller-tractor"], start=2):
-    manifest = OUT / identifier / "model.json"
-    card=json.loads(manifest.read_text("utf8"))
-    assert card["id"] == manifest.parent.name
-    card["number"] = number
-    cards.append(card)
-    (OUT/(card["id"]+".webp")).write_bytes((manifest.parent/"preview.webp").read_bytes())
-# Released 2.5D puzzles added on the live site after entry 95. Their preview
-# artwork is already rendered; don't regenerate it or silently truncate the shelf.
-additions = json.loads((Path(__file__).with_name("puzzle-catalog-additions.json")).read_text("utf8"))
-registered = {card["id"] for card in cards}
-for card in additions:
-    if card["number"] != len(cards) + 1 or card["id"] in registered:
-        raise ValueError(f"Invalid release order or duplicate puzzle: {card['id']}")
-    for asset in [OUT / (card["id"] + ".webp"), *(DIST / p["file"] for p in card["parts"])]:
-        if not asset.is_file():
-            raise FileNotFoundError(asset)
-    if card.get("guide") and not (DIST / card["guide"]).is_file():
-        raise FileNotFoundError(card["guide"])
-    registered.add(card["id"])
-    cards.append(card)
-for card in cards:
-    clips = [card["intro"], *(part["id"] for part in card["parts"])]
-    for clip in clips:
-        if not (DIST / "excavator/audio" / (clip + ".wav")).is_file():
-            raise FileNotFoundError(f"{card['id']}: {clip}.wav")
-    card["voiceLines"] = {clip: lines[clip] for clip in clips}
-(OUT/"vehicles.json").write_text(json.dumps(cards,ensure_ascii=False,separators=(",",":")),"utf8")
-print(len(cards),"puzzles")
+PUZZLE = DIST / "puzzle"
+AUDIO = PUZZLE / "audio"
+
+VALID_GROUPS = {"construction", "farm", "sanitation", "transport", "special", "rescue", "marine"}
+COMPLETION_CLIPS = ("puzzleComplete", "puzzleSteady", "puzzleFaster", "puzzleCareful")
+
+
+def sync_app_version(version: str) -> None:
+    """Keep the single APP_VERSION synchronized across HTML, Service Worker, and runtime config."""
+    index_path = DIST / "index.html"
+    index_text = index_path.read_text("utf8")
+    index_next = re.sub(
+        r"(game\.(?:css|mjs)\?v=)[A-Za-z0-9._-]+",
+        rf"\g<1>{version}",
+        index_text,
+    )
+    if index_next != index_text:
+        index_path.write_text(index_next, "utf8")
+
+    sw_path = DIST / "sw.js"
+    sw_text = sw_path.read_text("utf8")
+    sw_next = re.sub(
+        r'(const APP_VERSION = ")[A-Za-z0-9._-]+(")',
+        rf"\g<1>{version}\g<2>",
+        sw_text,
+    )
+    if sw_next != sw_text:
+        sw_path.write_text(sw_next, "utf8")
+
+    config_path = PUZZLE / "modules/config.mjs"
+    config_text = config_path.read_text("utf8")
+    config_next = re.sub(
+        r'(export const APP_VERSION = ")[A-Za-z0-9._-]+(")',
+        rf"\g<1>{version}\g<2>",
+        config_text,
+    )
+    if config_next != config_text:
+        config_path.write_text(config_next, "utf8")
+
+
+def build_catalog(version: str | None = None) -> int:
+    order = json.loads((SCRIPTS / "catalog-order.json").read_text("utf8"))
+    voice_lines = json.loads((SCRIPTS / "voice-lines.json").read_text("utf8"))
+
+    version_file = SCRIPTS / "app-version.txt"
+    if version:
+        version_file.write_text(version.strip() + "\n", "utf8")
+    resolved_version = (version or version_file.read_text("utf8")).strip()
+
+    for clip in COMPLETION_CLIPS:
+        if not (AUDIO / f"{clip}.wav").is_file():
+            raise FileNotFoundError(f"Missing completion clip: {clip}.wav")
+
+    cards = []
+    seen = set()
+
+    for number, identifier in enumerate(order, start=1):
+        if identifier in seen:
+            raise ValueError(f"Duplicate vehicle id in catalog-order.json: {identifier}")
+        seen.add(identifier)
+
+        manifest = PUZZLE / identifier / "model.json"
+        if not manifest.is_file():
+            raise FileNotFoundError(f"Missing model manifest: {manifest}")
+
+        card = json.loads(manifest.read_text("utf8"))
+        if card.get("id") != identifier:
+            raise ValueError(f"Manifest id mismatch in {manifest}: {card.get('id')} != {identifier}")
+
+        group = card.get("group")
+        if group not in VALID_GROUPS:
+            raise ValueError(f"Invalid group for {identifier}: {group!r}")
+
+        preview = PUZZLE / f"{identifier}.webp"
+        if not preview.is_file():
+            raise FileNotFoundError(f"Missing preview thumbnail: {preview}")
+
+        for part in card["parts"]:
+            asset_path = DIST / part["file"]
+            if not asset_path.is_file():
+                raise FileNotFoundError(f"Missing part asset for {identifier}: {asset_path}")
+
+        for extra_field in ("guide", "completedView"):
+            if card.get(extra_field):
+                extra_path = DIST / card[extra_field]
+                if not extra_path.is_file():
+                    raise FileNotFoundError(f"Missing {extra_field} for {identifier}: {extra_path}")
+
+        clips = [card["intro"], *(part["id"] for part in card["parts"])]
+        for clip in clips:
+            wav = AUDIO / f"{clip}.wav"
+            if not wav.is_file():
+                raise FileNotFoundError(f"Missing audio WAV for {identifier}: {wav}")
+            if not isinstance(voice_lines.get(clip), str) or not voice_lines[clip].strip():
+                raise KeyError(f"Missing voice line script in voice-lines.json: {identifier}.{clip}")
+
+        card.pop("voiceLines", None)
+        card["introText"] = voice_lines[card["intro"]].strip()
+        card["number"] = number
+        cards.append(card)
+
+    (PUZZLE / "vehicles.json").write_text(
+        json.dumps(cards, ensure_ascii=False, separators=(",", ":")),
+        "utf8",
+    )
+    sync_app_version(resolved_version)
+    print(f"Built {len(cards)} puzzles (version: {resolved_version})")
+    return len(cards)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", help="Optional new APP_VERSION to set and synchronize")
+    args = parser.parse_args()
+    build_catalog(args.version)

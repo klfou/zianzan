@@ -37,5 +37,6 @@
     "earthScoopBase",
     "earthScoopCab"
   ],
-  "intro": "earthScoopIntro"
+  "intro": "earthScoopIntro",
+  "group": "farm"
 }

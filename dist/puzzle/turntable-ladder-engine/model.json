@@ -47,5 +47,6 @@
     "turnLadderBasket",
     "turnLadderBoom"
   ],
-  "intro": "turnLadderIntro"
+  "intro": "turnLadderIntro",
+  "group": "rescue"
 }

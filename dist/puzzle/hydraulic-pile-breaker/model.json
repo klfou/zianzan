@@ -57,5 +57,6 @@
     "pileBreakBoom",
     "pileBreakStick"
   ],
-  "intro": "pileBreakIntro"
+  "intro": "pileBreakIntro",
+  "group": "construction"
 }

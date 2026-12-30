@@ -47,5 +47,6 @@
     "tailgateBinLift",
     "tailgateBinBin"
   ],
-  "intro": "tailgateBinIntro"
+  "intro": "tailgateBinIntro",
+  "group": "sanitation"
 }

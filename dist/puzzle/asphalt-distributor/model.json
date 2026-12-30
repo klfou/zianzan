@@ -57,5 +57,6 @@
     "asphaltDistPump",
     "asphaltDistBar"
   ],
-  "intro": "asphaltDistIntro"
+  "intro": "asphaltDistIntro",
+  "group": "construction"
 }

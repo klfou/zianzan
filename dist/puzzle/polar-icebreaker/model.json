@@ -1,0 +1,126 @@
+{
+  "width": 1420,
+  "height": 549,
+  "parts": [
+    {
+      "id": "iceHull",
+      "name": "船体",
+      "file": "puzzle/polar-icebreaker/iceHull.webp",
+      "x": 0,
+      "y": 252,
+      "w": 1420,
+      "h": 297
+    },
+    {
+      "id": "iceBridge",
+      "name": "驾驶台",
+      "file": "puzzle/polar-icebreaker/iceBridge.webp",
+      "x": 371,
+      "y": 0,
+      "w": 452,
+      "h": 346
+    },
+    {
+      "id": "iceWorkDeck",
+      "name": "作业甲板",
+      "file": "puzzle/polar-icebreaker/iceWorkDeck.webp",
+      "x": 653,
+      "y": 212,
+      "w": 758,
+      "h": 195
+    },
+    {
+      "id": "iceHangar",
+      "name": "直升机机库",
+      "file": "puzzle/polar-icebreaker/iceHangar.webp",
+      "x": 952,
+      "y": 186,
+      "w": 219,
+      "h": 144
+    },
+    {
+      "id": "iceCrane",
+      "name": "甲板吊机",
+      "file": "puzzle/polar-icebreaker/iceCrane.webp",
+      "x": 758,
+      "y": 179,
+      "w": 178,
+      "h": 167
+    }
+  ],
+  "layers": [
+    "iceHull",
+    "iceBridge",
+    "iceWorkDeck",
+    "iceHangar",
+    "iceCrane"
+  ],
+  "foreground": {
+    "part": "iceHull",
+    "withPart": "iceWorkDeck",
+    "outline": [
+      [
+        614,
+        148
+      ],
+      [
+        660,
+        144
+      ],
+      [
+        740,
+        135
+      ],
+      [
+        820,
+        126
+      ],
+      [
+        900,
+        118
+      ],
+      [
+        980,
+        109
+      ],
+      [
+        1060,
+        100
+      ],
+      [
+        1140,
+        92
+      ],
+      [
+        1220,
+        83
+      ],
+      [
+        1300,
+        74
+      ],
+      [
+        1380,
+        65
+      ],
+      [
+        1419,
+        60
+      ],
+      [
+        1419,
+        296
+      ],
+      [
+        614,
+        296
+      ]
+    ]
+  },
+  "id": "polar-icebreaker",
+  "name": "极地破冰船",
+  "intro": "iceIntro",
+  "uniformTargets": true,
+  "group": "marine",
+  "scene": "icebreaker"
+}

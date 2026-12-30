@@ -1,0 +1,62 @@
+{
+  "width": 660,
+  "height": 292,
+  "parts": [
+    {
+      "x": 0,
+      "h": 106,
+      "id": "tracks",
+      "w": 349,
+      "y": 185,
+      "file": "puzzle/excavator/tracks.png",
+      "name": "履带底盘"
+    },
+    {
+      "x": 2,
+      "h": 190,
+      "id": "cab",
+      "w": 324,
+      "y": 2,
+      "file": "puzzle/excavator/cab.png",
+      "name": "驾驶室和车身"
+    },
+    {
+      "x": 287.04,
+      "h": 118.5,
+      "id": "boom",
+      "w": 187.23000000000002,
+      "y": 31.409999999999997,
+      "file": "puzzle/excavator/boom.png",
+      "name": "大臂"
+    },
+    {
+      "x": 436.35,
+      "h": 60.830000000000005,
+      "id": "stick",
+      "w": 169.85,
+      "y": 30.620000000000005,
+      "file": "puzzle/excavator/stick.png",
+      "name": "斗杆"
+    },
+    {
+      "x": 560.38,
+      "h": 104.28,
+      "id": "bucket",
+      "w": 97.17,
+      "y": 45.629999999999995,
+      "file": "puzzle/excavator/bucket.png",
+      "name": "铲斗"
+    }
+  ],
+  "layers": [
+    "tracks",
+    "cab",
+    "boom",
+    "stick",
+    "bucket"
+  ],
+  "id": "excavator",
+  "name": "挖掘机",
+  "intro": "intro",
+  "group": "construction"
+}

@@ -47,5 +47,6 @@
     "logGrabArm",
     "logGrabCab"
   ],
-  "intro": "logGrabIntro"
+  "intro": "logGrabIntro",
+  "group": "special"
 }

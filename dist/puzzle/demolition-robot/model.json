@@ -57,5 +57,6 @@
     "demoBotStick",
     "demoBotHammer"
   ],
-  "intro": "demoBotIntro"
+  "intro": "demoBotIntro",
+  "group": "construction"
 }

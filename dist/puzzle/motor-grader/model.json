@@ -37,5 +37,6 @@
     "motorGraderBlade",
     "motorGraderChassis",
     "motorGraderCab"
-  ]
+  ],
+  "group": "construction"
 }

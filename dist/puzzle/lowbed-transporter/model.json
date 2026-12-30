@@ -37,5 +37,6 @@
     "lowbedTractor",
     "lowbedDigger"
   ],
-  "intro": "lowbedIntro"
+  "intro": "lowbedIntro",
+  "group": "transport"
 }

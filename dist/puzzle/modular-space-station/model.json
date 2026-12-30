@@ -57,5 +57,7 @@
     "orbitLabPortModule",
     "orbitLabStarboardModule"
   ],
-  "intro": "orbitLabIntro"
+  "intro": "orbitLabIntro",
+  "group": "special",
+  "scene": "space"
 }

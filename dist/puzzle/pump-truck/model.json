@@ -47,5 +47,6 @@
       "h": 168
     }
   ],
-  "intro": "pumpTruckIntro"
+  "intro": "pumpTruckIntro",
+  "group": "construction"
 }

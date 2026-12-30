@@ -47,5 +47,7 @@
     "comSatRight",
     "comSatDish"
   ],
-  "intro": "comSatIntro"
+  "intro": "comSatIntro",
+  "group": "special",
+  "scene": "space"
 }

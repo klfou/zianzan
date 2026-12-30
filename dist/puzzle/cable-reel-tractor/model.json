@@ -37,5 +37,6 @@
     "cableReelBase",
     "cableReelCab"
   ],
-  "intro": "cableReelIntro"
+  "intro": "cableReelIntro",
+  "group": "farm"
 }

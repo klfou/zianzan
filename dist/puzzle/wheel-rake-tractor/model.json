@@ -37,5 +37,12 @@
     "hayRakeDeck",
     "hayRakeBase"
   ],
-  "intro": "hayRakeIntro"
+  "intro": "hayRakeIntro",
+  "uniformTargets": true,
+  "foregroundTargets": {
+    "hayRakeDeck": [
+      "hayRakeBase"
+    ]
+  },
+  "group": "farm"
 }

@@ -37,5 +37,6 @@
     "discFeedCab",
     "discFeedTool"
   ],
-  "intro": "discFeedIntro"
+  "intro": "discFeedIntro",
+  "group": "farm"
 }
