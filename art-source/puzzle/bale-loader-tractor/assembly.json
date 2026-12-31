@@ -1,0 +1,80 @@
+{
+  "id": "bale-loader-tractor",
+  "name": "前装抱草拖拉机",
+  "width": 1029,
+  "height": 532,
+  "parts": [
+    {
+      "id": "baleLoadBase",
+      "name": "拖拉机底盘",
+      "file": "puzzle/bale-loader-tractor/baleLoadBase.webp",
+      "x": 270,
+      "y": 46,
+      "w": 759,
+      "h": 486
+    },
+    {
+      "id": "baleLoadCab",
+      "name": "驾驶室",
+      "file": "puzzle/bale-loader-tractor/baleLoadCab.webp",
+      "x": 588,
+      "y": 0,
+      "w": 376,
+      "h": 312
+    },
+    {
+      "id": "baleLoadArm",
+      "name": "前装载臂",
+      "file": "puzzle/bale-loader-tractor/baleLoadArm.webp",
+      "x": 165,
+      "y": 56,
+      "w": 498,
+      "h": 238
+    },
+    {
+      "id": "baleLoadBale",
+      "name": "抱草爪和圆草捆",
+      "file": "puzzle/bale-loader-tractor/baleLoadBale.webp",
+      "x": 0,
+      "y": 90,
+      "w": 331,
+      "h": 220
+    }
+  ],
+  "layers": [
+    "baleLoadCab",
+    "baleLoadBase",
+    "baleLoadArm",
+    "baleLoadBale"
+  ],
+  "foreground": {
+    "part": "baleLoadBase",
+    "withPart": "baleLoadArm",
+    "outline": [
+      [
+        175,
+        152
+      ],
+      [
+        245,
+        140
+      ],
+      [
+        274,
+        156
+      ],
+      [
+        274,
+        222
+      ],
+      [
+        175,
+        222
+      ]
+    ]
+  },
+  "intro": "baleLoadIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "farm"
+}
