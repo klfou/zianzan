@@ -1,0 +1,54 @@
+{
+  "id": "corn-combine",
+  "name": "玉米联合收割机",
+  "width": 976,
+  "height": 586,
+  "parts": [
+    {
+      "id": "cornHarvBody",
+      "name": "收割车身",
+      "file": "puzzle/corn-combine/cornHarvBody.webp",
+      "x": 195,
+      "y": 0,
+      "w": 683,
+      "h": 524
+    },
+    {
+      "id": "cornHarvCab",
+      "name": "驾驶室",
+      "file": "puzzle/corn-combine/cornHarvCab.webp",
+      "x": 229,
+      "y": 50,
+      "w": 339,
+      "h": 226
+    },
+    {
+      "id": "cornHarvHeader",
+      "name": "玉米割台",
+      "file": "puzzle/corn-combine/cornHarvHeader.webp",
+      "x": 0,
+      "y": 272,
+      "w": 619,
+      "h": 314
+    },
+    {
+      "id": "cornHarvAuger",
+      "name": "卸粮筒",
+      "file": "puzzle/corn-combine/cornHarvAuger.webp",
+      "x": 618,
+      "y": 64,
+      "w": 358,
+      "h": 130
+    }
+  ],
+  "layers": [
+    "cornHarvBody",
+    "cornHarvCab",
+    "cornHarvHeader",
+    "cornHarvAuger"
+  ],
+  "intro": "cornHarvIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "farm"
+}
