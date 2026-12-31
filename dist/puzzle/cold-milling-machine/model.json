@@ -1,0 +1,54 @@
+{
+  "id": "cold-milling-machine",
+  "name": "路面冷铣刨机",
+  "width": 1023,
+  "height": 564,
+  "parts": [
+    {
+      "id": "coldMillTracks",
+      "name": "四履带行走架",
+      "file": "puzzle/cold-milling-machine/coldMillTracks.webp",
+      "x": 380,
+      "y": 312,
+      "w": 631,
+      "h": 252
+    },
+    {
+      "id": "coldMillDrum",
+      "name": "铣刨滚筒箱",
+      "file": "puzzle/cold-milling-machine/coldMillDrum.webp",
+      "x": 638,
+      "y": 340,
+      "w": 256,
+      "h": 133
+    },
+    {
+      "id": "coldMillBody",
+      "name": "机身与驾驶台",
+      "file": "puzzle/cold-milling-machine/coldMillBody.webp",
+      "x": 447,
+      "y": 8,
+      "w": 576,
+      "h": 383
+    },
+    {
+      "id": "coldMillConveyor",
+      "name": "前伸出料输送带",
+      "file": "puzzle/cold-milling-machine/coldMillConveyor.webp",
+      "x": 0,
+      "y": 0,
+      "w": 523,
+      "h": 379
+    }
+  ],
+  "layers": [
+    "coldMillTracks",
+    "coldMillDrum",
+    "coldMillConveyor",
+    "coldMillBody"
+  ],
+  "intro": "coldMillIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "construction"
+}
