@@ -1,0 +1,54 @@
+{
+  "id": "four-bin-recycling-truck",
+  "name": "四色分类回收垃圾车",
+  "width": 1059,
+  "height": 466,
+  "parts": [
+    {
+      "id": "sortTruckCab",
+      "name": "车头",
+      "file": "puzzle/four-bin-recycling-truck/sortTruckCab.webp",
+      "x": 0,
+      "y": 6,
+      "w": 397,
+      "h": 406
+    },
+    {
+      "id": "sortTruckChassis",
+      "name": "行驶底盘",
+      "file": "puzzle/four-bin-recycling-truck/sortTruckChassis.webp",
+      "x": 10,
+      "y": 270,
+      "w": 862,
+      "h": 196
+    },
+    {
+      "id": "sortTruckBody",
+      "name": "四色分类车厢",
+      "file": "puzzle/four-bin-recycling-truck/sortTruckBody.webp",
+      "x": 214,
+      "y": 0,
+      "w": 689,
+      "h": 308
+    },
+    {
+      "id": "sortTruckLift",
+      "name": "翻桶架和回收桶",
+      "file": "puzzle/four-bin-recycling-truck/sortTruckLift.webp",
+      "x": 866,
+      "y": 148,
+      "w": 193,
+      "h": 235
+    }
+  ],
+  "layers": [
+    "sortTruckChassis",
+    "sortTruckBody",
+    "sortTruckCab",
+    "sortTruckLift"
+  ],
+  "intro": "sortTruckIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "sanitation"
+}
