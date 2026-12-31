@@ -1,0 +1,64 @@
+{
+  "id": "tower-crane",
+  "name": "塔式起重机",
+  "width": 1046,
+  "height": 695,
+  "parts": [
+    {
+      "id": "towerCraneBase",
+      "name": "压重底座",
+      "file": "puzzle/tower-crane/towerCraneBase.webp",
+      "x": 470,
+      "y": 502,
+      "w": 506,
+      "h": 193
+    },
+    {
+      "id": "towerCraneMast",
+      "name": "桁架塔身",
+      "file": "puzzle/tower-crane/towerCraneMast.webp",
+      "x": 630,
+      "y": 190,
+      "w": 187,
+      "h": 417
+    },
+    {
+      "id": "towerCraneCab",
+      "name": "驾驶室与平衡臂",
+      "file": "puzzle/tower-crane/towerCraneCab.webp",
+      "x": 612,
+      "y": 5,
+      "w": 434,
+      "h": 195
+    },
+    {
+      "id": "towerCraneJib",
+      "name": "起重长臂",
+      "file": "puzzle/tower-crane/towerCraneJib.webp",
+      "x": 0,
+      "y": 0,
+      "w": 681,
+      "h": 151
+    },
+    {
+      "id": "towerCraneHook",
+      "name": "小车与吊钩",
+      "file": "puzzle/tower-crane/towerCraneHook.webp",
+      "x": 270,
+      "y": 104,
+      "w": 111,
+      "h": 425
+    }
+  ],
+  "layers": [
+    "towerCraneBase",
+    "towerCraneMast",
+    "towerCraneJib",
+    "towerCraneCab",
+    "towerCraneHook"
+  ],
+  "intro": "towerCraneIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "construction"
+}
