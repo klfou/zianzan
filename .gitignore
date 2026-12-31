@@ -1,0 +1,15 @@
+# Browser / runtime logs and temp files
+debug.log
+*.log
+*.crdownload
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Python / Node caches
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
