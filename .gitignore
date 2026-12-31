@@ -13,3 +13,9 @@ __pycache__/
 *.pyc
 .pytest_cache/
 node_modules/
+
+# Native iOS generated project, synced assets, and build artifacts
+ios/LittleBuilders.xcodeproj/
+ios/LittleBuilders/Resources/puzzle/
+ios/LittleBuilders/Assets.xcassets/AppIcon.appiconset/*.png
+ios/build/

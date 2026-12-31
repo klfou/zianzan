@@ -1,0 +1,83 @@
+name: Build Native iPadOS IPA (TrollStore)
+
+on:
+  workflow_dispatch:
+    inputs:
+      audio_mode:
+        description: "Audio packaging format (m4a ~70MB recommended, wav ~150MB original)"
+        required: true
+        default: "m4a"
+        type: choice
+        options:
+          - m4a
+          - wav
+      publish_release:
+        description: "Publish a GitHub Release so iPad Safari can download the .ipa directly"
+        required: false
+        default: true
+        type: boolean
+  push:
+    paths:
+      - "ios/**"
+      - ".github/workflows/build-ipa.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Sync puzzle assets & generate iPad AppIcon
+        run: |
+          chmod +x ios/scripts/sync-assets.sh ios/scripts/build-ipa.sh
+          if [ "${{ github.event.inputs.audio_mode }}" = "wav" ]; then
+            ios/scripts/sync-assets.sh --keep-wav
+          else
+            ios/scripts/sync-assets.sh
+          fi
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Run XCTest suite on iPad Simulator
+        working-directory: ios
+        run: |
+          SIM_ID="$(xcrun simctl list devices available | grep -E 'iPad' | head -n 1 | sed -E 's/.*\(([0-9A-F-]+)\).*/\1/')"
+          if [ -z "$SIM_ID" ]; then
+            SIM_ID="$(xcrun simctl list devices available | grep -E 'iPhone' | head -n 1 | sed -E 's/.*\(([0-9A-F-]+)\).*/\1/')"
+          fi
+          echo "Using simulator UDID: $SIM_ID"
+          xcodebuild test \
+            -project LittleBuilders.xcodeproj \
+            -scheme LittleBuilders \
+            -destination "id=$SIM_ID" \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Build ad-hoc IPA for TrollStore (iPadOS 14.0+)
+        run: ios/scripts/build-ipa.sh
+
+      - name: Upload LittleBuilders.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LittleBuilders-iPadOS-IPA
+          path: ios/build/LittleBuilders.ipa
+          retention-days: 30
+
+      - name: Publish GitHub Release (direct iPad download)
+        if: ${{ github.event_name == 'push' || github.event.inputs.publish_release == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="ipa-$(date +%Y%m%d-%H%M%S)"
+          gh release create "$TAG" ios/build/LittleBuilders.ipa \
+            --title "小小工程队 Native iPadOS ($TAG)" \
+            --notes "纯 UIKit 原生 iPadOS 14.0+ 安装包（适用于 iPad 第 8 代 / iPadOS 14.7.1 + TrollStore）。在 iPad Safari 下载后点击分享 -> 用 TrollStore 打开即可永久安装。"
