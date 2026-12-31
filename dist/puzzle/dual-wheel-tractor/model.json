@@ -1,0 +1,44 @@
+{
+  "id": "dual-wheel-tractor",
+  "name": "双胎重型拖拉机",
+  "width": 875,
+  "height": 616,
+  "parts": [
+    {
+      "id": "dualWheelBase",
+      "name": "拖拉机底盘",
+      "file": "puzzle/dual-wheel-tractor/dualWheelBase.webp",
+      "x": 0,
+      "y": 62,
+      "w": 875,
+      "h": 554
+    },
+    {
+      "id": "dualWheelCab",
+      "name": "驾驶室",
+      "file": "puzzle/dual-wheel-tractor/dualWheelCab.webp",
+      "x": 408,
+      "y": 0,
+      "w": 390,
+      "h": 328
+    },
+    {
+      "id": "dualWheelWeight",
+      "name": "前置配重块",
+      "file": "puzzle/dual-wheel-tractor/dualWheelWeight.webp",
+      "x": 24,
+      "y": 404,
+      "w": 226,
+      "h": 147
+    }
+  ],
+  "layers": [
+    "dualWheelCab",
+    "dualWheelBase",
+    "dualWheelWeight"
+  ],
+  "intro": "dualWheelIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "farm"
+}

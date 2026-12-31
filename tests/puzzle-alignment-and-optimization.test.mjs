@@ -29,8 +29,8 @@ function imageDims(buf, file) {
   assert.fail(`Unknown WebP chunk ${sig} in ${file}`);
 }
 
-test("全部118辆车的零件坐标、尺寸比例与图层完全对齐不越界", () => {
-  assert.equal(catalog.length, 118);
+test("全部119辆车的零件坐标、尺寸比例与图层完全对齐不越界", () => {
+  assert.equal(catalog.length, 119);
   for (const v of catalog) {
     assert.equal(new Set(v.layers).size, v.parts.length, `${v.id}: duplicate layers`);
     for (const p of v.parts) {
@@ -47,7 +47,7 @@ test("全部118辆车的零件坐标、尺寸比例与图层完全对齐不越�
   }
 });
 
-test("全部118张车库缩略图已瘦身且为有效 WebP", () => {
+test("全部119张车库缩略图已瘦身且为有效 WebP", () => {
   for (const v of catalog) {
     const rel = `puzzle/${v.id}.webp`;
     const buf = loadDist(rel);
