@@ -1,0 +1,84 @@
+{
+  "id": "irrigation-reel-tractor",
+  "name": "喷灌卷盘拖拉机",
+  "width": 1124,
+  "height": 447,
+  "parts": [
+    {
+      "id": "waterReelTractor",
+      "name": "拖拉机",
+      "file": "puzzle/irrigation-reel-tractor/waterReelTractor.webp",
+      "x": 0,
+      "y": 68,
+      "w": 527,
+      "h": 379
+    },
+    {
+      "id": "waterReelTrailer",
+      "name": "卷盘拖车架",
+      "file": "puzzle/irrigation-reel-tractor/waterReelTrailer.webp",
+      "x": 488,
+      "y": 138,
+      "w": 506,
+      "h": 289
+    },
+    {
+      "id": "waterReelDrum",
+      "name": "大水带卷盘",
+      "file": "puzzle/irrigation-reel-tractor/waterReelDrum.webp",
+      "x": 602,
+      "y": 0,
+      "w": 366,
+      "h": 320
+    },
+    {
+      "id": "waterReelGun",
+      "name": "喷水枪车",
+      "file": "puzzle/irrigation-reel-tractor/waterReelGun.webp",
+      "x": 854,
+      "y": 132,
+      "w": 270,
+      "h": 223
+    }
+  ],
+  "layers": [
+    "waterReelTrailer",
+    "waterReelDrum",
+    "waterReelTractor",
+    "waterReelGun"
+  ],
+  "foreground": {
+    "part": "waterReelTrailer",
+    "withPart": "waterReelDrum",
+    "outline": [
+      [
+        342,
+        0
+      ],
+      [
+        402,
+        0
+      ],
+      [
+        506,
+        215
+      ],
+      [
+        506,
+        289
+      ],
+      [
+        280,
+        289
+      ],
+      [
+        280,
+        188
+      ]
+    ]
+  },
+  "intro": "waterReelIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "farm"
+}
