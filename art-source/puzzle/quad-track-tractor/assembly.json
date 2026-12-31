@@ -1,0 +1,112 @@
+{
+  "id": "quad-track-tractor",
+  "name": "四履带重型拖拉机",
+  "width": 897,
+  "height": 591,
+  "parts": [
+    {
+      "id": "quadTrackBody",
+      "name": "车身底盘",
+      "file": "puzzle/quad-track-tractor/quadTrackBody.webp",
+      "x": 0,
+      "y": 50,
+      "w": 804,
+      "h": 504
+    },
+    {
+      "id": "quadTrackCab",
+      "name": "驾驶室",
+      "file": "puzzle/quad-track-tractor/quadTrackCab.webp",
+      "x": 388,
+      "y": 0,
+      "w": 374,
+      "h": 306
+    },
+    {
+      "id": "quadTrackFront",
+      "name": "前三角履带",
+      "file": "puzzle/quad-track-tractor/quadTrackFront.webp",
+      "x": 212,
+      "y": 314,
+      "w": 352,
+      "h": 277
+    },
+    {
+      "id": "quadTrackRear",
+      "name": "后三角履带",
+      "file": "puzzle/quad-track-tractor/quadTrackRear.webp",
+      "x": 596,
+      "y": 306,
+      "w": 301,
+      "h": 245
+    }
+  ],
+  "layers": [
+    "quadTrackCab",
+    "quadTrackBody",
+    "quadTrackFront",
+    "quadTrackRear"
+  ],
+  "foreground": {
+    "part": "quadTrackBody",
+    "withPart": "quadTrackRear",
+    "outline": [
+      [
+        575,
+        240
+      ],
+      [
+        660,
+        200
+      ],
+      [
+        755,
+        200
+      ],
+      [
+        804,
+        220
+      ],
+      [
+        804,
+        268
+      ],
+      [
+        786,
+        252
+      ],
+      [
+        755,
+        246
+      ],
+      [
+        726,
+        256
+      ],
+      [
+        702,
+        282
+      ],
+      [
+        684,
+        312
+      ],
+      [
+        663,
+        315
+      ],
+      [
+        672,
+        430
+      ],
+      [
+        602,
+        435
+      ]
+    ]
+  },
+  "intro": "quadTrackIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "farm"
+}
