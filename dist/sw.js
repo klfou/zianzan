@@ -1,4 +1,4 @@
-const APP_VERSION = "app-showroom-120";
+const APP_VERSION = "app-showroom-121";
 const SHELL_CACHE = `little-builders-shell-${APP_VERSION}`;
 const MEDIA_CACHE = `little-builders-media-${APP_VERSION}`;
 const SHELL_URLS = [

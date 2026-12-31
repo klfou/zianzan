@@ -1,4 +1,4 @@
-export const APP_VERSION = "app-showroom-120";
+export const APP_VERSION = "app-showroom-121";
 export const AUDIO_VERSION = "natural-ref1-range";
 export const PAGE_SIZE = 6;
 

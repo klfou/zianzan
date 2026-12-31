@@ -1,0 +1,54 @@
+{
+  "id": "glass-bottle-recycling-truck",
+  "name": "玻璃瓶回收车",
+  "width": 1092,
+  "height": 493,
+  "parts": [
+    {
+      "id": "glassRecCab",
+      "name": "车头",
+      "file": "puzzle/glass-bottle-recycling-truck/glassRecCab.webp",
+      "x": 0,
+      "y": 26,
+      "w": 400,
+      "h": 409
+    },
+    {
+      "id": "glassRecChassis",
+      "name": "行驶底盘",
+      "file": "puzzle/glass-bottle-recycling-truck/glassRecChassis.webp",
+      "x": 10,
+      "y": 284,
+      "w": 892,
+      "h": 209
+    },
+    {
+      "id": "glassRecBody",
+      "name": "玻璃回收车厢",
+      "file": "puzzle/glass-bottle-recycling-truck/glassRecBody.webp",
+      "x": 204,
+      "y": 0,
+      "w": 728,
+      "h": 328
+    },
+    {
+      "id": "glassRecLift",
+      "name": "上料输送斗",
+      "file": "puzzle/glass-bottle-recycling-truck/glassRecLift.webp",
+      "x": 826,
+      "y": 112,
+      "w": 266,
+      "h": 315
+    }
+  ],
+  "layers": [
+    "glassRecChassis",
+    "glassRecBody",
+    "glassRecCab",
+    "glassRecLift"
+  ],
+  "intro": "glassRecIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "sanitation"
+}
