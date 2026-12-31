@@ -1,0 +1,54 @@
+{
+  "id": "rotary-drum-refuse-truck",
+  "name": "滚筒式垃圾车",
+  "width": 1080,
+  "height": 475,
+  "parts": [
+    {
+      "id": "rotaryRefuseCab",
+      "name": "车头",
+      "file": "puzzle/rotary-drum-refuse-truck/rotaryRefuseCab.webp",
+      "x": 0,
+      "y": 22,
+      "w": 384,
+      "h": 395
+    },
+    {
+      "id": "rotaryRefuseChassis",
+      "name": "行驶底盘",
+      "file": "puzzle/rotary-drum-refuse-truck/rotaryRefuseChassis.webp",
+      "x": 18,
+      "y": 264,
+      "w": 864,
+      "h": 211
+    },
+    {
+      "id": "rotaryRefuseDrum",
+      "name": "旋转压缩滚筒",
+      "file": "puzzle/rotary-drum-refuse-truck/rotaryRefuseDrum.webp",
+      "x": 282,
+      "y": 0,
+      "w": 580,
+      "h": 296
+    },
+    {
+      "id": "rotaryRefuseHopper",
+      "name": "车尾投料斗",
+      "file": "puzzle/rotary-drum-refuse-truck/rotaryRefuseHopper.webp",
+      "x": 732,
+      "y": 16,
+      "w": 348,
+      "h": 302
+    }
+  ],
+  "layers": [
+    "rotaryRefuseChassis",
+    "rotaryRefuseHopper",
+    "rotaryRefuseDrum",
+    "rotaryRefuseCab"
+  ],
+  "intro": "rotaryRefuseIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "sanitation"
+}
