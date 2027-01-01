@@ -20,7 +20,20 @@ const VALID_GROUPS = new Set([
   "rescue",
   "marine",
 ]);
-const COMPLETION_CLIPS = ["puzzleComplete", "puzzleSteady", "puzzleFaster", "puzzleCareful"];
+const COMPLETION_CLIPS = [
+  "puzzleComplete",
+  "puzzleComplete2",
+  "puzzleComplete3",
+  "puzzleComplete4",
+  "puzzleComplete5",
+  "puzzleComplete6",
+  "puzzleComplete7",
+  "puzzleComplete8",
+  "puzzleFaster",
+  "puzzleFaster2",
+  "puzzleSteady",
+  "puzzleCareful",
+];
 
 function syncAppVersion(version) {
   const indexPath = path.join(DIST, "index.html");

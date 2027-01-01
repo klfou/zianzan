@@ -13,7 +13,20 @@ PUZZLE = DIST / "puzzle"
 AUDIO = PUZZLE / "audio"
 
 VALID_GROUPS = {"construction", "farm", "sanitation", "transport", "special", "rescue", "marine"}
-COMPLETION_CLIPS = ("puzzleComplete", "puzzleSteady", "puzzleFaster", "puzzleCareful")
+COMPLETION_CLIPS = (
+    "puzzleComplete",
+    "puzzleComplete2",
+    "puzzleComplete3",
+    "puzzleComplete4",
+    "puzzleComplete5",
+    "puzzleComplete6",
+    "puzzleComplete7",
+    "puzzleComplete8",
+    "puzzleFaster",
+    "puzzleFaster2",
+    "puzzleSteady",
+    "puzzleCareful",
+)
 
 
 def sync_app_version(version: str) -> None:

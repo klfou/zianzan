@@ -4,6 +4,7 @@ import { syncModelLayers } from "./layers.mjs";
 import { sfx, spawnConfetti, spawnSparks } from "./sfx.mjs";
 import {
   completionFeedback,
+  pickPraiseVoice,
   progressKey,
   progressRaw,
   readTiming,
@@ -353,7 +354,16 @@ export function createWorkshop({ stage, getState, garage, displayMute, onSuppres
     spawnSparks(stage, model, pObj, anchor);
     if (placed.size === ids.length) {
       finish(true);
-      speak(completionFeedback(timing).voice);
+      const fb = completionFeedback(timing);
+      let lastPraise = null;
+      try {
+        lastPraise = sessionStorage.getItem("little-builders.last-praise");
+      } catch {}
+      const clip = pickPraiseVoice(fb.voices, lastPraise);
+      try {
+        sessionStorage.setItem("little-builders.last-praise", clip);
+      } catch {}
+      speak(clip);
       if (!document.documentElement.hasAttribute("data-touch")) {
         stage.querySelector(".vehicle-nav [rel=next]")?.focus({ preventScroll: true });
       }

@@ -4,7 +4,14 @@ import test from "node:test";
 import { GROUPS, groupId, sceneClass } from "../dist/puzzle/modules/config.mjs";
 import { filterGarageVehicles, sortVehiclesNewestFirst } from "../dist/puzzle/modules/garage.mjs";
 import { computeTargetLayerStates } from "../dist/puzzle/modules/layers.mjs";
-import { completionFeedback, readTiming, savedParts } from "../dist/puzzle/modules/storage.mjs";
+import {
+  COMPLETE_VOICES,
+  FASTER_VOICES,
+  completionFeedback,
+  pickPraiseVoice,
+  readTiming,
+  savedParts,
+} from "../dist/puzzle/modules/storage.mjs";
 import { assertCacheVersionSynced, catalog, loadDist } from "./helpers/puzzle-test-utils.mjs";
 
 test("版本号在 app-version.txt、index.html、sw.js 与 config.mjs 之间完全一致", () => {
@@ -116,6 +123,30 @@ test("历史旧版零件存档迁移与计时反馈保持兼容", () => {
   assert.equal(completionFeedback({ seconds: 12, previousSeconds: 18 }).voice, "puzzleFaster");
   assert.equal(completionFeedback({ seconds: 17, previousSeconds: 18 }).voice, "puzzleSteady");
   assert.equal(completionFeedback({ seconds: 25, previousSeconds: 18 }).voice, "puzzleCareful");
+});
+
+test("全部12条完成夸奖语音均为 24 kHz 原音色 WAV 且随机轮播避免连续重复", () => {
+  const allClips = [...COMPLETE_VOICES, ...FASTER_VOICES, "puzzleSteady", "puzzleCareful"];
+  assert.equal(allClips.length, 12);
+  for (const clip of allClips) {
+    const wav = loadDist(`puzzle/audio/${clip}.wav`);
+    assert.equal(wav.subarray(8, 16).toString(), "WAVEfmt ", `${clip}.wav must be WAV`);
+    assert.deepEqual(
+      [wav.readUInt16LE(20), wav.readUInt16LE(22), wav.readUInt32LE(24), wav.readUInt16LE(34)],
+      [1, 1, 24000, 16],
+      `${clip}.wav must be 24 kHz 16-bit mono PCM`
+    );
+  }
+
+  let prev = null;
+  for (let i = 0; i < 30; i++) {
+    const picked = pickPraiseVoice(COMPLETE_VOICES, prev, () => (i * 0.37) % 1);
+    assert.ok(COMPLETE_VOICES.includes(picked));
+    assert.notEqual(picked, prev, "must not repeat the same praise clip twice in a row");
+    prev = picked;
+  }
+  assert.equal(pickPraiseVoice(FASTER_VOICES, "puzzleFaster"), "puzzleFaster2");
+  assert.equal(pickPraiseVoice(FASTER_VOICES, "puzzleFaster2"), "puzzleFaster");
 });
 
 test("图鉴默认全部与各分类统一按最新编号倒序排列，并支持状态筛选与车名/编号搜索", () => {

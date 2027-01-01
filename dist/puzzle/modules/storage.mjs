@@ -143,13 +143,35 @@ export function clearAllProgress(vehicles) {
   localStorage.removeItem(LAST_PUZZLE_KEY);
 }
 
+export const COMPLETE_VOICES = [
+  "puzzleComplete",
+  "puzzleComplete2",
+  "puzzleComplete3",
+  "puzzleComplete4",
+  "puzzleComplete5",
+  "puzzleComplete6",
+  "puzzleComplete7",
+  "puzzleComplete8",
+];
+
+export const FASTER_VOICES = ["puzzleFaster", "puzzleFaster2"];
+
+export function pickPraiseVoice(voices, lastVoice = null, rng = Math.random) {
+  if (!Array.isArray(voices) || !voices.length) return "puzzleComplete";
+  if (voices.length === 1) return voices[0];
+  const pool = lastVoice ? voices.filter((v) => v !== lastVoice) : voices;
+  const active = pool.length ? pool : voices;
+  const idx = Math.floor(Math.max(0, Math.min(0.999999, rng())) * active.length);
+  return active[idx];
+}
+
 export function completionFeedback(timing) {
   const { seconds, previousSeconds } = timing;
-  if (seconds === null) return { text: "", voice: "puzzleComplete" };
+  if (seconds === null) return { text: "", voice: "puzzleComplete", voices: COMPLETE_VOICES };
   const text = `用时 ${seconds} 秒`;
-  if (previousSeconds === null) return { text, voice: "puzzleComplete" };
+  if (previousSeconds === null) return { text, voice: "puzzleComplete", voices: COMPLETE_VOICES };
   const gain = previousSeconds - seconds;
-  if (Math.abs(gain) <= 2) return { text: text + " · 和上次差不多", voice: "puzzleSteady" };
-  if (gain > 0) return { text: text + ` · 快了 ${gain} 秒`, voice: "puzzleFaster" };
-  return { text: text + ` · 上次 ${previousSeconds} 秒`, voice: "puzzleCareful" };
+  if (Math.abs(gain) <= 2) return { text: text + " · 和上次差不多", voice: "puzzleSteady", voices: ["puzzleSteady"] };
+  if (gain > 0) return { text: text + ` · 快了 ${gain} 秒`, voice: "puzzleFaster", voices: FASTER_VOICES };
+  return { text: text + ` · 上次 ${previousSeconds} 秒`, voice: "puzzleCareful", voices: ["puzzleCareful"] };
 }
