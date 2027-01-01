@@ -148,21 +148,11 @@ export function createWorkshop({ stage, getState, garage, displayMute, onSuppres
     return '<div class="model-space"><div class="vehicle-art"><div class="model"><span class="model-floor-shadow" aria-hidden="true"></span>' + layers.join("") + "</div></div></div>";
   }
 
-  function updateTrayHint() {
-    const note = stage.querySelector(".dock-bubble");
-    if (!note) return;
+  function updateCelebrateText() {
     if (placed.size === ids.length) {
-      note.hidden = true;
       const fb = stage.querySelector(".celebrate-time");
       if (fb) fb.textContent = completionFeedback(timing).text || "拼好啦！";
-      return;
     }
-    if (selected) {
-      note.textContent = part(selected).name;
-      note.hidden = false;
-      return;
-    }
-    note.hidden = true;
   }
 
   function updateProgress() {
@@ -181,9 +171,9 @@ export function createWorkshop({ stage, getState, garage, displayMute, onSuppres
   function finish(celebrate = true) {
     const model = getModel();
     stage.classList.add("ready", "finished");
-    const cel = stage.querySelector(".celebrate-pill");
+    const cel = stage.querySelector(".celebrate-banner");
     if (cel) cel.hidden = false;
-    updateTrayHint();
+    updateCelebrateText();
     if (celebrate) {
       sfx("celebrate");
       spawnConfetti(stage);
@@ -204,8 +194,9 @@ export function createWorkshop({ stage, getState, garage, displayMute, onSuppres
   }
 
   function render(announce = true) {
-    const { vehicles, model } = getState();
+    const { model } = getState();
     selected = null;
+    garage.setLastVisited(model.id);
     const complete = placed.size === ids.length;
     const isTall = model.id === "rotary-piling-rig" || model.width / model.height < 0.85;
     const workshopMod =
@@ -223,10 +214,12 @@ export function createWorkshop({ stage, getState, garage, displayMute, onSuppres
       (model.grounded ? " grounded-workshop" : "") +
       workshopMod;
 
-    const index = vehicles.indexOf(model);
-    const previous = vehicles[(index + vehicles.length - 1) % vehicles.length];
-    const next = vehicles[(index + 1) % vehicles.length];
-    const backHref = garage.pageLink(garage.pageOf(model));
+    // Step Prev/Next in the exact same order as the active garage list (newest-first).
+    const navList = garage.getNavigationList(model);
+    const index = Math.max(0, navList.findIndex((v) => v.id === model.id));
+    const previous = navList[(index + navList.length - 1) % navList.length];
+    const next = navList[(index + 1) % navList.length];
+    const backHref = garage.backLink();
 
     const grp = GROUPS.find((g) => g.id === groupId(model)) || GROUPS[0];
     stage.innerHTML =
@@ -254,9 +247,8 @@ export function createWorkshop({ stage, getState, garage, displayMute, onSuppres
     stage.insertAdjacentHTML(
       "beforeend",
       `<section class="parts-dock" aria-label="零件盘">
-        <div class="dock-float-bar">
-          <span class="dock-bubble" hidden></span>
-          <div class="celebrate-pill" hidden>
+        <div class="celebrate-banner" hidden>
+          <div class="celebrate-pill">
             <span class="celebrate-star">${icon("star")}</span>
             <span class="celebrate-time"></span>
             <a class="dock-next" href="${garage.vehicleLink(next)}"><span>下一辆 · ${next.name}</span>${icon("right")}</a>
@@ -267,7 +259,7 @@ export function createWorkshop({ stage, getState, garage, displayMute, onSuppres
           <div class="tray" aria-label="零件盘" style="--count:${ids.length}">${model.parts
             .map(
               (p) =>
-                `<button type="button" class="part" data-id="${p.id}" aria-label="${p.name}" aria-pressed="false" ${placed.has(p.id) ? "disabled" : ""}><img alt="" draggable="false" src="${asset(p.file)}"></button>`
+                `<button type="button" class="part" data-id="${p.id}" aria-label="${p.name}" aria-pressed="false" ${placed.has(p.id) ? "disabled" : ""}><span class="part-img-box"><img alt="" draggable="false" src="${asset(p.file)}"></span><span class="part-name">${p.name}</span></button>`
             )
             .join("")}</div>
           <button type="button" class="tray-reset" data-act="reset" aria-label="重拼" title="重拼">${icon("reset")}<span>重拼</span></button>
@@ -277,7 +269,7 @@ export function createWorkshop({ stage, getState, garage, displayMute, onSuppres
 
     if (complete) finish(false);
     updateProgress();
-    updateTrayHint();
+    updateCelebrateText();
     syncModelLayers(stage, model, placed);
     layoutModel();
     displayMute();
@@ -287,6 +279,7 @@ export function createWorkshop({ stage, getState, garage, displayMute, onSuppres
   function choose(id, announce = true) {
     if (placed.has(id)) return;
     const model = getModel();
+    const alreadySelected = selected === id;
     sfx("pick");
     if (!placed.size && timing.elapsedMs === null) {
       timing.elapsedMs = 0;
@@ -295,37 +288,38 @@ export function createWorkshop({ stage, getState, garage, displayMute, onSuppres
     }
     selected = id;
     stage.querySelector("[data-act=reset]").disabled = false;
-    const p = part(id);
-    stage.querySelectorAll("[data-id]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
-    stage.querySelectorAll("[data-ghost]").forEach((g) => {
-      const active = g.dataset.ghost === id;
-      g.classList.toggle("chosen", active);
-      g.firstElementChild.classList.toggle("chosen", active);
-    });
-    stage.querySelector(".tap-target")?.remove();
-    const button = document.createElement("button");
-    button.className = "tap-target";
-    button.dataset.act = "install";
-    button.setAttribute("aria-label", "安装" + p.name);
-    button.textContent = "＋";
-    const placeTapButton = () => {
-      const [ax, ay] = partAnchor(stage, model, placed, id);
-      button.style.left = (100 * (p.x + p.w * ax)) / model.width + "%";
-      button.style.top = (100 * (p.y + p.h * ay)) / model.height + "%";
-    };
-    placeTapButton();
-    const mountedImg = stage.querySelector(`[data-mounted="${id}"]`);
-    if (mountedImg && !mountedImg.complete) {
-      mountedImg.addEventListener(
-        "load",
-        () => {
-          if (button.isConnected) placeTapButton();
-        },
-        { once: true }
-      );
+    if (!alreadySelected) {
+      const p = part(id);
+      stage.querySelectorAll("[data-id]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
+      stage.querySelectorAll("[data-ghost]").forEach((g) => {
+        const active = g.dataset.ghost === id;
+        g.classList.toggle("chosen", active);
+        g.firstElementChild.classList.toggle("chosen", active);
+      });
+      stage.querySelector(".tap-target")?.remove();
+      const button = document.createElement("button");
+      button.className = "tap-target";
+      button.dataset.act = "install";
+      button.setAttribute("aria-label", "安装" + p.name);
+      button.textContent = "＋";
+      const placeTapButton = () => {
+        const [ax, ay] = partAnchor(stage, model, placed, id);
+        button.style.left = (100 * (p.x + p.w * ax)) / model.width + "%";
+        button.style.top = (100 * (p.y + p.h * ay)) / model.height + "%";
+      };
+      placeTapButton();
+      const mountedImg = stage.querySelector(`[data-mounted="${id}"]`);
+      if (mountedImg && !mountedImg.complete) {
+        mountedImg.addEventListener(
+          "load",
+          () => {
+            if (button.isConnected) placeTapButton();
+          },
+          { once: true }
+        );
+      }
+      stage.querySelector(".model").append(button);
     }
-    stage.querySelector(".model").append(button);
-    updateTrayHint();
     if (announce) playDescription();
   }
 
@@ -355,7 +349,7 @@ export function createWorkshop({ stage, getState, garage, displayMute, onSuppres
     tile.setAttribute("aria-pressed", "false");
     syncModelLayers(stage, model, placed);
     updateProgress();
-    updateTrayHint();
+    updateCelebrateText();
     spawnSparks(stage, model, pObj, anchor);
     if (placed.size === ids.length) {
       finish(true);
@@ -426,7 +420,8 @@ export function createWorkshop({ stage, getState, garage, displayMute, onSuppres
   function handlePointerDown(e) {
     const b = e.target.closest(".part:not(:disabled)");
     if (!b || drag || !e.isPrimary || e.button !== 0) return;
-    choose(b.dataset.id, e.pointerType === "mouse");
+    // Speak immediately on press for both touch and mouse so iPad feels instant and responsive.
+    choose(b.dataset.id, true);
     b.setPointerCapture(e.pointerId);
     const im = b.querySelector("img");
     const r = im.getBoundingClientRect();
@@ -474,12 +469,13 @@ export function createWorkshop({ stage, getState, garage, displayMute, onSuppres
     const ghost = stage.querySelector(`[data-ghost="${d.id}"]`);
     const r = ghost?.getBoundingClientRect();
     const close = Boolean(r && isNearTarget(e.clientX, e.clientY, d, r));
-    const willFinish = Boolean(d.copy && close && placed.size + 1 === ids.length);
-    if (e.pointerType !== "mouse" && !willFinish) playDescription();
     cleanupDrag(Boolean(d.copy && !close));
     if (d.copy) {
       onSuppressClick(true);
       if (close) install();
+    } else {
+      // Suppress the synthetic click right after pointerdown already handled choose().
+      onSuppressClick(true);
     }
   }
 

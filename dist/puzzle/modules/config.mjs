@@ -1,4 +1,4 @@
-export const APP_VERSION = "app-showroom-127";
+export const APP_VERSION = "app-showroom-128";
 export const AUDIO_VERSION = "natural-ref1-range";
 export const PAGE_SIZE = 6;
 
@@ -49,6 +49,9 @@ const ICON_PATHS = {
   check: '<path d="m4 12 5 5L20 6"/>',
   star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.2 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z" fill="currentColor" stroke="none"/>',
   grid: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
+  close: '<path d="M18 6 6 18M6 6l12 12"/>',
+  up: '<path d="m5 15 7-7 7 7"/>',
   gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   parts: '<path d="M19.4 13a2 2 0 0 1 0 4h-1.4v3a1 1 0 0 1-1 1h-3.6v-1.2a2.2 2.2 0 1 0-4.4 0V21H5a1 1 0 0 1-1-1v-3.6h1.2a2.2 2.2 0 1 0 0-4.4H4V8a1 1 0 0 1 1-1h3.6V5.8a2.2 2.2 0 1 1 4.4 0V7H17a1 1 0 0 1 1 1v3h1.4a2 2 0 0 1 0 2z" fill="currentColor" stroke="none"/>',
   catBuild: '<path d="M3 17h12v3H3zm2-3 2-5h5l2 5M14 11l4-5 3 2-2 4"/>',

@@ -132,16 +132,16 @@ export function isNearTarget(clientX, clientY, drag, rect) {
 export function touchesSelectedPart(stage, selectedId, x, y) {
   const image = stage.querySelector(`[data-mounted="${selectedId}"]`);
   const mask = getPartMask(image);
-  if (!mask) return false;
   const ghost = stage.querySelector(`[data-ghost="${selectedId}"]`);
   if (!ghost) return false;
   const rect = ghost.getBoundingClientRect();
-  const halo = 14;
+  const halo = 20;
   if (x < rect.left - halo || x > rect.right + halo || y < rect.top - halo || y > rect.bottom + halo) {
     return false;
   }
-  const sx = mask.width / rect.width;
-  const sy = mask.height / rect.height;
+  if (!mask) return true;
+  const sx = mask.width / Math.max(1, rect.width);
+  const sy = mask.height / Math.max(1, rect.height);
   const localX = x - rect.left;
   const localY = y - rect.top;
   for (let row = Math.max(0, Math.floor((localY - halo) * sy)); row < Math.min(mask.height, (localY + halo) * sy); row++) {
@@ -149,5 +149,6 @@ export function touchesSelectedPart(stage, selectedId, x, y) {
       if (mask.data[(row * mask.width + col) * 4 + 3] > 64) return true;
     }
   }
-  return false;
+  // Allow tapping inside the interior of hollow/lattice parts (e.g., tower crane mast/jib, straddle frame).
+  return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
 }

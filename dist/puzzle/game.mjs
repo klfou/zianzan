@@ -1,13 +1,13 @@
 import { APP_VERSION, GROUPS, VEHICLE_REDIRECTS, asset, groupId, icon } from "./modules/config.mjs";
-import { createGarage } from "./modules/garage.mjs";
+import { createGarage, sortVehiclesNewestFirst } from "./modules/garage.mjs";
 import { clearAllProgress, progressKey } from "./modules/storage.mjs";
-import { isMuted, setMuted, speak, stopVoice } from "./modules/voice.mjs";
+import { isMuted, onVoiceChange, playingClip, setMuted, speak, stopVoice } from "./modules/voice.mjs";
 import { createWorkshop } from "./modules/workshop.mjs";
 
 const stage = document.querySelector("#stage");
 const portraitQuery = matchMedia("(orientation: portrait)");
 
-// Block accidental Safari pinch-zoom and overscroll gestures on touchscreens.
+// Block accidental Safari pinch-zoom globally; allow smooth native scroll inside garage grid & category bar.
 for (const type of ["gesturestart", "gesturechange"]) {
   document.addEventListener(type, (event) => event.preventDefault(), { passive: false });
 }
@@ -15,9 +15,12 @@ for (const type of ["touchstart", "touchmove"]) {
   document.addEventListener(
     type,
     (event) => {
-      const shelfMove = type === "touchmove" && event.target.closest?.(".shelf-window");
-      const allowScroll = event.target.closest?.(".cat-bar");
-      if (event.cancelable && (event.touches.length > 1 || (shelfMove && !allowScroll))) {
+      if (!event.cancelable) return;
+      if (event.touches.length > 1) {
+        event.preventDefault();
+        return;
+      }
+      if (type === "touchmove" && stage.classList.contains("workshop")) {
         event.preventDefault();
       }
     },
@@ -64,11 +67,8 @@ const onSuppressClick = (flag) => {
 
 const garage = createGarage({
   stage,
-  portraitQuery,
   getState,
-  navigate,
   displayMute,
-  onSuppressClick,
 });
 
 const workshop = createWorkshop({
@@ -79,7 +79,10 @@ const workshop = createWorkshop({
   onSuppressClick,
 });
 
+onVoiceChange((clipId) => garage.syncSpeakingButtons(clipId));
+
 function navigate(url) {
+  if (!model) garage.rememberScroll();
   history.pushState(null, "", url);
   openRoute();
   stage.focus({ preventScroll: true });
@@ -89,7 +92,6 @@ function cancelInteraction() {
   tapStart = null;
   suppressPointerClick = true;
   workshop.cleanupDrag();
-  garage.cancelSwipe(true);
 }
 
 portraitQuery.addEventListener("change", cancelInteraction);
@@ -98,7 +100,13 @@ stage.addEventListener("wheel", (e) => garage.handleWheel(e), { passive: false }
 
 document.addEventListener("keydown", (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
-  if (garage.handleKeyDown(e)) return;
+  if (e.target.closest?.("input, textarea")) {
+    if (e.key === "Escape") {
+      e.target.blur();
+      garage.clearSearch();
+    }
+    return;
+  }
   if (stage.classList.contains("workshop") && !stage.querySelector(".model-guide:not([hidden])")) {
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
       const target = stage.querySelector(
@@ -117,6 +125,12 @@ stage.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && guide) workshop.showGuide(false);
 });
 
+stage.addEventListener("input", (e) => {
+  if (e.target.classList?.contains("gr-search-input")) {
+    garage.setSearch(e.target.value);
+  }
+});
+
 stage.addEventListener("dragstart", (e) => {
   if (stage.classList.contains("shelf")) e.preventDefault();
 });
@@ -129,7 +143,6 @@ stage.addEventListener("pointerdown", (e) => {
   tapStart = touch
     ? { id: e.pointerId, x: e.clientX, y: e.clientY, navLink: e.target.closest(".nav-back,.vehicle-nav a") }
     : null;
-  garage.handlePointerDown(e);
   workshop.handlePointerDown(e);
 });
 
@@ -137,7 +150,6 @@ stage.addEventListener("pointermove", (e) => {
   if (tapStart?.id === e.pointerId && Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y) >= 10) {
     suppressPointerClick = true;
   }
-  garage.handlePointerMove(e);
   workshop.handlePointerMove(e);
 });
 
@@ -151,18 +163,15 @@ stage.addEventListener("pointerup", (e) => {
     }
     tapStart = null;
   }
-  garage.handlePointerRelease(e, () => suppressPointerClick);
   workshop.handlePointerUp(e);
 });
 
 stage.addEventListener("pointercancel", (e) => {
   if (tapStart?.id === e.pointerId) tapStart = null;
-  garage.handlePointerRelease(e, () => suppressPointerClick);
   workshop.handlePointerCancel(e);
 });
 
 stage.addEventListener("lostpointercapture", (e) => {
-  if (e.target === stage) garage.handlePointerRelease(e, () => suppressPointerClick);
   workshop.handlePointerCancel(e);
 });
 
@@ -171,7 +180,7 @@ stage.addEventListener("contextmenu", (e) => {
 });
 
 stage.addEventListener("click", (e) => {
-  if ((suppressPointerClick && e.detail !== 0) || e.target.closest(".shelf-track[data-settling]")) {
+  if (suppressPointerClick && e.detail !== 0) {
     suppressPointerClick = false;
     e.preventDefault();
     return;
@@ -179,85 +188,88 @@ stage.addEventListener("click", (e) => {
   const settings = stage.querySelector(".home-settings[open]");
   if (settings && !settings.contains(e.target)) settings.open = false;
 
+  const b = e.target.closest("button");
+  if (b && !b.disabled) {
+    if (b.dataset.filter) {
+      garage.setFilter(b.dataset.filter);
+      return;
+    }
+    if (b.dataset.act === "clear-search") {
+      garage.clearSearch();
+      return;
+    }
+    if (b.dataset.act === "clear-filters") {
+      garage.resetFilters(true);
+      garage.render();
+      return;
+    }
+    if (b.dataset.act === "scroll-top") {
+      garage.scrollToTop();
+      return;
+    }
+    if (b.dataset.act === "preview-listen") {
+      e.preventDefault();
+      e.stopPropagation();
+      const clip = b.dataset.clip;
+      if (playingClip() === clip) {
+        stopVoice();
+        return;
+      }
+      if (isMuted()) {
+        setMuted(false);
+        displayMute();
+      }
+      speak(clip);
+      return;
+    }
+    if (b.dataset.act === "listen") {
+      if (isMuted()) {
+        setMuted(false);
+        displayMute();
+      }
+      workshop.playDescription();
+      return;
+    }
+    if (b.dataset.act === "guide" || b.dataset.act === "guide-close") {
+      workshop.showGuide(b.dataset.act === "guide" && b.getAttribute("aria-expanded") !== "true");
+      return;
+    }
+    if (b.dataset.act === "reset-all") {
+      if (window.confirm("重置所有车辆？已拼好和拼到一半的车都会从头开始。")) resetAllProgress();
+      return;
+    }
+    if (b.id === "puzzle-mute") {
+      setMuted(!isMuted());
+      displayMute();
+      if (isMuted()) stopVoice();
+      return;
+    }
+    if (b.dataset.id) {
+      workshop.choose(b.dataset.id, true);
+      return;
+    }
+    if (b.dataset.act === "install") {
+      workshop.install();
+      return;
+    }
+    if (b.dataset.act === "reset") {
+      workshop.resetBench();
+      return;
+    }
+  }
+
   const link = e.target.closest("a[href]");
   if (link && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
     e.preventDefault();
-    if (link.classList.contains("vehicle-card") && garage.selectSpecimen(link.dataset.vid)) {
-      return;
+    if (link.dataset.act === "go-home") {
+      garage.resetFilters(true);
+      garage.setLastVisited(null);
     }
     navigate(link.href);
     return;
   }
 
-  const b = e.target.closest("button");
   if (!b && workshop.tryTapCanvasInstall(e)) return;
-  if (!b || b.disabled) return;
-
-  if (b.dataset.filter) {
-    garage.setFilter(b.dataset.filter);
-    return;
-  }
-  if (b.dataset.act === "hero-prev") {
-    garage.stepHero(-1);
-    return;
-  }
-  if (b.dataset.act === "hero-next") {
-    garage.stepHero(1);
-    return;
-  }
-  if (b.dataset.act === "page-prev") {
-    garage.turnPage(garage.getPage() - 1);
-    return;
-  }
-  if (b.dataset.act === "page-next") {
-    garage.turnPage(garage.getPage() + 1);
-    return;
-  }
-  if (b.dataset.page) {
-    garage.turnPage(Number(b.dataset.page));
-    return;
-  }
-  if (b.dataset.act === "preview-listen") {
-    if (isMuted()) {
-      setMuted(false);
-      displayMute();
-    }
-    speak(b.dataset.clip);
-    return;
-  }
-  if (b.dataset.act === "listen") {
-    if (isMuted()) {
-      setMuted(false);
-      displayMute();
-    }
-    workshop.playDescription();
-    return;
-  }
-  if (b.dataset.act === "guide" || b.dataset.act === "guide-close") {
-    workshop.showGuide(b.dataset.act === "guide" && b.getAttribute("aria-expanded") !== "true");
-    return;
-  }
-  if (b.dataset.act === "reset-all") {
-    if (window.confirm("重置所有车辆？已拼好和拼到一半的车都会从头开始。")) resetAllProgress();
-    return;
-  }
-  if (b.id === "puzzle-mute") {
-    setMuted(!isMuted());
-    displayMute();
-    if (isMuted()) stopVoice();
-    return;
-  }
-  if (b.dataset.id && workshop.getSelected() !== b.dataset.id) {
-    workshop.choose(b.dataset.id);
-    return;
-  }
-  if (b.dataset.act === "install") {
-    workshop.install();
-    return;
-  }
-  if (b.dataset.act === "reset") {
-    workshop.resetBench();
-  }
 });
 
 document.addEventListener("visibilitychange", () => {
@@ -274,17 +286,18 @@ function resetAllProgress() {
   try {
     clearAllProgress(vehicles);
   } catch {
-    garage.render(1);
+    garage.render();
     window.alert("进度未能全部重置，请再试一次。");
     return;
   }
-  garage.render(1);
+  garage.setLastVisited(null);
+  garage.render();
   stage.focus({ preventScroll: true });
 }
 
 function openRoute() {
+  const wasInWorkshop = Boolean(model);
   workshop.pauseClock();
-  garage.cancelSwipe(false);
   tapStart = null;
   stopVoice();
   workshop.cleanupDrag();
@@ -298,17 +311,16 @@ function openRoute() {
 
   model = vehicles.find((v) => v.id === query.get("vehicle")) || null;
 
-  if (query.get("group") === "latest") {
-    query.delete("group");
-    if (!model && !query.has("shelf")) query.set("shelf", "1");
-    history.replaceState(null, "", "?" + query.toString());
+  if (query.get("group") === "latest" || query.has("shelf")) {
+    if (query.get("group") === "latest") query.delete("group");
+    if (!model) query.delete("shelf");
+    const nextSearch = query.toString();
+    history.replaceState(null, "", nextSearch ? "?" + nextSearch : location.pathname);
   }
 
   currentGroup =
     GROUPS.find((g) => g.id === query.get("group") && (!model || groupId(model) === g.id)) || null;
-  shelfBaseVehicles = currentGroup
-    ? vehicles.filter((v) => groupId(v) === currentGroup.id)
-    : [...vehicles].reverse();
+  shelfBaseVehicles = sortVehiclesNewestFirst(vehicles, currentGroup?.id || null);
 
   if (model) {
     garage.applyFilter();
@@ -317,10 +329,8 @@ function openRoute() {
     workshop.render();
   } else {
     workshop.disconnectObserver();
-    garage.resetFilter();
-    const requested = Number(query.get("shelf")) || 1;
-    garage.render(requested);
-    document.title = (currentGroup?.name || "小小工程队") + " · 阳光车辆展厅";
+    garage.render({ scrollToRecent: wasInWorkshop });
+    document.title = (currentGroup?.name || "小小工程队") + " · 工程车图鉴";
   }
 }
 

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
 import { GROUPS, groupId, sceneClass } from "../dist/puzzle/modules/config.mjs";
+import { filterGarageVehicles, sortVehiclesNewestFirst } from "../dist/puzzle/modules/garage.mjs";
 import { computeTargetLayerStates } from "../dist/puzzle/modules/layers.mjs";
 import { completionFeedback, readTiming, savedParts } from "../dist/puzzle/modules/storage.mjs";
 import { assertCacheVersionSynced, catalog, loadDist } from "./helpers/puzzle-test-utils.mjs";
@@ -115,4 +116,34 @@ test("历史旧版零件存档迁移与计时反馈保持兼容", () => {
   assert.equal(completionFeedback({ seconds: 12, previousSeconds: 18 }).voice, "puzzleFaster");
   assert.equal(completionFeedback({ seconds: 17, previousSeconds: 18 }).voice, "puzzleSteady");
   assert.equal(completionFeedback({ seconds: 25, previousSeconds: 18 }).voice, "puzzleCareful");
+});
+
+test("图鉴默认全部与各分类统一按最新编号倒序排列，并支持状态筛选与车名/编号搜索", () => {
+  const allNewest = sortVehiclesNewestFirst(catalog);
+  assert.equal(allNewest.length, catalog.length);
+  assert.equal(allNewest[0].number, catalog.length);
+  assert.equal(allNewest.at(-1).number, 1);
+
+  const rescueNewest = sortVehiclesNewestFirst(catalog, "rescue");
+  assert.equal(rescueNewest[0].id, "heavy-rescue-fire-truck");
+  assert.equal(rescueNewest[1].id, "airport-crash-tender");
+  assert.equal(rescueNewest.at(-1).id, "fire-water-tender");
+
+  const constructionNewest = sortVehiclesNewestFirst(catalog, "construction");
+  assert.equal(constructionNewest[0].id, "cold-milling-machine");
+  assert.equal(constructionNewest[1].id, "tower-crane");
+
+  const byNum = filterGarageVehicles(allNewest, { query: "132" });
+  assert.equal(byNum.length, 1);
+  assert.equal(byNum[0].id, "port-straddle-carrier");
+
+  const byName = filterGarageVehicles(allNewest, { query: "塔式" });
+  assert.ok(byName.some((v) => v.id === "tower-crane"));
+
+  const doneIds = new Set(["port-straddle-carrier", "tower-crane"]);
+  const countSaved = (v) => (doneIds.has(v.id) ? v.parts.length : 0);
+  const doneOnly = filterGarageVehicles(allNewest, { filter: "done", countSaved });
+  assert.deepEqual(doneOnly.map((v) => v.id), ["port-straddle-carrier", "tower-crane"]);
+  const todoOnly = filterGarageVehicles(allNewest, { filter: "todo", countSaved });
+  assert.equal(todoOnly.length, catalog.length - 2);
 });
