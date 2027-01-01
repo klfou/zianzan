@@ -6,7 +6,7 @@
   "description": "小小工程队 · 工程车拼图网页应用",
   "scripts": {
     "build": "node scripts/build-puzzle-catalog.mjs",
-    "serve": "node scripts/serve-puzzle.mjs 8017 --bind 0.0.0.0",
+    "serve": "node scripts/serve-puzzle.mjs 8021 --bind 0.0.0.0",
     "test": "node --test tests/*.test.mjs",
     "optimize": "node scripts/optimize-puzzle-assets.mjs"
   }

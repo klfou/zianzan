@@ -22,7 +22,7 @@ const MIME = {
 };
 
 const args = process.argv.slice(2);
-let port = 8017;
+let port = 8021;
 let host = "127.0.0.1";
 for (let i = 0; i < args.length; i++) {
   if (args[i] === "--bind" && args[i + 1]) {

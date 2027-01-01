@@ -1,0 +1,64 @@
+{
+  "id": "heavy-tow-truck",
+  "name": "重型道路清障车",
+  "width": 1142,
+  "height": 593,
+  "parts": [
+    {
+      "id": "towTruckChassis",
+      "name": "三轴重型底盘",
+      "file": "puzzle/heavy-tow-truck/towTruckChassis.webp",
+      "x": 0,
+      "y": 382,
+      "w": 942,
+      "h": 211
+    },
+    {
+      "id": "towTruckCab",
+      "name": "清障车头",
+      "file": "puzzle/heavy-tow-truck/towTruckCab.webp",
+      "x": 62,
+      "y": 186,
+      "w": 371,
+      "h": 281
+    },
+    {
+      "id": "towTruckBody",
+      "name": "器材工具厢",
+      "file": "puzzle/heavy-tow-truck/towTruckBody.webp",
+      "x": 356,
+      "y": 154,
+      "w": 582,
+      "h": 332
+    },
+    {
+      "id": "towTruckBoom",
+      "name": "重型救援吊臂",
+      "file": "puzzle/heavy-tow-truck/towTruckBoom.webp",
+      "x": 574,
+      "y": 0,
+      "w": 396,
+      "h": 331
+    },
+    {
+      "id": "towTruckFork",
+      "name": "车尾托举轮叉",
+      "file": "puzzle/heavy-tow-truck/towTruckFork.webp",
+      "x": 896,
+      "y": 404,
+      "w": 246,
+      "h": 131
+    }
+  ],
+  "layers": [
+    "towTruckFork",
+    "towTruckChassis",
+    "towTruckBody",
+    "towTruckCab",
+    "towTruckBoom"
+  ],
+  "intro": "towTruckIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "special"
+}
