@@ -37,13 +37,14 @@ rsync -a \
 
 mkdir -p "$DST_DIR/audio"
 if [[ "$AUDIO_MODE" == "m4a" ]] && command -v afconvert >/dev/null 2>&1; then
-  echo "==> Transcoding WAV voice clips to 64kbps AAC (.m4a) using afconvert..."
+  echo "==> Transcoding WAV voice clips to AAC (.m4a) using afconvert..."
   find "$SRC_DIR/audio" -maxdepth 1 -name '*.wav' -print0 | xargs -0 -n 1 -P 4 bash -c '
-    src="$1"
-    dst_dir="$2"
+    set -euo pipefail
+    dst_dir="$1"
+    src="$2"
     base="$(basename "$src" .wav)"
-    afconvert -f m4af -d aac -b 64000 "$src" "$dst_dir/$base.m4a"
-  ' _ {} "$DST_DIR/audio"
+    afconvert -f m4af -d aac "$src" "$dst_dir/$base.m4a"
+  ' _ "$DST_DIR/audio"
 else
   echo "==> Copying original WAV voice clips..."
   cp -a "$SRC_DIR/audio/"*.wav "$DST_DIR/audio/"
@@ -57,7 +58,6 @@ if [[ -f "$ICON_SRC" ]] && command -v swift >/dev/null 2>&1; then
 import Foundation
 import CoreGraphics
 import ImageIO
-import UniformTypeIdentifiers
 
 let args = CommandLine.arguments
 let srcURL = URL(fileURLWithPath: args[1])
