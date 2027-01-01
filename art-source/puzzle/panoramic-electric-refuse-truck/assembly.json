@@ -1,0 +1,54 @@
+{
+  "id": "panoramic-electric-refuse-truck",
+  "name": "低入口电动垃圾车",
+  "width": 1099,
+  "height": 533,
+  "parts": [
+    {
+      "id": "eRefuseChassis",
+      "name": "电动底盘与电池包",
+      "file": "puzzle/panoramic-electric-refuse-truck/eRefuseChassis.webp",
+      "x": 140,
+      "y": 300,
+      "w": 880,
+      "h": 233
+    },
+    {
+      "id": "eRefuseCab",
+      "name": "全景玻璃门低舱车头",
+      "file": "puzzle/panoramic-electric-refuse-truck/eRefuseCab.webp",
+      "x": 0,
+      "y": 46,
+      "w": 505,
+      "h": 406
+    },
+    {
+      "id": "eRefuseBody",
+      "name": "流线压缩主车厢",
+      "file": "puzzle/panoramic-electric-refuse-truck/eRefuseBody.webp",
+      "x": 304,
+      "y": 0,
+      "w": 636,
+      "h": 340
+    },
+    {
+      "id": "eRefuseTailgate",
+      "name": "现代后装压实斗",
+      "file": "puzzle/panoramic-electric-refuse-truck/eRefuseTailgate.webp",
+      "x": 792,
+      "y": 14,
+      "w": 307,
+      "h": 373
+    }
+  ],
+  "layers": [
+    "eRefuseTailgate",
+    "eRefuseChassis",
+    "eRefuseBody",
+    "eRefuseCab"
+  ],
+  "intro": "eRefuseIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "sanitation"
+}
