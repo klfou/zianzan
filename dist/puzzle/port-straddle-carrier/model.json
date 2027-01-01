@@ -1,0 +1,54 @@
+{
+  "id": "port-straddle-carrier",
+  "name": "港口跨运车",
+  "width": 860,
+  "height": 772,
+  "parts": [
+    {
+      "id": "straddleBogies",
+      "name": "八轮行走底架",
+      "file": "puzzle/port-straddle-carrier/straddleBogies.webp",
+      "x": 0,
+      "y": 530,
+      "w": 860,
+      "h": 242
+    },
+    {
+      "id": "straddleFrame",
+      "name": "门字形主车架",
+      "file": "puzzle/port-straddle-carrier/straddleFrame.webp",
+      "x": 115,
+      "y": 6,
+      "w": 660,
+      "h": 612
+    },
+    {
+      "id": "straddleCab",
+      "name": "高空驾驶室",
+      "file": "puzzle/port-straddle-carrier/straddleCab.webp",
+      "x": 55,
+      "y": 0,
+      "w": 244,
+      "h": 221
+    },
+    {
+      "id": "straddleSpreader",
+      "name": "吊具与集装箱",
+      "file": "puzzle/port-straddle-carrier/straddleSpreader.webp",
+      "x": 388,
+      "y": 151,
+      "w": 281,
+      "h": 285
+    }
+  ],
+  "layers": [
+    "straddleBogies",
+    "straddleFrame",
+    "straddleSpreader",
+    "straddleCab"
+  ],
+  "intro": "straddleIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "special"
+}
