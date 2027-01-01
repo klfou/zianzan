@@ -1,0 +1,54 @@
+{
+  "id": "metro-rail-vacuum-train",
+  "name": "地铁轨道真空垃圾清扫列车",
+  "width": 1071,
+  "height": 488,
+  "parts": [
+    {
+      "id": "railVacChassis",
+      "name": "轨道底盘与吸刷",
+      "file": "puzzle/metro-rail-vacuum-train/railVacChassis.webp",
+      "x": 0,
+      "y": 286,
+      "w": 1068,
+      "h": 202
+    },
+    {
+      "id": "railVacCab",
+      "name": "列车车头",
+      "file": "puzzle/metro-rail-vacuum-train/railVacCab.webp",
+      "x": 36,
+      "y": 0,
+      "w": 452,
+      "h": 334
+    },
+    {
+      "id": "railVacCyclones",
+      "name": "双旋风集尘筒",
+      "file": "puzzle/metro-rail-vacuum-train/railVacCyclones.webp",
+      "x": 454,
+      "y": 62,
+      "w": 355,
+      "h": 338
+    },
+    {
+      "id": "railVacTurbine",
+      "name": "车尾动力厢",
+      "file": "puzzle/metro-rail-vacuum-train/railVacTurbine.webp",
+      "x": 720,
+      "y": 60,
+      "w": 351,
+      "h": 254
+    }
+  ],
+  "layers": [
+    "railVacChassis",
+    "railVacTurbine",
+    "railVacCyclones",
+    "railVacCab"
+  ],
+  "intro": "railVacIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "sanitation"
+}
