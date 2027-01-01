@@ -1,0 +1,54 @@
+{
+  "id": "transparent-packer-truck",
+  "name": "透明观察窗垃圾车",
+  "width": 1122,
+  "height": 570,
+  "parts": [
+    {
+      "id": "transPackChassis",
+      "name": "底盘与车轮",
+      "file": "puzzle/transparent-packer-truck/transPackChassis.webp",
+      "x": 14,
+      "y": 318,
+      "w": 1090,
+      "h": 252
+    },
+    {
+      "id": "transPackCab",
+      "name": "日式平头驾驶室",
+      "file": "puzzle/transparent-packer-truck/transPackCab.webp",
+      "x": 0,
+      "y": 52,
+      "w": 468,
+      "h": 408
+    },
+    {
+      "id": "transPackBody",
+      "name": "透明观察窗车厢",
+      "file": "puzzle/transparent-packer-truck/transPackBody.webp",
+      "x": 290,
+      "y": 0,
+      "w": 684,
+      "h": 366
+    },
+    {
+      "id": "transPackTail",
+      "name": "车尾压实投料斗",
+      "file": "puzzle/transparent-packer-truck/transPackTail.webp",
+      "x": 740,
+      "y": 16,
+      "w": 382,
+      "h": 371
+    }
+  ],
+  "layers": [
+    "transPackChassis",
+    "transPackTail",
+    "transPackBody",
+    "transPackCab"
+  ],
+  "intro": "transPackIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "sanitation"
+}
