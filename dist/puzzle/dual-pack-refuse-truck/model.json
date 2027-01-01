@@ -1,0 +1,54 @@
+{
+  "id": "dual-pack-refuse-truck",
+  "name": "双口分流垃圾车",
+  "width": 1026,
+  "height": 605,
+  "parts": [
+    {
+      "id": "dualPackChassis",
+      "name": "三轴底盘与车轮",
+      "file": "puzzle/dual-pack-refuse-truck/dualPackChassis.webp",
+      "x": 76,
+      "y": 346,
+      "w": 700,
+      "h": 259
+    },
+    {
+      "id": "dualPackCab",
+      "name": "低入口驾驶室",
+      "file": "puzzle/dual-pack-refuse-truck/dualPackCab.webp",
+      "x": 0,
+      "y": 136,
+      "w": 349,
+      "h": 314
+    },
+    {
+      "id": "dualPackBody",
+      "name": "双仓压缩车厢",
+      "file": "puzzle/dual-pack-refuse-truck/dualPackBody.webp",
+      "x": 168,
+      "y": 40,
+      "w": 414,
+      "h": 388
+    },
+    {
+      "id": "dualPackTailgate",
+      "name": "双口分流后斗",
+      "file": "puzzle/dual-pack-refuse-truck/dualPackTailgate.webp",
+      "x": 452,
+      "y": 0,
+      "w": 574,
+      "h": 471
+    }
+  ],
+  "layers": [
+    "dualPackChassis",
+    "dualPackCab",
+    "dualPackBody",
+    "dualPackTailgate"
+  ],
+  "intro": "dualPackIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "sanitation"
+}
