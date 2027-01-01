@@ -1,0 +1,54 @@
+{
+  "id": "curotto-can-refuse-truck",
+  "name": "袋鼠前斗垃圾车",
+  "width": 1181,
+  "height": 571,
+  "parts": [
+    {
+      "id": "curottoChassis",
+      "name": "三轴底盘与车轮",
+      "file": "puzzle/curotto-can-refuse-truck/curottoChassis.webp",
+      "x": 194,
+      "y": 362,
+      "w": 865,
+      "h": 209
+    },
+    {
+      "id": "curottoCab",
+      "name": "前装平头驾驶室",
+      "file": "puzzle/curotto-can-refuse-truck/curottoCab.webp",
+      "x": 192,
+      "y": 144,
+      "w": 355,
+      "h": 300
+    },
+    {
+      "id": "curottoBody",
+      "name": "大型压实车厢",
+      "file": "puzzle/curotto-can-refuse-truck/curottoBody.webp",
+      "x": 366,
+      "y": 0,
+      "w": 815,
+      "h": 404
+    },
+    {
+      "id": "curottoCan",
+      "name": "袋鼠前斗与抓桶臂",
+      "file": "puzzle/curotto-can-refuse-truck/curottoCan.webp",
+      "x": 0,
+      "y": 196,
+      "w": 682,
+      "h": 341
+    }
+  ],
+  "layers": [
+    "curottoChassis",
+    "curottoBody",
+    "curottoCab",
+    "curottoCan"
+  ],
+  "intro": "curottoIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "sanitation"
+}
