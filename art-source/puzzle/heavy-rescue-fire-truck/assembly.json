@@ -1,0 +1,64 @@
+{
+  "id": "heavy-rescue-fire-truck",
+  "name": "重型抢险救援消防车",
+  "width": 1061,
+  "height": 643,
+  "parts": [
+    {
+      "id": "rescueTruckChassis",
+      "name": "底盘与前置绞盘",
+      "file": "puzzle/heavy-rescue-fire-truck/rescueTruckChassis.webp",
+      "x": 0,
+      "y": 401,
+      "w": 1030,
+      "h": 242
+    },
+    {
+      "id": "rescueTruckCab",
+      "name": "双排救援驾驶室",
+      "file": "puzzle/heavy-rescue-fire-truck/rescueTruckCab.webp",
+      "x": 76,
+      "y": 232,
+      "w": 472,
+      "h": 273
+    },
+    {
+      "id": "rescueTruckBox",
+      "name": "卷帘器材厢",
+      "file": "puzzle/heavy-rescue-fire-truck/rescueTruckBox.webp",
+      "x": 462,
+      "y": 224,
+      "w": 390,
+      "h": 275
+    },
+    {
+      "id": "rescueTruckLight",
+      "name": "升降照明灯塔",
+      "file": "puzzle/heavy-rescue-fire-truck/rescueTruckLight.webp",
+      "x": 506,
+      "y": 0,
+      "w": 122,
+      "h": 280
+    },
+    {
+      "id": "rescueTruckCrane",
+      "name": "车尾折臂吊机",
+      "file": "puzzle/heavy-rescue-fire-truck/rescueTruckCrane.webp",
+      "x": 850,
+      "y": 140,
+      "w": 211,
+      "h": 321
+    }
+  ],
+  "layers": [
+    "rescueTruckChassis",
+    "rescueTruckBox",
+    "rescueTruckCab",
+    "rescueTruckLight",
+    "rescueTruckCrane"
+  ],
+  "intro": "rescueTruckIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "rescue"
+}
