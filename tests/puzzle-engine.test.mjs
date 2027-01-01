@@ -24,7 +24,7 @@ test("版本号在 app-version.txt、index.html、sw.js 与 config.mjs 之间完
 
 test("vehicles.json 保持精简，不含运行时无用的 voiceLines 且全部车辆具备合法分组和 model.json", () => {
   const validGroups = new Set(GROUPS.map((g) => g.id));
-  assert.equal(catalog.length, 139);
+  assert.equal(catalog.length, 140);
   for (let i = 0; i < catalog.length; i++) {
     const v = catalog[i];
     assert.equal(v.number, i + 1);

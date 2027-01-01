@@ -1,0 +1,54 @@
+{
+  "id": "mobile-eco-point-truck",
+  "name": "社区移动回收站车",
+  "width": 1067,
+  "height": 584,
+  "parts": [
+    {
+      "id": "ecoPointChassis",
+      "name": "底盘与登车踏板",
+      "file": "puzzle/mobile-eco-point-truck/ecoPointChassis.webp",
+      "x": 0,
+      "y": 340,
+      "w": 1050,
+      "h": 244
+    },
+    {
+      "id": "ecoPointCab",
+      "name": "环保车头",
+      "file": "puzzle/mobile-eco-point-truck/ecoPointCab.webp",
+      "x": 16,
+      "y": 72,
+      "w": 444,
+      "h": 435
+    },
+    {
+      "id": "ecoPointBody",
+      "name": "分类回收主车厢",
+      "file": "puzzle/mobile-eco-point-truck/ecoPointBody.webp",
+      "x": 266,
+      "y": 32,
+      "w": 758,
+      "h": 351
+    },
+    {
+      "id": "ecoPointCanopy",
+      "name": "太阳能展翼顶棚",
+      "file": "puzzle/mobile-eco-point-truck/ecoPointCanopy.webp",
+      "x": 496,
+      "y": 0,
+      "w": 571,
+      "h": 232
+    }
+  ],
+  "layers": [
+    "ecoPointChassis",
+    "ecoPointBody",
+    "ecoPointCab",
+    "ecoPointCanopy"
+  ],
+  "intro": "ecoPointIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "sanitation"
+}
