@@ -1,0 +1,64 @@
+{
+  "id": "hydro-vac-jetter-truck",
+  "name": "象鼻高压疏通吸污车",
+  "width": 1243,
+  "height": 680,
+  "parts": [
+    {
+      "id": "hydroVacChassis",
+      "name": "三轴重型底盘",
+      "file": "puzzle/hydro-vac-jetter-truck/hydroVacChassis.webp",
+      "x": 0,
+      "y": 408,
+      "w": 1225,
+      "h": 272
+    },
+    {
+      "id": "hydroVacCab",
+      "name": "作业车头",
+      "file": "puzzle/hydro-vac-jetter-truck/hydroVacCab.webp",
+      "x": 86,
+      "y": 154,
+      "w": 513,
+      "h": 393
+    },
+    {
+      "id": "hydroVacReel",
+      "name": "前置高压水带盘",
+      "file": "puzzle/hydro-vac-jetter-truck/hydroVacReel.webp",
+      "x": 14,
+      "y": 356,
+      "w": 193,
+      "h": 203
+    },
+    {
+      "id": "hydroVacTank",
+      "name": "真空集污大圆罐",
+      "file": "puzzle/hydro-vac-jetter-truck/hydroVacTank.webp",
+      "x": 578,
+      "y": 116,
+      "w": 665,
+      "h": 373
+    },
+    {
+      "id": "hydroVacBoom",
+      "name": "车顶大象鼻吸污臂",
+      "file": "puzzle/hydro-vac-jetter-truck/hydroVacBoom.webp",
+      "x": 96,
+      "y": 0,
+      "w": 644,
+      "h": 283
+    }
+  ],
+  "layers": [
+    "hydroVacChassis",
+    "hydroVacTank",
+    "hydroVacCab",
+    "hydroVacBoom",
+    "hydroVacReel"
+  ],
+  "intro": "hydroVacIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "sanitation"
+}
