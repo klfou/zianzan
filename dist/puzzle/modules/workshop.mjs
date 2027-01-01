@@ -2,9 +2,9 @@ import { GROUPS, asset, formatNum, groupId, icon, sceneClass } from "./config.mj
 import { isNearTarget, partAnchor, touchesSelectedPart } from "./hit-test.mjs";
 import { syncModelLayers } from "./layers.mjs";
 import { sfx, spawnConfetti, spawnSparks } from "./sfx.mjs";
+import * as storageMod from "./storage.mjs";
 import {
   completionFeedback,
-  pickPraiseVoice,
   progressKey,
   progressRaw,
   readTiming,
@@ -359,7 +359,10 @@ export function createWorkshop({ stage, getState, garage, displayMute, onSuppres
       try {
         lastPraise = sessionStorage.getItem("little-builders.last-praise");
       } catch {}
-      const clip = pickPraiseVoice(fb.voices, lastPraise);
+      const clip =
+        typeof storageMod.pickPraiseVoice === "function"
+          ? storageMod.pickPraiseVoice(fb.voices, lastPraise)
+          : fb.voice || "puzzleComplete";
       try {
         sessionStorage.setItem("little-builders.last-praise", clip);
       } catch {}

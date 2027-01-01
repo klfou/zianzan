@@ -94,6 +94,9 @@ const server = http.createServer((req, res) => {
     "Content-Length": stat.size,
     "Last-Modified": stat.mtime.toUTCString(),
   };
+  if ([".html", ".css", ".mjs", ".js", ".json", ".webmanifest"].includes(ext)) {
+    headers["Cache-Control"] = "no-store";
+  }
   if (ext === ".wav") headers["Accept-Ranges"] = "bytes";
   res.writeHead(200, headers);
   if (req.method === "HEAD") {
