@@ -1,0 +1,54 @@
+{
+  "id": "side-trough-recycling-truck",
+  "name": "侧升槽分拣回收车",
+  "width": 1069,
+  "height": 554,
+  "parts": [
+    {
+      "id": "sideTroughChassis",
+      "name": "底盘与车轮",
+      "file": "puzzle/side-trough-recycling-truck/sideTroughChassis.webp",
+      "x": 0,
+      "y": 326,
+      "w": 1011,
+      "h": 228
+    },
+    {
+      "id": "sideTroughCab",
+      "name": "斜鼻驾驶室",
+      "file": "puzzle/side-trough-recycling-truck/sideTroughCab.webp",
+      "x": 14,
+      "y": 104,
+      "w": 504,
+      "h": 379
+    },
+    {
+      "id": "sideTroughBody",
+      "name": "多格分拣车厢",
+      "file": "puzzle/side-trough-recycling-truck/sideTroughBody.webp",
+      "x": 318,
+      "y": 40,
+      "w": 751,
+      "h": 336
+    },
+    {
+      "id": "sideTroughLift",
+      "name": "侧升投料槽",
+      "file": "puzzle/side-trough-recycling-truck/sideTroughLift.webp",
+      "x": 518,
+      "y": 0,
+      "w": 334,
+      "h": 398
+    }
+  ],
+  "layers": [
+    "sideTroughChassis",
+    "sideTroughBody",
+    "sideTroughCab",
+    "sideTroughLift"
+  ],
+  "intro": "sideTroughIntro",
+  "uniformTargets": true,
+  "grounded": true,
+  "group": "sanitation"
+}
