@@ -14,13 +14,13 @@
       "h": 202
     },
     {
-      "id": "railVacCab",
-      "name": "列车车头",
-      "file": "puzzle/metro-rail-vacuum-train/railVacCab.webp",
-      "x": 36,
-      "y": 0,
-      "w": 452,
-      "h": 334
+      "id": "railVacTurbine",
+      "name": "车尾动力厢",
+      "file": "puzzle/metro-rail-vacuum-train/railVacTurbine.webp",
+      "x": 720,
+      "y": 60,
+      "w": 351,
+      "h": 254
     },
     {
       "id": "railVacCyclones",
@@ -32,13 +32,13 @@
       "h": 338
     },
     {
-      "id": "railVacTurbine",
-      "name": "车尾动力厢",
-      "file": "puzzle/metro-rail-vacuum-train/railVacTurbine.webp",
-      "x": 720,
-      "y": 60,
-      "w": 351,
-      "h": 254
+      "id": "railVacCab",
+      "name": "列车车头",
+      "file": "puzzle/metro-rail-vacuum-train/railVacCab.webp",
+      "x": 36,
+      "y": 0,
+      "w": 452,
+      "h": 334
     }
   ],
   "layers": [
@@ -48,7 +48,6 @@
     "railVacCab"
   ],
   "intro": "railVacIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "sanitation"
 }

@@ -47,7 +47,11 @@
       "x": 96,
       "y": 0,
       "w": 644,
-      "h": 283
+      "h": 283,
+      "anchor": [
+        0.545,
+        0.403
+      ]
     }
   ],
   "layers": [
@@ -58,7 +62,6 @@
     "hydroVacReel"
   ],
   "intro": "hydroVacIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "sanitation"
 }

@@ -5,15 +5,6 @@
   "height": 528,
   "parts": [
     {
-      "id": "railWashCab",
-      "name": "车头",
-      "file": "puzzle/guardrail-wash-truck/railWashCab.webp",
-      "x": 0,
-      "y": 22,
-      "w": 447,
-      "h": 497
-    },
-    {
       "id": "railWashBody",
       "name": "水箱车身",
       "file": "puzzle/guardrail-wash-truck/railWashBody.webp",
@@ -23,13 +14,13 @@
       "h": 428
     },
     {
-      "id": "railWashArm",
-      "name": "伸缩臂",
-      "file": "puzzle/guardrail-wash-truck/railWashArm.webp",
-      "x": 450,
-      "y": 9,
-      "w": 343,
-      "h": 301
+      "id": "railWashCab",
+      "name": "车头",
+      "file": "puzzle/guardrail-wash-truck/railWashCab.webp",
+      "x": 0,
+      "y": 22,
+      "w": 447,
+      "h": 497
     },
     {
       "id": "railWashRollers",
@@ -38,7 +29,20 @@
       "x": 598,
       "y": 209,
       "w": 305,
-      "h": 319
+      "h": 319,
+      "anchor": [
+        0.459,
+        0.489
+      ]
+    },
+    {
+      "id": "railWashArm",
+      "name": "伸缩臂",
+      "file": "puzzle/guardrail-wash-truck/railWashArm.webp",
+      "x": 450,
+      "y": 9,
+      "w": 343,
+      "h": 301
     }
   ],
   "layers": [
@@ -48,15 +52,5 @@
     "railWashArm"
   ],
   "intro": "railWashIntro",
-  "uniformTargets": true,
-  "foregroundTargets": {
-    "railWashRollers": [
-      "railWashBody",
-      "railWashArm"
-    ],
-    "railWashArm": [
-      "railWashBody"
-    ]
-  },
   "group": "sanitation"
 }

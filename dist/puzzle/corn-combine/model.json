@@ -48,7 +48,6 @@
     "cornHarvAuger"
   ],
   "intro": "cornHarvIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "farm"
 }

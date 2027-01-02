@@ -14,15 +14,6 @@
       "h": 244
     },
     {
-      "id": "ecoPointCab",
-      "name": "环保车头",
-      "file": "puzzle/mobile-eco-point-truck/ecoPointCab.webp",
-      "x": 16,
-      "y": 72,
-      "w": 444,
-      "h": 435
-    },
-    {
       "id": "ecoPointBody",
       "name": "分类回收主车厢",
       "file": "puzzle/mobile-eco-point-truck/ecoPointBody.webp",
@@ -30,6 +21,15 @@
       "y": 32,
       "w": 758,
       "h": 351
+    },
+    {
+      "id": "ecoPointCab",
+      "name": "环保车头",
+      "file": "puzzle/mobile-eco-point-truck/ecoPointCab.webp",
+      "x": 16,
+      "y": 72,
+      "w": 444,
+      "h": 435
     },
     {
       "id": "ecoPointCanopy",
@@ -48,7 +48,6 @@
     "ecoPointCanopy"
   ],
   "intro": "ecoPointIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "sanitation"
 }

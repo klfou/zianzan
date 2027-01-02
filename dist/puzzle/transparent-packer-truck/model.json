@@ -14,13 +14,13 @@
       "h": 252
     },
     {
-      "id": "transPackCab",
-      "name": "日式平头驾驶室",
-      "file": "puzzle/transparent-packer-truck/transPackCab.webp",
-      "x": 0,
-      "y": 52,
-      "w": 468,
-      "h": 408
+      "id": "transPackTail",
+      "name": "车尾压实投料斗",
+      "file": "puzzle/transparent-packer-truck/transPackTail.webp",
+      "x": 740,
+      "y": 16,
+      "w": 382,
+      "h": 371
     },
     {
       "id": "transPackBody",
@@ -32,13 +32,13 @@
       "h": 366
     },
     {
-      "id": "transPackTail",
-      "name": "车尾压实投料斗",
-      "file": "puzzle/transparent-packer-truck/transPackTail.webp",
-      "x": 740,
-      "y": 16,
-      "w": 382,
-      "h": 371
+      "id": "transPackCab",
+      "name": "日式平头驾驶室",
+      "file": "puzzle/transparent-packer-truck/transPackCab.webp",
+      "x": 0,
+      "y": 52,
+      "w": 468,
+      "h": 408
     }
   ],
   "layers": [
@@ -48,7 +48,6 @@
     "transPackCab"
   ],
   "intro": "transPackIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "sanitation"
 }

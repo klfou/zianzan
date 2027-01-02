@@ -5,15 +5,6 @@
   "height": 573,
   "parts": [
     {
-      "id": "scrapMagnetCab",
-      "name": "车头",
-      "file": "puzzle/scrap-magnet-truck/scrapMagnetCab.webp",
-      "x": 0,
-      "y": 113,
-      "w": 450,
-      "h": 428
-    },
-    {
       "id": "scrapMagnetChassis",
       "name": "底盘",
       "file": "puzzle/scrap-magnet-truck/scrapMagnetChassis.webp",
@@ -29,7 +20,20 @@
       "x": 441,
       "y": 0,
       "w": 785,
-      "h": 377
+      "h": 377,
+      "anchor": [
+        0.414,
+        0.393
+      ]
+    },
+    {
+      "id": "scrapMagnetCab",
+      "name": "车头",
+      "file": "puzzle/scrap-magnet-truck/scrapMagnetCab.webp",
+      "x": 0,
+      "y": 113,
+      "w": 450,
+      "h": 428
     },
     {
       "id": "scrapMagnetDisc",
@@ -48,17 +52,5 @@
     "scrapMagnetDisc"
   ],
   "intro": "scrapMagnetIntro",
-  "uniformTargets": true,
-  "foregroundTargets": {
-    "scrapMagnetCab": [
-      "scrapMagnetChassis"
-    ],
-    "scrapMagnetBoom": [
-      "scrapMagnetChassis"
-    ],
-    "scrapMagnetDisc": [
-      "scrapMagnetBoom"
-    ]
-  },
   "group": "sanitation"
 }

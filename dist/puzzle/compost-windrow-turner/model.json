@@ -5,13 +5,13 @@
   "height": 674,
   "parts": [
     {
-      "id": "compostTurnCab",
-      "name": "驾驶舱",
-      "file": "puzzle/compost-windrow-turner/compostTurnCab.webp",
-      "x": 132,
-      "y": 8,
-      "w": 244,
-      "h": 249
+      "id": "compostTurnLeft",
+      "name": "左履带",
+      "file": "puzzle/compost-windrow-turner/compostTurnLeft.webp",
+      "x": 0,
+      "y": 487,
+      "w": 312,
+      "h": 166
     },
     {
       "id": "compostTurnFrame",
@@ -23,22 +23,13 @@
       "h": 501
     },
     {
-      "id": "compostTurnLeft",
-      "name": "左履带",
-      "file": "puzzle/compost-windrow-turner/compostTurnLeft.webp",
-      "x": 0,
-      "y": 487,
-      "w": 312,
-      "h": 166
-    },
-    {
-      "id": "compostTurnRight",
-      "name": "右履带",
-      "file": "puzzle/compost-windrow-turner/compostTurnRight.webp",
-      "x": 650,
-      "y": 500,
-      "w": 323,
-      "h": 174
+      "id": "compostTurnCab",
+      "name": "驾驶舱",
+      "file": "puzzle/compost-windrow-turner/compostTurnCab.webp",
+      "x": 132,
+      "y": 8,
+      "w": 244,
+      "h": 249
     },
     {
       "id": "compostTurnRotor",
@@ -48,6 +39,15 @@
       "y": 402,
       "w": 443,
       "h": 122
+    },
+    {
+      "id": "compostTurnRight",
+      "name": "右履带",
+      "file": "puzzle/compost-windrow-turner/compostTurnRight.webp",
+      "x": 650,
+      "y": 500,
+      "w": 323,
+      "h": 174
     }
   ],
   "layers": [
@@ -58,17 +58,5 @@
     "compostTurnRight"
   ],
   "intro": "compostTurnIntro",
-  "uniformTargets": true,
-  "interiorTargets": {
-    "compostTurnFrame": "compostTurnLeft",
-    "compostTurnRight": "compostTurnFrame",
-    "compostTurnCab": "compostTurnFrame",
-    "compostTurnRotor": "compostTurnFrame"
-  },
-  "foregroundTargets": {
-    "compostTurnLeft": [
-      "compostTurnFrame"
-    ]
-  },
   "group": "sanitation"
 }

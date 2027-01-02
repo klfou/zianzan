@@ -202,7 +202,7 @@ export function createGarage({ stage, getState, displayMute }) {
             : `${total} 块零件`;
         const isSpeaking = activeClip === v.intro;
         const isRecent = lastVisitedId === v.id;
-        const isTall = v.id === "rotary-piling-rig" || v.width / v.height < 0.85;
+        const isTall = v.width / v.height < 0.85;
 
         return `<article class="v-card${done ? " is-done" : wip ? " is-wip" : ""}${isRecent ? " is-recent" : ""}${isTall ? " is-tall" : ""}" data-vid="${v.id}" data-group="${grp.id}">
           <a class="v-card-link" href="${vehicleLink(v)}" aria-label="${v.name}，编号 ${v.number}，${statusText}">

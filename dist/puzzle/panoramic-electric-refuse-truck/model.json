@@ -14,13 +14,13 @@
       "h": 233
     },
     {
-      "id": "eRefuseCab",
-      "name": "全景玻璃门低舱车头",
-      "file": "puzzle/panoramic-electric-refuse-truck/eRefuseCab.webp",
-      "x": 0,
-      "y": 46,
-      "w": 505,
-      "h": 406
+      "id": "eRefuseTailgate",
+      "name": "现代后装压实斗",
+      "file": "puzzle/panoramic-electric-refuse-truck/eRefuseTailgate.webp",
+      "x": 792,
+      "y": 14,
+      "w": 307,
+      "h": 373
     },
     {
       "id": "eRefuseBody",
@@ -32,13 +32,13 @@
       "h": 340
     },
     {
-      "id": "eRefuseTailgate",
-      "name": "现代后装压实斗",
-      "file": "puzzle/panoramic-electric-refuse-truck/eRefuseTailgate.webp",
-      "x": 792,
-      "y": 14,
-      "w": 307,
-      "h": 373
+      "id": "eRefuseCab",
+      "name": "全景玻璃门低舱车头",
+      "file": "puzzle/panoramic-electric-refuse-truck/eRefuseCab.webp",
+      "x": 0,
+      "y": 46,
+      "w": 505,
+      "h": 406
     }
   ],
   "layers": [
@@ -48,7 +48,6 @@
     "eRefuseCab"
   ],
   "intro": "eRefuseIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "sanitation"
 }

@@ -92,13 +92,6 @@ function buildCatalog(newVersion) {
       if (!fs.existsSync(assetPath)) throw new Error(`Missing part asset for ${id}: ${assetPath}`);
     }
 
-    for (const extraField of ["guide", "completedView"]) {
-      if (card[extraField]) {
-        const extraPath = path.join(DIST, card[extraField]);
-        if (!fs.existsSync(extraPath)) throw new Error(`Missing ${extraField} for ${id}: ${extraPath}`);
-      }
-    }
-
     const clips = [card.intro, ...card.parts.map((p) => p.id)];
     for (const clip of clips) {
       const wav = path.join(AUDIO, `${clip}.wav`);

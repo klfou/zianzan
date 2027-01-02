@@ -14,15 +14,6 @@
       "h": 228
     },
     {
-      "id": "sideTroughCab",
-      "name": "斜鼻驾驶室",
-      "file": "puzzle/side-trough-recycling-truck/sideTroughCab.webp",
-      "x": 14,
-      "y": 104,
-      "w": 504,
-      "h": 379
-    },
-    {
       "id": "sideTroughBody",
       "name": "多格分拣车厢",
       "file": "puzzle/side-trough-recycling-truck/sideTroughBody.webp",
@@ -32,13 +23,26 @@
       "h": 336
     },
     {
+      "id": "sideTroughCab",
+      "name": "斜鼻驾驶室",
+      "file": "puzzle/side-trough-recycling-truck/sideTroughCab.webp",
+      "x": 14,
+      "y": 104,
+      "w": 504,
+      "h": 379
+    },
+    {
       "id": "sideTroughLift",
       "name": "侧升投料槽",
       "file": "puzzle/side-trough-recycling-truck/sideTroughLift.webp",
       "x": 518,
       "y": 0,
       "w": 334,
-      "h": 398
+      "h": 398,
+      "anchor": [
+        0.5,
+        0.543
+      ]
     }
   ],
   "layers": [
@@ -48,7 +52,6 @@
     "sideTroughLift"
   ],
   "intro": "sideTroughIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "sanitation"
 }

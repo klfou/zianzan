@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { APP_VERSION, groupId } from "../../dist/puzzle/modules/config.mjs";
+import { computeTargetLayerStates, getActiveStepId } from "../../dist/puzzle/modules/layers.mjs";
 
 export const loadDist = (rel) => readFileSync(new URL("../../dist/" + rel, import.meta.url));
 export const loadRoot = (rel) => readFileSync(new URL("../../" + rel, import.meta.url));
@@ -53,10 +54,39 @@ export function assertProjectVoiceLines(model, { minLength = 1 } = {}) {
     assert.equal(typeof voiceLines[id], "string", `Missing script in scripts/voice-lines.json: ${id}`);
     assert.ok(voiceLines[id].length >= minLength, `Script too short for ${id}`);
     const wav = loadDist(`puzzle/audio/${id}.wav`);
-    assert.equal(wav.subarray(8, 16).toString(), "WAVEfmt ");
+    assert.equal(wav.subarray(8, 16).toString(), "WAVEfmt ", `${id}.wav must be WAV`);
     assert.deepEqual(
       [wav.readUInt16LE(20), wav.readUInt16LE(22), wav.readUInt32LE(24), wav.readUInt16LE(34)],
-      [1, 1, 24000, 16]
+      [1, 1, 24000, 16],
+      `${id}.wav must be 24 kHz 16-bit mono PCM`
     );
+  }
+}
+
+export function assertStepSequenceContract(model) {
+  assert.equal(model.foregroundTargets, undefined, `${model.id} must not use legacy foregroundTargets`);
+  assert.equal(model.interiorTargets, undefined, `${model.id} must not use legacy interiorTargets`);
+  const placed = new Set();
+  for (let i = 0; i < model.parts.length; i++) {
+    const active = model.parts[i].id;
+    assert.equal(getActiveStepId(model, placed), active);
+    const state = computeTargetLayerStates(model, placed);
+    assert.equal(state.activeStepId, active);
+    assert.equal(state.targets.get(active)?.isCurrent, true);
+    for (let j = i + 1; j < model.parts.length; j++) {
+      assert.equal(state.targets.get(model.parts[j].id)?.isFuture, true);
+    }
+    if (model.foreground) {
+      const expectedFront =
+        placed.has(model.foreground.part) && placed.has(model.foreground.withPart);
+      assert.equal(state.showFront, expectedFront);
+    }
+    placed.add(active);
+  }
+  assert.equal(getActiveStepId(model, placed), null);
+  const doneState = computeTargetLayerStates(model, placed);
+  assert.equal(doneState.targets.size, 0);
+  if (model.foreground) {
+    assert.equal(doneState.showFront, true);
   }
 }

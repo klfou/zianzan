@@ -5,15 +5,6 @@
   "height": 606,
   "parts": [
     {
-      "id": "magRoadCab",
-      "name": "车头",
-      "file": "puzzle/magnetic-road-sweeper/magRoadCab.webp",
-      "x": 44,
-      "y": 0,
-      "w": 487,
-      "h": 606
-    },
-    {
       "id": "magRoadRear",
       "name": "后收集斗",
       "file": "puzzle/magnetic-road-sweeper/magRoadRear.webp",
@@ -21,6 +12,15 @@
       "y": 175,
       "w": 562,
       "h": 412
+    },
+    {
+      "id": "magRoadCab",
+      "name": "车头",
+      "file": "puzzle/magnetic-road-sweeper/magRoadCab.webp",
+      "x": 44,
+      "y": 0,
+      "w": 487,
+      "h": 606
     },
     {
       "id": "magRoadDrum",

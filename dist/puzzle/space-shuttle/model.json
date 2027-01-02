@@ -5,15 +5,6 @@
   "height": 1100,
   "parts": [
     {
-      "id": "shuttleOrbTank",
-      "name": "外挂燃料箱",
-      "file": "puzzle/space-shuttle/shuttleOrbTank.webp",
-      "x": 166,
-      "y": 0,
-      "w": 324,
-      "h": 1100
-    },
-    {
       "id": "shuttleOrbLeft",
       "name": "左助推器",
       "file": "puzzle/space-shuttle/shuttleOrbLeft.webp",
@@ -32,6 +23,15 @@
       "h": 928
     },
     {
+      "id": "shuttleOrbTank",
+      "name": "外挂燃料箱",
+      "file": "puzzle/space-shuttle/shuttleOrbTank.webp",
+      "x": 166,
+      "y": 0,
+      "w": 324,
+      "h": 1100
+    },
+    {
       "id": "shuttleOrbOrbiter",
       "name": "轨道器",
       "file": "puzzle/space-shuttle/shuttleOrbOrbiter.webp",
@@ -48,15 +48,6 @@
     "shuttleOrbOrbiter"
   ],
   "intro": "shuttleOrbIntro",
-  "uniformTargets": true,
-  "foregroundTargets": {
-    "shuttleOrbTank": [
-      "shuttleOrbOrbiter"
-    ],
-    "shuttleOrbOrbiter": [
-      "shuttleOrbTank"
-    ]
-  },
   "group": "special",
   "scene": "space"
 }

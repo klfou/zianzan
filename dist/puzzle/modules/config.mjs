@@ -1,27 +1,18 @@
-export const APP_VERSION = "app-showroom-139";
+export const APP_VERSION = "app-step-141";
 export const AUDIO_VERSION = "natural-ref1-range";
-export const PAGE_SIZE = 6;
 
 export const GROUPS = [
-  { id: "construction", name: "工程车辆", short: "工程", slogan: "挖土修路大力士", icon: "catBuild", tabColor: "#dba35a", tabInk: "#432c16" },
-  { id: "farm", name: "农用车辆", short: "农用", slogan: "丰收田野好帮手", icon: "catFarm", tabColor: "#a8be80", tabInk: "#36421f" },
-  { id: "sanitation", name: "环卫车辆", short: "环卫", slogan: "城市洁净小卫士", icon: "catClean", tabColor: "#74ada0", tabInk: "#1d4039" },
-  { id: "transport", name: "运输车辆", short: "运输", slogan: "翻山越岭运货忙", icon: "catTruck", tabColor: "#e6c667", tabInk: "#4a3712" },
-  { id: "special", name: "特种车辆", short: "特种", slogan: "上天入地本领大", icon: "catRocket", tabColor: "#a58eb8", tabInk: "#362547" },
-  { id: "rescue", name: "消防救援", short: "消防", slogan: "英勇出动守平安", icon: "catFlame", tabColor: "#d57b6e", tabInk: "#4d1e18" },
-  { id: "marine", name: "特种船舶", unit: "艘", short: "船舶", slogan: "乘风破浪探深海", icon: "catShip", tabColor: "#2d6f8e", tabInk: "#fffdf8" },
+  { id: "construction", name: "工程车辆", short: "工程", icon: "catBuild" },
+  { id: "farm", name: "农用车辆", short: "农用", icon: "catFarm" },
+  { id: "sanitation", name: "环卫车辆", short: "环卫", icon: "catClean" },
+  { id: "transport", name: "运输车辆", short: "运输", icon: "catTruck" },
+  { id: "special", name: "特种车辆", short: "特种", icon: "catRocket" },
+  { id: "rescue", name: "消防救援", short: "消防", icon: "catFlame" },
+  { id: "marine", name: "特种船舶", short: "船舶", icon: "catShip" },
 ];
 
 export const VEHICLE_REDIRECTS = {
   "side-load-refuse-truck": "sealed-refuse-tipper",
-};
-
-const GROUP_SCENES = {
-  farm: " scene-farm",
-  sanitation: " scene-city",
-  transport: " scene-road",
-  rescue: " scene-rescue",
-  construction: " scene-site",
 };
 
 export function groupId(vehicle) {
@@ -29,8 +20,7 @@ export function groupId(vehicle) {
 }
 
 export function sceneClass(vehicle) {
-  if (vehicle?.scene) return " scene-" + vehicle.scene;
-  return GROUP_SCENES[groupId(vehicle)] || " scene-sky";
+  return vehicle?.scene ? " scene-" + vehicle.scene : "";
 }
 
 export const asset = (file) => new URL("../../" + file, import.meta.url).href;

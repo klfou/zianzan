@@ -5,6 +5,24 @@
   "height": 719,
   "parts": [
     {
+      "id": "roadheadTracks",
+      "name": "履带底盘",
+      "file": "puzzle/crawler-roadheader/roadheadTracks.webp",
+      "x": 932,
+      "y": 471,
+      "w": 802,
+      "h": 248
+    },
+    {
+      "id": "roadheadBody",
+      "name": "机身和操作台",
+      "file": "puzzle/crawler-roadheader/roadheadBody.webp",
+      "x": 946,
+      "y": 152,
+      "w": 763,
+      "h": 343
+    },
+    {
       "id": "roadheadCutter",
       "name": "截割头",
       "file": "puzzle/crawler-roadheader/roadheadCutter.webp",
@@ -30,24 +48,6 @@
       "y": 398,
       "w": 815,
       "h": 314
-    },
-    {
-      "id": "roadheadBody",
-      "name": "机身和操作台",
-      "file": "puzzle/crawler-roadheader/roadheadBody.webp",
-      "x": 946,
-      "y": 152,
-      "w": 763,
-      "h": 343
-    },
-    {
-      "id": "roadheadTracks",
-      "name": "履带底盘",
-      "file": "puzzle/crawler-roadheader/roadheadTracks.webp",
-      "x": 932,
-      "y": 471,
-      "w": 802,
-      "h": 248
     }
   ],
   "layers": [

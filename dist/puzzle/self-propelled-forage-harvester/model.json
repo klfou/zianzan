@@ -3,15 +3,6 @@
   "height": 682,
   "parts": [
     {
-      "id": "forageCab",
-      "name": "车头",
-      "file": "puzzle/self-propelled-forage-harvester/forageCab.webp",
-      "x": 283,
-      "y": 122,
-      "w": 513,
-      "h": 542
-    },
-    {
       "id": "forageRear",
       "name": "后车身",
       "file": "puzzle/self-propelled-forage-harvester/forageRear.webp",
@@ -19,6 +10,15 @@
       "y": 288,
       "w": 519,
       "h": 339
+    },
+    {
+      "id": "forageCab",
+      "name": "车头",
+      "file": "puzzle/self-propelled-forage-harvester/forageCab.webp",
+      "x": 283,
+      "y": 122,
+      "w": 513,
+      "h": 542
     },
     {
       "id": "forageHeader",
@@ -36,7 +36,11 @@
       "x": 690,
       "y": 0,
       "w": 424,
-      "h": 313
+      "h": 313,
+      "anchor": [
+        0.309,
+        0.415
+      ]
     }
   ],
   "layers": [
@@ -45,26 +49,9 @@
     "forageHeader",
     "forageSpout"
   ],
-  "foregroundTargets": {
-    "forageCab": [
-      "forageHeader",
-      "forageRear"
-    ],
-    "forageRear": [
-      "forageCab",
-      "forageSpout"
-    ],
-    "forageHeader": [
-      "forageCab"
-    ],
-    "forageSpout": [
-      "forageRear"
-    ]
-  },
   "id": "self-propelled-forage-harvester",
   "name": "自走式青贮收获机",
   "intro": "forageIntro",
   "grounded": true,
-  "uniformTargets": true,
   "group": "farm"
 }

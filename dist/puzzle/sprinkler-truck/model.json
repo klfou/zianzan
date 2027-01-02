@@ -11,7 +11,11 @@
       "x": 5,
       "y": 38,
       "w": 905,
-      "h": 342
+      "h": 342,
+      "anchor": [
+        0.502,
+        0.573
+      ]
     },
     {
       "id": "sprinklerTank",
@@ -48,6 +52,5 @@
     "sprinklerJets"
   ],
   "intro": "sprinklerWashIntro",
-  "completedView": "puzzle/sprinkler-truck/washing.webp",
   "group": "sanitation"
 }

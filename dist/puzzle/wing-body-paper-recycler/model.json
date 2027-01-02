@@ -5,15 +5,6 @@
   "height": 613,
   "parts": [
     {
-      "id": "paperWingCab",
-      "name": "车头",
-      "file": "puzzle/wing-body-paper-recycler/paperWingCab.webp",
-      "x": 0,
-      "y": 158,
-      "w": 379,
-      "h": 455
-    },
-    {
       "id": "paperWingBody",
       "name": "车厢",
       "file": "puzzle/wing-body-paper-recycler/paperWingBody.webp",
@@ -23,13 +14,13 @@
       "h": 417
     },
     {
-      "id": "paperWingDoor",
-      "name": "飞翼车厢盖",
-      "file": "puzzle/wing-body-paper-recycler/paperWingDoor.webp",
-      "x": 376,
-      "y": 8,
-      "w": 836,
-      "h": 355
+      "id": "paperWingCab",
+      "name": "车头",
+      "file": "puzzle/wing-body-paper-recycler/paperWingCab.webp",
+      "x": 0,
+      "y": 158,
+      "w": 379,
+      "h": 455
     },
     {
       "id": "paperWingBigBox",
@@ -48,6 +39,15 @@
       "y": 287,
       "w": 202,
       "h": 133
+    },
+    {
+      "id": "paperWingDoor",
+      "name": "飞翼车厢盖",
+      "file": "puzzle/wing-body-paper-recycler/paperWingDoor.webp",
+      "x": 376,
+      "y": 8,
+      "w": 836,
+      "h": 355
     }
   ],
   "layers": [
@@ -58,10 +58,5 @@
     "paperWingDoor"
   ],
   "intro": "paperWingIntro",
-  "uniformTargets": true,
-  "interiorTargets": {
-    "paperWingBigBox": "paperWingBody",
-    "paperWingSmallBox": "paperWingBody"
-  },
   "group": "sanitation"
 }

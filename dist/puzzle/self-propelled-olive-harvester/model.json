@@ -3,15 +3,6 @@
   "height": 619,
   "parts": [
     {
-      "id": "oliveCab",
-      "name": "驾驶舱",
-      "file": "puzzle/self-propelled-olive-harvester/oliveCab.webp",
-      "x": 693,
-      "y": 0,
-      "w": 379,
-      "h": 401
-    },
-    {
       "id": "oliveBase",
       "name": "底盘",
       "file": "puzzle/self-propelled-olive-harvester/oliveBase.webp",
@@ -21,13 +12,13 @@
       "h": 389
     },
     {
-      "id": "oliveArm",
-      "name": "振动夹臂",
-      "file": "puzzle/self-propelled-olive-harvester/oliveArm.webp",
-      "x": 251,
-      "y": 208,
-      "w": 526,
-      "h": 252
+      "id": "oliveCab",
+      "name": "驾驶舱",
+      "file": "puzzle/self-propelled-olive-harvester/oliveCab.webp",
+      "x": 693,
+      "y": 0,
+      "w": 379,
+      "h": 401
     },
     {
       "id": "oliveUmbrella",
@@ -37,6 +28,19 @@
       "y": 273,
       "w": 772,
       "h": 346
+    },
+    {
+      "id": "oliveArm",
+      "name": "振动夹臂",
+      "file": "puzzle/self-propelled-olive-harvester/oliveArm.webp",
+      "x": 251,
+      "y": 208,
+      "w": 526,
+      "h": 252,
+      "anchor": [
+        0.483,
+        0.433
+      ]
     }
   ],
   "layers": [
@@ -45,30 +49,9 @@
     "oliveUmbrella",
     "oliveArm"
   ],
-  "foregroundTargets": {
-    "oliveCab": [
-      "oliveBase",
-      "oliveArm"
-    ],
-    "oliveBase": [
-      "oliveCab",
-      "oliveUmbrella",
-      "oliveArm"
-    ],
-    "oliveUmbrella": [
-      "oliveBase",
-      "oliveArm"
-    ],
-    "oliveArm": [
-      "oliveUmbrella",
-      "oliveBase",
-      "oliveCab"
-    ]
-  },
   "id": "self-propelled-olive-harvester",
   "name": "自走式橄榄采收机",
   "intro": "oliveIntro",
   "grounded": true,
-  "uniformTargets": true,
   "group": "farm"
 }

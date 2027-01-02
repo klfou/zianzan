@@ -48,6 +48,5 @@
     "fireboatRescue"
   ],
   "intro": "fireboatIntro",
-  "uniformTargets": true,
   "group": "marine"
 }

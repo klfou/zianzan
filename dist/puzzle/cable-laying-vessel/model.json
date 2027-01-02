@@ -35,10 +35,10 @@
       "id": "cableShipStern",
       "name": "船尾布缆装置",
       "file": "puzzle/cable-laying-vessel/cableShipStern.webp",
-      "x": 952,
+      "x": 844,
       "y": 140,
-      "w": 265,
-      "h": 188
+      "w": 388,
+      "h": 238
     }
   ],
   "layers": [
@@ -48,8 +48,6 @@
     "cableShipStern"
   ],
   "intro": "cableShipIntro",
-  "uniformTargets": true,
-  "guide": "puzzle/cable-laying-vessel/guide.webp",
   "group": "marine",
   "scene": "cable"
 }

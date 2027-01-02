@@ -11,7 +11,11 @@
       "x": 380,
       "y": 312,
       "w": 631,
-      "h": 252
+      "h": 252,
+      "anchor": [
+        0.448,
+        0.5
+      ]
     },
     {
       "id": "coldMillDrum",
@@ -23,15 +27,6 @@
       "h": 133
     },
     {
-      "id": "coldMillBody",
-      "name": "机身与驾驶台",
-      "file": "puzzle/cold-milling-machine/coldMillBody.webp",
-      "x": 447,
-      "y": 8,
-      "w": 576,
-      "h": 383
-    },
-    {
       "id": "coldMillConveyor",
       "name": "前伸出料输送带",
       "file": "puzzle/cold-milling-machine/coldMillConveyor.webp",
@@ -39,6 +34,15 @@
       "y": 0,
       "w": 523,
       "h": 379
+    },
+    {
+      "id": "coldMillBody",
+      "name": "机身与驾驶台",
+      "file": "puzzle/cold-milling-machine/coldMillBody.webp",
+      "x": 447,
+      "y": 8,
+      "w": 576,
+      "h": 383
     }
   ],
   "layers": [
@@ -48,7 +52,6 @@
     "coldMillBody"
   ],
   "intro": "coldMillIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "construction"
 }

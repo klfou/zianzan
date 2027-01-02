@@ -29,7 +29,11 @@
       "x": 0,
       "y": 292,
       "w": 719,
-      "h": 442
+      "h": 442,
+      "anchor": [
+        0.435,
+        0.477
+      ]
     },
     {
       "id": "surfaceMineDrum",
@@ -56,15 +60,6 @@
       0,
       0,
       39
-    ]
-  },
-  "uniformTargets": true,
-  "foregroundTargets": {
-    "surfaceMineYoke": [
-      "surfaceMineDrum"
-    ],
-    "surfaceMineDrum": [
-      "surfaceMineYoke"
     ]
   },
   "group": "construction"

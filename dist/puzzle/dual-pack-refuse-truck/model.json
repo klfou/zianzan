@@ -48,7 +48,6 @@
     "dualPackTailgate"
   ],
   "intro": "dualPackIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "sanitation"
 }

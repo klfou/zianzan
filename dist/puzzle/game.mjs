@@ -107,7 +107,7 @@ document.addEventListener("keydown", (e) => {
     }
     return;
   }
-  if (stage.classList.contains("workshop") && !stage.querySelector(".model-guide:not([hidden])")) {
+  if (stage.classList.contains("workshop")) {
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
       const target = stage.querySelector(
         e.key === "ArrowRight" ? ".vehicle-nav [rel=next]" : ".vehicle-nav .nav-prev"
@@ -118,11 +118,6 @@ document.addEventListener("keydown", (e) => {
       }
     }
   }
-});
-
-stage.addEventListener("keydown", (e) => {
-  const guide = stage.querySelector(".model-guide:not([hidden])");
-  if (e.key === "Escape" && guide) workshop.showGuide(false);
 });
 
 stage.addEventListener("input", (e) => {
@@ -228,10 +223,6 @@ stage.addEventListener("click", (e) => {
         displayMute();
       }
       workshop.playDescription();
-      return;
-    }
-    if (b.dataset.act === "guide" || b.dataset.act === "guide-close") {
-      workshop.showGuide(b.dataset.act === "guide" && b.getAttribute("aria-expanded") !== "true");
       return;
     }
     if (b.dataset.act === "reset-all") {

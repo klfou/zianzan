@@ -78,7 +78,6 @@
     ]
   },
   "intro": "waterReelIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "farm"
 }

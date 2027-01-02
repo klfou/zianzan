@@ -14,15 +14,6 @@
       "h": 209
     },
     {
-      "id": "curottoCab",
-      "name": "前装平头驾驶室",
-      "file": "puzzle/curotto-can-refuse-truck/curottoCab.webp",
-      "x": 192,
-      "y": 144,
-      "w": 355,
-      "h": 300
-    },
-    {
       "id": "curottoBody",
       "name": "大型压实车厢",
       "file": "puzzle/curotto-can-refuse-truck/curottoBody.webp",
@@ -30,6 +21,15 @@
       "y": 0,
       "w": 815,
       "h": 404
+    },
+    {
+      "id": "curottoCab",
+      "name": "前装平头驾驶室",
+      "file": "puzzle/curotto-can-refuse-truck/curottoCab.webp",
+      "x": 192,
+      "y": 144,
+      "w": 355,
+      "h": 300
     },
     {
       "id": "curottoCan",
@@ -48,7 +48,6 @@
     "curottoCan"
   ],
   "intro": "curottoIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "sanitation"
 }

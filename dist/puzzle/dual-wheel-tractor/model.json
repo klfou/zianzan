@@ -38,7 +38,6 @@
     "dualWheelWeight"
   ],
   "intro": "dualWheelIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "farm"
 }

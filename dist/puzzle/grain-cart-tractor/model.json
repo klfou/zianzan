@@ -86,7 +86,6 @@
     ]
   },
   "intro": "grainCartIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "farm"
 }

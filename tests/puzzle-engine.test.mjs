@@ -3,7 +3,12 @@ import { existsSync } from "node:fs";
 import test from "node:test";
 import { GROUPS, groupId, sceneClass } from "../dist/puzzle/modules/config.mjs";
 import { filterGarageVehicles, sortVehiclesNewestFirst } from "../dist/puzzle/modules/garage.mjs";
-import { computeTargetLayerStates } from "../dist/puzzle/modules/layers.mjs";
+import { isNearTarget, partAnchor } from "../dist/puzzle/modules/hit-test.mjs";
+import {
+  computeTargetLayerStates,
+  getActiveStepId,
+  getStepIndex,
+} from "../dist/puzzle/modules/layers.mjs";
 import {
   COMPLETE_VOICES,
   FASTER_VOICES,
@@ -22,15 +27,27 @@ test("版本号在 app-version.txt、index.html、sw.js 与 config.mjs 之间完
   }
 });
 
-test("vehicles.json 保持精简，不含运行时无用的 voiceLines 且全部车辆具备合法分组和 model.json", () => {
+test("核心拼装引擎零单车硬编码，且不再保留旧版遮挡补丁与单车特判", () => {
+  const layersSrc = loadDist("puzzle/modules/layers.mjs").toString();
+  const workshopSrc = loadDist("puzzle/modules/workshop.mjs").toString();
+  const hitTestSrc = loadDist("puzzle/modules/hit-test.mjs").toString();
+  assert.doesNotMatch(layersSrc, /model\.id\s*===/);
+  assert.doesNotMatch(workshopSrc, /model\.id\s*===/);
+  assert.doesNotMatch(hitTestSrc, /getImageData|createElement\(["']canvas["']\)/);
+});
+
+test("vehicles.json 保持精简，全部137辆车无历史遗留字段且具备合法分组与 model.json", () => {
   const validGroups = new Set(GROUPS.map((g) => g.id));
-  assert.equal(catalog.length, 142);
+  assert.equal(catalog.length, 137);
   for (let i = 0; i < catalog.length; i++) {
     const v = catalog[i];
     assert.equal(v.number, i + 1);
-    assert.equal(v.voiceLines, undefined, `${v.id} should not ship unused voiceLines in vehicles.json`);
+    for (const dead of ["voiceLines", "foregroundTargets", "interiorTargets", "uniformTargets", "guide", "completedView"]) {
+      assert.equal(v[dead], undefined, `${v.id} should not carry unused field ${dead}`);
+    }
     assert.ok(validGroups.has(groupId(v)), `${v.id} has invalid group ${v.group}`);
-    assert.ok(sceneClass(v).startsWith(" scene-"), `${v.id} sceneClass invalid`);
+    if (v.scene) assert.equal(sceneClass(v), ` scene-${v.scene}`);
+    else assert.equal(sceneClass(v), "");
     assert.ok(
       existsSync(new URL(`../dist/puzzle/${v.id}/model.json`, import.meta.url)),
       `${v.id} missing unified model.json`
@@ -38,63 +55,65 @@ test("vehicles.json 保持精简，不含运行时无用的 voiceLines 且全部
   }
 });
 
-test("foregroundTargets 运行时引擎在前景遮挡件先装时正确抬升被遮挡轮廓到 foreground-target", () => {
-  const fgVehicles = catalog.filter((v) => v.foregroundTargets && Object.keys(v.foregroundTargets).length > 0);
-  assert.ok(fgVehicles.length >= 22);
+test("固定步骤引擎按 model.parts 从左到右依次推进，每一步仅高亮当前待拼轮廓", () => {
+  for (const v of catalog) {
+    const placed = new Set();
+    for (let step = 0; step < v.parts.length; step++) {
+      const expectedId = v.parts[step].id;
+      assert.equal(getActiveStepId(v, placed), expectedId, `${v.id} step ${step} active id`);
+      assert.equal(getStepIndex(v, placed), step, `${v.id} step ${step} index`);
 
-  for (const v of fgVehicles) {
-    for (const [targetId, blockers] of Object.entries(v.foregroundTargets)) {
-      const targetIdx = v.layers.indexOf(targetId);
-      for (const blockerId of blockers) {
-        const blockerIdx = v.layers.indexOf(blockerId);
-        const state = computeTargetLayerStates(v, new Set([blockerId]));
-        const flags = state.targets.get(targetId);
-        assert.ok(flags, `${v.id}: missing target state for ${targetId}`);
-        if (blockerIdx > targetIdx) {
-          assert.equal(
-            flags.foregroundTarget,
-            true,
-            `${v.id}: ${targetId} must raise to foreground-target when front blocker ${blockerId} is mounted`
-          );
-        } else {
-          assert.equal(
-            flags.layerTarget,
-            true,
-            `${v.id}: ${targetId} must raise to layer-target when lower blocker ${blockerId} is mounted`
-          );
-        }
+      const state = computeTargetLayerStates(v, placed);
+      assert.equal(state.activeStepId, expectedId);
+      assert.equal(state.targets.size, v.parts.length - step);
+
+      for (const [id, flags] of state.targets) {
+        assert.deepEqual(
+          flags,
+          id === expectedId ? { isCurrent: true, isFuture: false } : { isCurrent: false, isFuture: true }
+        );
       }
+      placed.add(expectedId);
     }
+
+    assert.equal(getActiveStepId(v, placed), null);
+    assert.equal(getStepIndex(v, placed), v.parts.length);
+    assert.equal(computeTargetLayerStates(v, placed).targets.size, 0);
   }
 });
 
-test("interiorTargets 容器内部空位在容器装好后才抬升为 interior-target", () => {
-  const paper = catalog.find((v) => v.id === "wing-body-paper-recycler");
-  const before = computeTargetLayerStates(paper, new Set());
-  assert.equal(before.targets.get("paperWingBigBox").interiorTarget, false);
-
-  const after = computeTargetLayerStates(paper, new Set(["paperWingBody"]));
-  assert.equal(after.targets.get("paperWingBigBox").interiorTarget, true);
-  assert.equal(after.targets.get("paperWingSmallBox").interiorTarget, true);
+test("恢复旧版乱序存档时，自动以最早未装的一步作为当前步骤继续拼装", () => {
+  const exc = catalog.find((v) => v.id === "excavator");
+  const outOfOrder = new Set([exc.parts[2].id]);
+  assert.equal(getActiveStepId(exc, outOfOrder), exc.parts[0].id);
+  outOfOrder.add(exc.parts[0].id);
+  assert.equal(getActiveStepId(exc, outOfOrder), exc.parts[1].id);
+  outOfOrder.add(exc.parts[1].id);
+  assert.equal(getActiveStepId(exc, outOfOrder), exc.parts[3].id);
 });
 
-test("特种船舶（破冰船与海底电缆铺设船）的专属图层与电缆显隐逻辑正确", () => {
-  const ice = catalog.find((v) => v.id === "polar-icebreaker");
-  const ice0 = computeTargetLayerStates(ice, new Set());
-  assert.equal(ice0.customClasses["ice-hull-mounted"], false);
-  assert.equal(ice0.showFront, false);
+test("保留的15辆车通用 foreground 局部遮罩仅在两个互锁件均装上时激活，且 part 位于 withPart 之前", () => {
+  const fgVehicles = catalog.filter((v) => v.foreground);
+  assert.equal(fgVehicles.length, 15);
+  for (const v of fgVehicles) {
+    const { part, withPart } = v.foreground;
+    assert.ok(
+      v.layers.indexOf(part) < v.layers.indexOf(withPart),
+      `${v.id}: foreground.part (${part}) must precede withPart (${withPart}) in layers`
+    );
+    assert.equal(computeTargetLayerStates(v, new Set()).showFront, false);
+    assert.equal(computeTargetLayerStates(v, new Set([part])).showFront, false);
+    assert.equal(computeTargetLayerStates(v, new Set([withPart])).showFront, false);
+    assert.equal(computeTargetLayerStates(v, new Set([part, withPart])).showFront, true);
+  }
+});
 
-  const ice2 = computeTargetLayerStates(ice, new Set(["iceHull", "iceWorkDeck"]));
-  assert.equal(ice2.customClasses["ice-hull-mounted"], true);
-  assert.equal(ice2.customClasses["ice-deck-mounted"], true);
-  assert.equal(ice2.showFront, true);
-
-  const cable = catalog.find((v) => v.id === "cable-laying-vessel");
-  assert.equal(computeTargetLayerStates(cable, new Set(["cableShipHull"])).showCableLine, false);
-  assert.equal(
-    computeTargetLayerStates(cable, new Set(["cableShipHull", "cableShipCarousel", "cableShipStern"])).showCableLine,
-    true
-  );
+test("轻量几何命中与预计算锚点行为正确", () => {
+  assert.deepEqual(partAnchor({ id: "plain" }), [0.5, 0.5]);
+  assert.deepEqual(partAnchor({ id: "custom", anchor: [0.32, 0.41] }), [0.32, 0.41]);
+  const rect = { left: 100, top: 100, width: 200, height: 100 };
+  assert.equal(isNearTarget(200, 150, { gx: 0.5, gy: 0.5 }, rect), true);
+  assert.equal(isNearTarget(360, 360, { gx: 0.5, gy: 0.5 }, rect), false);
 });
 
 test("历史旧版零件存档迁移与计时反馈保持兼容", () => {
@@ -164,7 +183,8 @@ test("图鉴默认全部与各分类统一按最新编号倒序排列，并支�
   assert.equal(constructionNewest[0].id, "cold-milling-machine");
   assert.equal(constructionNewest[1].id, "tower-crane");
 
-  const byNum = filterGarageVehicles(allNewest, { query: "132" });
+  const straddle = catalog.find((v) => v.id === "port-straddle-carrier");
+  const byNum = filterGarageVehicles(allNewest, { query: String(straddle.number) });
   assert.equal(byNum.length, 1);
   assert.equal(byNum[0].id, "port-straddle-carrier");
 

@@ -21,10 +21,8 @@ const LOSSLESS_LOCKED = new Set([
   "rear-food-bin-collector",
   "curb-weed-brush",
   "waterjet-line-remover",
-  "grape-harvester",
   "tractor-square-baler",
   "sugar-beet-harvester",
-  "cotton-picker",
   "self-propelled-swather",
   "orchard-picking-platform",
   "self-propelled-forage-harvester",
@@ -106,8 +104,6 @@ for (const v of vehicles) {
 for (const rel of [
   "puzzle/polar-icebreaker/arctic-dock.webp",
   "puzzle/cable-laying-vessel/coastal-dock.webp",
-  "puzzle/cable-laying-vessel/guide.webp",
-  "puzzle/sprinkler-truck/washing.webp",
   "excavator/art/workshop.webp",
 ]) {
   const fp = path.join(DIST, rel);

@@ -5,15 +5,6 @@
   "height": 475,
   "parts": [
     {
-      "id": "rotaryRefuseCab",
-      "name": "车头",
-      "file": "puzzle/rotary-drum-refuse-truck/rotaryRefuseCab.webp",
-      "x": 0,
-      "y": 22,
-      "w": 384,
-      "h": 395
-    },
-    {
       "id": "rotaryRefuseChassis",
       "name": "行驶底盘",
       "file": "puzzle/rotary-drum-refuse-truck/rotaryRefuseChassis.webp",
@@ -21,6 +12,15 @@
       "y": 264,
       "w": 864,
       "h": 211
+    },
+    {
+      "id": "rotaryRefuseHopper",
+      "name": "车尾投料斗",
+      "file": "puzzle/rotary-drum-refuse-truck/rotaryRefuseHopper.webp",
+      "x": 732,
+      "y": 16,
+      "w": 348,
+      "h": 302
     },
     {
       "id": "rotaryRefuseDrum",
@@ -32,13 +32,13 @@
       "h": 296
     },
     {
-      "id": "rotaryRefuseHopper",
-      "name": "车尾投料斗",
-      "file": "puzzle/rotary-drum-refuse-truck/rotaryRefuseHopper.webp",
-      "x": 732,
-      "y": 16,
-      "w": 348,
-      "h": 302
+      "id": "rotaryRefuseCab",
+      "name": "车头",
+      "file": "puzzle/rotary-drum-refuse-truck/rotaryRefuseCab.webp",
+      "x": 0,
+      "y": 22,
+      "w": 384,
+      "h": 395
     }
   ],
   "layers": [
@@ -48,7 +48,6 @@
     "rotaryRefuseCab"
   ],
   "intro": "rotaryRefuseIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "sanitation"
 }

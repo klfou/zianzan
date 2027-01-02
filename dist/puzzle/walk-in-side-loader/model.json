@@ -14,13 +14,13 @@
       "h": 304
     },
     {
-      "id": "walkInCab",
-      "name": "步入式低舱驾驶室",
-      "file": "puzzle/walk-in-side-loader/walkInCab.webp",
-      "x": 14,
-      "y": 62,
-      "w": 494,
-      "h": 466
+      "id": "walkInBody",
+      "name": "后部压实车厢",
+      "file": "puzzle/walk-in-side-loader/walkInBody.webp",
+      "x": 638,
+      "y": 0,
+      "w": 597,
+      "h": 396
     },
     {
       "id": "walkInHopper",
@@ -32,13 +32,13 @@
       "h": 267
     },
     {
-      "id": "walkInBody",
-      "name": "后部压实车厢",
-      "file": "puzzle/walk-in-side-loader/walkInBody.webp",
-      "x": 638,
-      "y": 0,
-      "w": 597,
-      "h": 396
+      "id": "walkInCab",
+      "name": "步入式低舱驾驶室",
+      "file": "puzzle/walk-in-side-loader/walkInCab.webp",
+      "x": 14,
+      "y": 62,
+      "w": 494,
+      "h": 466
     }
   ],
   "layers": [
@@ -48,7 +48,6 @@
     "walkInCab"
   ],
   "intro": "walkInIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "sanitation"
 }

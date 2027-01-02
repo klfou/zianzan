@@ -525,7 +525,6 @@ img { display: block; -webkit-user-drag: none; }
 }
 @media (hover:hover) { .listen-btn:hover { background: linear-gradient(180deg, #f68a65, #e25c37); } }
 #puzzle-mute[aria-pressed="true"] { background: #ebe1cf; color: #9c8870; }
-.model-help { font: 900 20px/1 system-ui; color: #2b6d8c; }
 .finished .nav-next {
   color: #4b2b00;
   background: linear-gradient(180deg, var(--gold-top), var(--gold-bot));
@@ -551,8 +550,8 @@ img { display: block; -webkit-user-drag: none; }
   pointer-events: none; z-index: 0;
 }
 .scene-space .model-floor-shadow,
-.icebreaker-workshop .model-floor-shadow,
-.cable-laying-workshop .model-floor-shadow { display: none; }
+.scene-icebreaker .model-floor-shadow,
+.scene-cable .model-floor-shadow { display: none; }
 
 .model.model-celebrate { animation: vehicle-cheer .55s cubic-bezier(.34,1.56,.64,1); }
 @keyframes vehicle-cheer {
@@ -577,15 +576,14 @@ img { display: block; -webkit-user-drag: none; }
 .silhouette { background: #5a87a682; mask-size: 100% 100%; -webkit-mask-size: 100% 100%; mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat; }
 .silhouette.chosen { background: #ffe47ab8; }
 .ghost-wrap { filter: drop-shadow(1px 0 #fffef8f0) drop-shadow(-1px 0 #fffef8f0) drop-shadow(0 1px #fffef8f0) drop-shadow(0 -1px #fffef8f0); }
-.ghost-wrap.layer-target { z-index: 1; }
-.ghost-wrap.interior-target { z-index: 1; }
+.ghost-wrap.ghost-future { z-index: 0; opacity: 0.34; filter: none; }
+.ghost-wrap.ghost-current { z-index: 1; opacity: 1; filter: drop-shadow(1.5px 0 #fffef8f5) drop-shadow(-1.5px 0 #fffef8f5) drop-shadow(0 1.5px #fffef8f5) drop-shadow(0 -1.5px #fffef8f5); }
+.ghost-wrap.ghost-current .silhouette:not(.chosen) { background: #4d86ad9c; }
 .ghost-wrap.chosen { filter: drop-shadow(0 0 4px #fff4b2) drop-shadow(0 0 2px #c27c08); }
 .ghost-wrap.snap-ready { filter: drop-shadow(0 0 7px #ffde59) drop-shadow(0 0 3px #c27c08); }
-.ghost-wrap.foreground-target { z-index: 2; }
-.uniform-targets .silhouette:not(.chosen) { background: #5a87a682; }
 .scene-space .silhouette:not(.chosen) { background: #8ec8f58f; }
-.scene-space .ghost-wrap:not(.chosen) { filter: drop-shadow(0 0 2px #d9f0ffd9); }
-.scene-space.uniform-targets .silhouette:not(.chosen) { background: #8ec8f58f; }
+.scene-space .ghost-wrap.ghost-current .silhouette:not(.chosen) { background: #8ec8f5b0; }
+.scene-space .ghost-wrap.ghost-current:not(.chosen) { filter: drop-shadow(0 0 2.5px #d9f0ffe0); }
 
 .tap-target {
   position: absolute; z-index: 3; transform: translate(-50%, -50%); pointer-events: auto;
@@ -623,7 +621,6 @@ img { display: block; -webkit-user-drag: none; }
   80% { opacity: 1; }
   100% { transform: translate(var(--dx), 78vh) rotate(var(--r)); opacity: 0; }
 }
-.completed-vehicle { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 
 /* ==================== Crafted Grained Beechwood & Brass-Bracket Bottom Tray ==================== */
 .parts-dock {
@@ -707,7 +704,6 @@ img { display: block; -webkit-user-drag: none; }
   pointer-events: none;
 }
 .part img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; pointer-events: none; }
-.part[data-id="paperWingSmallBox"] img { max-width: 75%; max-height: 75%; }
 .part-name {
   flex: none; max-width: 100%;
   font-size: clamp(11px, 1.02vw, 13px); line-height: 1.15; font-weight: 850; color: #543a1f;
@@ -715,13 +711,48 @@ img { display: block; -webkit-user-drag: none; }
   pointer-events: none;
 }
 .part, .tap-target { -webkit-appearance: none; appearance: none; }
-@media (hover:hover) { .part:hover:not(:disabled) { background: #fffdf8; transform: translateY(-3px); } }
+.part-step {
+  position: absolute; top: 5px; left: 5px; z-index: 2;
+  min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+  display: inline-grid; place-items: center;
+  background: rgba(154, 108, 54, 0.22); color: #6d4f2d;
+  font-size: 11px; font-weight: 900; font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.part.is-current {
+  background: linear-gradient(180deg, #fffdf7 0%, #fff7e2 100%);
+  border-color: #e6923c;
+  box-shadow:
+    0 0 0 2.5px rgba(255, 206, 98, 0.58),
+    0 6px 14px rgba(108, 66, 16, 0.22),
+    inset 0 1.5px 0 #ffffff;
+}
+.part.is-current .part-step {
+  background: linear-gradient(180deg, var(--coral-top), var(--coral-bot));
+  color: #ffffff;
+  box-shadow: 0 2px 4px rgba(166, 54, 24, 0.3);
+}
+.part.is-current.nudge-current { animation: step-nudge .42s cubic-bezier(.34,1.56,.64,1); }
+@keyframes step-nudge {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-7px) scale(1.06); }
+  70% { transform: translateY(-2px) scale(1.02); }
+}
+.part.is-locked {
+  background: rgba(247, 239, 224, 0.62);
+  border-color: rgba(154, 108, 54, 0.24);
+  box-shadow: inset 0 2px 4px rgba(105, 70, 28, 0.1);
+}
+.part.is-locked img { opacity: .44; filter: saturate(.65); }
+.part.is-locked .part-name { opacity: .62; }
+@media (hover:hover) { .part.is-current:hover { background: #fffdf8; transform: translateY(-3px); } }
 .part[aria-pressed="true"] {
   background: #fff9e6; border-color: #df613a; transform: translateY(-5px);
   box-shadow: 0 0 0 3px rgba(255, 214, 110, 0.68), 0 8px 18px rgba(82, 46, 12, 0.28);
 }
 .part[aria-pressed="true"] .part-name { color: #b8421b; }
 .part:disabled { background: rgba(246, 238, 222, 0.64); border-color: rgba(154, 108, 54, 0.24); box-shadow: inset 0 2px 4px rgba(105, 70, 28, 0.1); transform: none; }
+.part:disabled .part-step { display: none; }
 .part:disabled img { opacity: .34; }
 .part:disabled .part-name { opacity: .58; }
 .finished .part { background: #eef9f2; border-color: #82cca2; }
@@ -830,55 +861,10 @@ img { display: block; -webkit-user-drag: none; }
   *, *::before, *::after { transition-duration: 0s!important; animation-duration: 0s!important; }
 }
 
-/* ==================== Dedicated Marine Harbors (#115 & #116) ==================== */
-.icebreaker-workshop {
-  --workshop: url("./polar-icebreaker/arctic-dock.webp");
-  background: linear-gradient(#e6f6ff30, #eef9ff14), var(--workshop) center/cover;
+/* ==================== Scene Backdrops (Marine Harbors) ==================== */
+.scene-icebreaker.craft-workshop {
+  background: linear-gradient(#e6f6ff30, #eef9ff14), url("./polar-icebreaker/arctic-dock.webp") center/cover;
 }
-.icebreaker-workshop.ice-hull-mounted [data-ghost="iceBridge"] { z-index: 1; }
-.icebreaker-workshop.ice-hull-mounted [data-ghost="iceWorkDeck"] {
-  z-index: 2;
-  clip-path: polygon(0 0, 100% 0, 100% 47%, 0 92%);
-}
-.icebreaker-workshop:not(.finished) .installed[data-mounted="iceWorkDeck"] { z-index: 2; }
-.icebreaker-workshop:not(.finished) [data-front] { z-index: 3; }
-.icebreaker-workshop.ice-hull-mounted [data-ghost="iceHangar"],
-.icebreaker-workshop.ice-hull-mounted [data-ghost="iceCrane"],
-.icebreaker-workshop.ice-deck-mounted [data-ghost="iceHangar"],
-.icebreaker-workshop.ice-deck-mounted [data-ghost="iceCrane"] {
-  z-index: 3;
-}
-.icebreaker-workshop:not(.finished) .installed[data-mounted="iceBridge"],
-.icebreaker-workshop:not(.finished) .installed[data-mounted="iceHangar"],
-.icebreaker-workshop:not(.finished) .installed[data-mounted="iceCrane"] {
-  z-index: 4;
-}
-.icebreaker-workshop .tap-target { z-index: 5; }
-@media (orientation:portrait) {
-  .icebreaker-workshop .dock-shell { height: clamp(168px, calc(24.5 * var(--vh)), 256px); }
-  .icebreaker-workshop .tray { grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); }
-}
-
-.cable-laying-workshop {
-  --workshop: url("./cable-laying-vessel/coastal-dock.webp");
-  background: linear-gradient(#e6f6ff30, #eef9ff14), var(--workshop) center/cover;
-}
-.cable-laying-workshop .installed:not([data-mounted="cableShipHull"]) { z-index: 4; }
-.cable-laying-workshop.cable-hull-mounted [data-ghost]:not([data-ghost="cableShipHull"]) { z-index: 2; }
-.cable-laying-workshop .tap-target { z-index: 5; }
-.cable-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
-.model-guide button {
-  display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid #efe4cf; border-radius: 50%;
-  background: #fffdf7; color: #47321d; box-shadow: 0 3px 0 #d5c4a6; font: 900 22px/1 system-ui; cursor: pointer;
-}
-.model-guide {
-  position: absolute; z-index: 10; inset: 0; display: grid; place-items: center;
-  padding: min(6vh, 36px) 12px; background: rgba(34, 24, 14, 0.72); backdrop-filter: blur(6px);
-}
-.model-guide img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 18px; box-shadow: 0 14px 36px rgba(12, 8, 4, 0.45); }
-.model-guide button { position: absolute; top: 14px; right: 14px; }
-.model-guide[hidden], .cable-line[hidden] { display: none; }
-@media (orientation:portrait) {
-  .cable-laying-workshop .dock-shell { height: clamp(168px, calc(24.5 * var(--vh)), 256px); }
-  .cable-laying-workshop .tray { grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
+.scene-cable.craft-workshop {
+  background: linear-gradient(#e6f6ff30, #eef9ff14), url("./cable-laying-vessel/coastal-dock.webp") center/cover;
 }

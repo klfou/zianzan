@@ -5,15 +5,6 @@
   "height": 623,
   "parts": [
     {
-      "id": "curbWeedFront",
-      "name": "车头",
-      "file": "puzzle/curb-weed-brush/curbWeedFront.webp",
-      "x": 306,
-      "y": 0,
-      "w": 511,
-      "h": 603
-    },
-    {
       "id": "curbWeedRear",
       "name": "后车身",
       "file": "puzzle/curb-weed-brush/curbWeedRear.webp",
@@ -23,13 +14,13 @@
       "h": 327
     },
     {
-      "id": "curbWeedArm",
-      "name": "调节臂",
-      "file": "puzzle/curb-weed-brush/curbWeedArm.webp",
-      "x": 125,
-      "y": 373,
-      "w": 333,
-      "h": 138
+      "id": "curbWeedFront",
+      "name": "车头",
+      "file": "puzzle/curb-weed-brush/curbWeedFront.webp",
+      "x": 306,
+      "y": 0,
+      "w": 511,
+      "h": 603
     },
     {
       "id": "curbWeedBrush",
@@ -39,6 +30,15 @@
       "y": 424,
       "w": 282,
       "h": 199
+    },
+    {
+      "id": "curbWeedArm",
+      "name": "调节臂",
+      "file": "puzzle/curb-weed-brush/curbWeedArm.webp",
+      "x": 125,
+      "y": 373,
+      "w": 333,
+      "h": 138
     }
   ],
   "layers": [
@@ -48,22 +48,5 @@
     "curbWeedArm"
   ],
   "intro": "curbWeedIntro",
-  "uniformTargets": true,
-  "foregroundTargets": {
-    "curbWeedFront": [
-      "curbWeedRear",
-      "curbWeedArm"
-    ],
-    "curbWeedRear": [
-      "curbWeedFront"
-    ],
-    "curbWeedArm": [
-      "curbWeedFront",
-      "curbWeedBrush"
-    ],
-    "curbWeedBrush": [
-      "curbWeedArm"
-    ]
-  },
   "group": "sanitation"
 }

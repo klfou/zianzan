@@ -14,15 +14,6 @@
       "h": 211
     },
     {
-      "id": "towTruckCab",
-      "name": "清障车头",
-      "file": "puzzle/heavy-tow-truck/towTruckCab.webp",
-      "x": 62,
-      "y": 186,
-      "w": 371,
-      "h": 281
-    },
-    {
       "id": "towTruckBody",
       "name": "器材工具厢",
       "file": "puzzle/heavy-tow-truck/towTruckBody.webp",
@@ -30,6 +21,15 @@
       "y": 154,
       "w": 582,
       "h": 332
+    },
+    {
+      "id": "towTruckCab",
+      "name": "清障车头",
+      "file": "puzzle/heavy-tow-truck/towTruckCab.webp",
+      "x": 62,
+      "y": 186,
+      "w": 371,
+      "h": 281
     },
     {
       "id": "towTruckBoom",
@@ -47,7 +47,11 @@
       "x": 896,
       "y": 404,
       "w": 246,
-      "h": 131
+      "h": 131,
+      "anchor": [
+        0.528,
+        0.55
+      ]
     }
   ],
   "layers": [
@@ -58,7 +62,6 @@
     "towTruckBoom"
   ],
   "intro": "towTruckIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "special"
 }

@@ -106,7 +106,6 @@
     ]
   },
   "intro": "quadTrackIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "farm"
 }

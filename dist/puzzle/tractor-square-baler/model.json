@@ -48,7 +48,6 @@
     "squareBaleHay"
   ],
   "intro": "squareBaleIntro",
-  "uniformTargets": true,
   "grounded": true,
   "foreground": {
     "part": "squareBaleBody",
@@ -70,22 +69,6 @@
         959,
         234
       ]
-    ]
-  },
-  "foregroundTargets": {
-    "squareBaleTractor": [
-      "squareBaleBody"
-    ],
-    "squareBaleBody": [
-      "squareBaleTractor",
-      "squareBalePickup",
-      "squareBaleHay"
-    ],
-    "squareBaleHay": [
-      "squareBaleBody"
-    ],
-    "squareBalePickup": [
-      "squareBaleBody"
     ]
   },
   "group": "farm"

@@ -14,15 +14,6 @@
       "h": 251
     },
     {
-      "id": "cableRollCab",
-      "name": "美式长头驾驶室",
-      "file": "puzzle/cable-roll-off-truck/cableRollCab.webp",
-      "x": 20,
-      "y": 26,
-      "w": 540,
-      "h": 458
-    },
-    {
       "id": "cableRollHoist",
       "name": "倾斜双轨与卷扬架",
       "file": "puzzle/cable-roll-off-truck/cableRollHoist.webp",
@@ -30,6 +21,15 @@
       "y": 84,
       "w": 595,
       "h": 367
+    },
+    {
+      "id": "cableRollCab",
+      "name": "美式长头驾驶室",
+      "file": "puzzle/cable-roll-off-truck/cableRollCab.webp",
+      "x": 20,
+      "y": 26,
+      "w": 540,
+      "h": 458
     },
     {
       "id": "cableRollBin",
@@ -48,7 +48,6 @@
     "cableRollBin"
   ],
   "intro": "cableRollIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "sanitation"
 }

@@ -14,15 +14,6 @@
       "h": 242
     },
     {
-      "id": "rescueTruckCab",
-      "name": "双排救援驾驶室",
-      "file": "puzzle/heavy-rescue-fire-truck/rescueTruckCab.webp",
-      "x": 76,
-      "y": 232,
-      "w": 472,
-      "h": 273
-    },
-    {
       "id": "rescueTruckBox",
       "name": "卷帘器材厢",
       "file": "puzzle/heavy-rescue-fire-truck/rescueTruckBox.webp",
@@ -30,6 +21,15 @@
       "y": 224,
       "w": 390,
       "h": 275
+    },
+    {
+      "id": "rescueTruckCab",
+      "name": "双排救援驾驶室",
+      "file": "puzzle/heavy-rescue-fire-truck/rescueTruckCab.webp",
+      "x": 76,
+      "y": 232,
+      "w": 472,
+      "h": 273
     },
     {
       "id": "rescueTruckLight",
@@ -47,7 +47,11 @@
       "x": 850,
       "y": 140,
       "w": 211,
-      "h": 321
+      "h": 321,
+      "anchor": [
+        0.384,
+        0.364
+      ]
     }
   ],
   "layers": [
@@ -58,7 +62,6 @@
     "rescueTruckCrane"
   ],
   "intro": "rescueTruckIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "rescue"
 }

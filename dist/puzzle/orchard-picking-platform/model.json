@@ -90,23 +90,6 @@
     ]
   },
   "intro": "orchardLiftIntro",
-  "uniformTargets": true,
   "grounded": true,
-  "foregroundTargets": {
-    "orchardLiftCrate": [
-      "orchardLiftDeck"
-    ],
-    "orchardLiftDeck": [
-      "orchardLiftScissor",
-      "orchardLiftCrate"
-    ],
-    "orchardLiftBase": [
-      "orchardLiftScissor"
-    ],
-    "orchardLiftScissor": [
-      "orchardLiftDeck",
-      "orchardLiftBase"
-    ]
-  },
   "group": "farm"
 }

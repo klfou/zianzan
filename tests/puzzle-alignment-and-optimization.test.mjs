@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
 import { existsSync, statSync } from "node:fs";
 import test from "node:test";
-import { computeTargetLayerStates } from "../dist/puzzle/modules/layers.mjs";
-import { catalog, loadDist } from "./helpers/puzzle-test-utils.mjs";
+import {
+  assertProjectVoiceLines,
+  assertStepSequenceContract,
+  catalog,
+  loadDist,
+} from "./helpers/puzzle-test-utils.mjs";
 
 const distUrl = (rel) => new URL("../dist/" + rel, import.meta.url);
 const gameCss = loadDist("puzzle/game.css").toString();
@@ -29,9 +33,11 @@ function imageDims(buf, file) {
   assert.fail(`Unknown WebP chunk ${sig} in ${file}`);
 }
 
-test("全部142辆车的零件坐标、尺寸比例与图层完全对齐不越界", () => {
-  assert.equal(catalog.length, 142);
+test("全部137辆车的零件坐标、尺寸比例、预计算锚点与图层完全对齐不越界", () => {
+  assert.equal(catalog.length, 137);
+  assert.equal(new Set(catalog.map((v) => v.id)).size, 137);
   for (const v of catalog) {
+    assert.ok(v.parts.length >= 2 && v.parts.length <= 5, `${v.id}: part count must be 2..5`);
     assert.equal(new Set(v.layers).size, v.parts.length, `${v.id}: duplicate layers`);
     for (const p of v.parts) {
       assert.ok(v.layers.includes(p.id), `${v.id}: missing ${p.id} in layers`);
@@ -39,6 +45,17 @@ test("全部142辆车的零件坐标、尺寸比例与图层完全对齐不越�
         p.x >= -1 && p.y >= -1 && p.x + p.w <= v.width + 1 && p.y + p.h <= v.height + 1,
         `${v.id}.${p.id}: out of vehicle canvas bounds`
       );
+      if (p.anchor !== undefined) {
+        assert.ok(
+          Array.isArray(p.anchor) &&
+            p.anchor.length === 2 &&
+            p.anchor[0] >= 0 &&
+            p.anchor[0] <= 1 &&
+            p.anchor[1] >= 0 &&
+            p.anchor[1] <= 1,
+          `${v.id}.${p.id}: invalid anchor ${JSON.stringify(p.anchor)}`
+        );
+      }
       const buf = loadDist(p.file);
       const [iw, ih] = imageDims(buf, p.file);
       const arDiff = Math.abs(iw / ih - p.w / p.h) / (p.w / p.h);
@@ -47,7 +64,14 @@ test("全部142辆车的零件坐标、尺寸比例与图层完全对齐不越�
   }
 });
 
-test("全部142张车库缩略图已瘦身且为有效 WebP", () => {
+test("全部137辆车均通过固定步骤契约验收与 24 kHz 项目原音色语音校验", () => {
+  for (const v of catalog) {
+    assertStepSequenceContract(v);
+    assertProjectVoiceLines(v, { minLength: 5 });
+  }
+});
+
+test("全部137张车库缩略图与船舶码头背景为有效瘦身 WebP", () => {
   for (const v of catalog) {
     const rel = `puzzle/${v.id}.webp`;
     const buf = loadDist(rel);
@@ -55,30 +79,19 @@ test("全部142张车库缩略图已瘦身且为有效 WebP", () => {
     const sizeKB = statSync(distUrl(rel)).size / 1024;
     assert.ok(sizeKB <= 120, `${rel} is too large: ${sizeKB.toFixed(1)} KB`);
   }
+  for (const dock of ["puzzle/polar-icebreaker/arctic-dock.webp", "puzzle/cable-laying-vessel/coastal-dock.webp"]) {
+    assert.equal(loadDist(dock).subarray(8, 12).toString("ascii"), "WEBP", `${dock} must be WEBP`);
+  }
 });
 
-test("重度遮挡车辆与前端引擎具备防遮挡提升、实心锚点与高瘦车自适应", () => {
-  const mustHaveFg = [
-    ["surface-miner", "surfaceMineYoke", "surfaceMineDrum"],
-    ["space-shuttle", "shuttleOrbTank", "shuttleOrbOrbiter"],
-    ["bin-transport-trailer", "binRigBins", "binRigTrailer"],
-    ["orchard-sprayer-tractor", "orchMistDeck", "orchMistBase"],
-    ["wheel-rake-tractor", "hayRakeDeck", "hayRakeBase"],
-    ["dual-bin-washer", "binWashChassis", "binWashModule"],
-  ];
-  for (const [id, partId, blockerId] of mustHaveFg) {
-    const v = catalog.find((x) => x.id === id);
-    assert.equal(v.uniformTargets, true, `${id} should keep uniform target tone`);
-    assert.ok(v.foregroundTargets?.[partId]?.includes(blockerId), `${id}.${partId} needs foregroundTargets`);
-    const state = computeTargetLayerStates(v, new Set([blockerId]));
-    assert.equal(
-      state.targets.get(partId).foregroundTarget,
-      true,
-      `${id}.${partId} must elevate above ${blockerId}`
-    );
-  }
-  assert.match(gameCss, /\.ghost-wrap\.layer-target\s*\{\s*z-index:\s*1;\s*\}/);
-  assert.match(gameCss, /\.ghost-wrap\.foreground-target\s*\{\s*z-index:\s*2;\s*\}/);
+test("方案A固定步骤样式与场景契约完整且无残留特判", () => {
+  assert.match(gameCss, /\.ghost-wrap\.ghost-future\s*\{[^}]*z-index:\s*0;/);
+  assert.match(gameCss, /\.ghost-wrap\.ghost-current\s*\{[^}]*z-index:\s*1;/);
+  assert.match(gameCss, /\.part\.is-current\s*\{/);
+  assert.match(gameCss, /\.part\.is-locked\s*\{/);
   assert.match(gameCss, /\.tap-target\s*\{[^}]*z-index:\s*3;/);
+  assert.match(gameCss, /\.scene-icebreaker\.craft-workshop/);
+  assert.match(gameCss, /\.scene-cable\.craft-workshop/);
+  assert.doesNotMatch(gameCss, /foreground-target|interior-target|ice-hull-mounted|cable-hull-mounted|model-guide|completed-vehicle/);
   assert.ok(existsSync(distUrl("sw.js")));
 });

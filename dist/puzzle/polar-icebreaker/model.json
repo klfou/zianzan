@@ -45,7 +45,11 @@
       "x": 758,
       "y": 179,
       "w": 178,
-      "h": 167
+      "h": 167,
+      "anchor": [
+        0.449,
+        0.449
+      ]
     }
   ],
   "layers": [
@@ -120,7 +124,6 @@
   "id": "polar-icebreaker",
   "name": "极地破冰船",
   "intro": "iceIntro",
-  "uniformTargets": true,
   "group": "marine",
   "scene": "icebreaker"
 }

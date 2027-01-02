@@ -20,7 +20,11 @@
       "x": 115,
       "y": 6,
       "w": 660,
-      "h": 612
+      "h": 612,
+      "anchor": [
+        0.368,
+        0.521
+      ]
     },
     {
       "id": "straddleCab",
@@ -48,7 +52,6 @@
     "straddleCab"
   ],
   "intro": "straddleIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "special"
 }

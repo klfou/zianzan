@@ -14,15 +14,6 @@
       "h": 245
     },
     {
-      "id": "arffCab",
-      "name": "全景斜坡驾驶舱",
-      "file": "puzzle/airport-crash-tender/arffCab.webp",
-      "x": 0,
-      "y": 152,
-      "w": 457,
-      "h": 294
-    },
-    {
       "id": "arffTank",
       "name": "泡沫水罐车厢",
       "file": "puzzle/airport-crash-tender/arffTank.webp",
@@ -30,6 +21,15 @@
       "y": 176,
       "w": 561,
       "h": 210
+    },
+    {
+      "id": "arffCab",
+      "name": "全景斜坡驾驶舱",
+      "file": "puzzle/airport-crash-tender/arffCab.webp",
+      "x": 0,
+      "y": 152,
+      "w": 457,
+      "h": 294
     },
     {
       "id": "arffBoom",
@@ -48,7 +48,6 @@
     "arffBoom"
   ],
   "intro": "arffIntro",
-  "uniformTargets": true,
   "grounded": true,
   "group": "rescue"
 }
